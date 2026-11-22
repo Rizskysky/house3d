@@ -461,6 +461,24 @@ function buildWall(w, z, h, t, mat, M, box) {
       box(rect(p0, p1, 0.03), z + sill, top - sill, M('glass'));
       box(rect(p0, p1, 0.06), z + sill, 0.04, M('black'));
       if (top - sill > 0.1) box(rect(p0, p1, 0.06), z + top - 0.04, 0.04, M('black'));
+      if (o.lites) {
+        // split window: transom at lites.split (m above floor); lites.top / lites.bottom list the panes
+        // left→right ('awning' = jungkit, 'fixed' = kaca mati); black frame on jambs, transom and mullions
+        const blk = M('black'), split = Math.min(o.lites.split, top);   // cut view (wall cut below the transom): bottom row only
+        const hasTop = o.lites.split < top - 0.05;
+        for (const e of [p0, p1 - 0.04]) box(rect(e, e + 0.04, 0.06), z + sill, top - sill, blk);
+        if (hasTop) box(rect(p0, p1, 0.06), z + split - 0.02, 0.04, blk);
+        for (const [row, z0, z1] of [[hasTop ? o.lites.top || [] : [], split, top], [o.lites.bottom || [], sill, split]]) {
+          const pw = o.w / Math.max(row.length, 1);
+          for (let i = 1; i < row.length; i++) box(rect(p0 + i * pw - 0.02, p0 + i * pw + 0.02, 0.06), z + z0, z1 - z0, blk);
+          row.forEach((k, i) => {                                   // awning leaf: its own sash frame, slightly proud
+            if (k !== 'awning') return;
+            const a0 = p0 + i * pw + 0.04, a1 = p0 + (i + 1) * pw - 0.04;
+            for (const zz of [z0 + 0.02, z1 - 0.06]) box(rect(a0, a1, 0.07), z + zz, 0.04, blk);
+            for (const e of [a0, a1 - 0.03]) box(rect(e, e + 0.03, 0.07), z + z0 + 0.02, z1 - z0 - 0.04, blk);
+          });
+        }
+      }
       if ((o.note || '').includes('kisi')) {
         const out = c < 0.5 || c > 6.5 ? (c < 0.5 ? -1 : 1) : -1;
         for (let zz = sill + 0.06; zz < top - 0.04; zz += 0.12) box(rect(p0 - 0.05, p1 + 0.05, 0.03, out * (t / 2 + 0.06)), z + zz, 0.05, M('teak'));

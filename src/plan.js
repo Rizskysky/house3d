@@ -258,7 +258,7 @@ export function openingSchedule(data) {
   for (const w of data.walls) for (const o of w.open || []) {
     const code = codeOf(o);
     if (!code) continue;
-    const kind = { window: 'Jendela', door: 'Pintu engsel', slide: 'Pintu geser', sliding: 'Pintu geser kaca', bifold: 'Pintu lipat', gate: 'Pintu pagar', opening: 'Bukaan' }[o.type] || o.type;
+    const kind = o.kind || { window: 'Jendela', door: 'Pintu engsel', slide: 'Pintu geser', sliding: 'Pintu geser kaca', bifold: 'Pintu lipat', gate: 'Pintu pagar', opening: 'Bukaan' }[o.type] || o.type;
     const head = o.head ?? 2.1, sill = o.type === 'window' ? (o.sill ?? 0.9) : 0;
     rows.push({ code, kind, level: data.levels[w.level === 'site' ? 'lt1' : w.level].name, w: o.w, h: head - sill, sill, note: (o.note || '').replace(/^[A-Z]+\d+\s*/, '') });
   }
