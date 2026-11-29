@@ -113,7 +113,7 @@ for (const n of data.notes || []) {
 }
 
 const renders = [['all-corner-malam', 'Tampak tikungan, malam'], ['all-living', 'Ruang keluarga, dapur, meja makan'], ['all-garden', 'Taman dari deck ke pintu P14'], ['teras-depan', 'Teras depan'],
-  ['lt1-iso', 'Potongan lantai 1'], ['lt2-iso', 'Potongan lantai 2'], ['all-corner', 'Tampak tikungan, siang']]
+  ['lt1-iso', 'Potongan lantai 1'], ['lt2-iso', 'Potongan lantai 2'], ['all-corner', 'Tampak tikungan, siang'], ['all-depan', 'Tampak depan: jendela J13, carport 1 mobil']]
   .map(([f, c]) => `<figure><img src="${imgDir}/${f}.jpg" alt="${c}"><figcaption>${c}</figcaption></figure>`).join('');
 
 document.getElementById('doc').innerHTML =
