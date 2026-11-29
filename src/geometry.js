@@ -463,12 +463,16 @@ function buildWall(w, z, h, t, mat, M, box) {
       if (top - sill > 0.1) box(rect(p0, p1, 0.06), z + top - 0.04, 0.04, M('black'));
       if (o.lites) {
         // split window: transom at lites.split (m above floor); lites.top / lites.bottom list the panes
-        // left→right ('awning' = jungkit, 'fixed' = kaca mati); black frame on jambs, transom and mullions
-        const blk = M('black'), split = Math.min(o.lites.split, top);   // cut view (wall cut below the transom): bottom row only
-        const hasTop = o.lites.split < top - 0.05;
+        // left→right ('awning' = jungkit, 'fixed' = kaca mati); black frame on jambs, transom and mullions.
+        // Without lites.split there is one row (lites.top) from sill to head. lites.grid [cols, rows]
+        // adds glazing bars (kisi kaca) inside every pane.
+        const blk = M('black'), one = o.lites.split == null;
+        const split = one ? sill : Math.min(o.lites.split, top);       // cut view (wall cut below the transom): bottom row only
+        const hasTop = one || o.lites.split < top - 0.05;
         for (const e of [p0, p1 - 0.04]) box(rect(e, e + 0.04, 0.06), z + sill, top - sill, blk);
-        if (hasTop) box(rect(p0, p1, 0.06), z + split - 0.02, 0.04, blk);
-        for (const [row, z0, z1] of [[hasTop ? o.lites.top || [] : [], split, top], [o.lites.bottom || [], sill, split]]) {
+        if (hasTop && !one) box(rect(p0, p1, 0.06), z + split - 0.02, 0.04, blk);
+        const [gc, gr] = o.lites.grid || [1, 1];
+        for (const [row, z0, z1] of [[hasTop ? o.lites.top || [] : [], split, top], [one ? [] : o.lites.bottom || [], sill, split]]) {
           const pw = o.w / Math.max(row.length, 1);
           for (let i = 1; i < row.length; i++) box(rect(p0 + i * pw - 0.02, p0 + i * pw + 0.02, 0.06), z + z0, z1 - z0, blk);
           row.forEach((k, i) => {                                   // awning leaf: its own sash frame, slightly proud
@@ -476,6 +480,13 @@ function buildWall(w, z, h, t, mat, M, box) {
             const a0 = p0 + i * pw + 0.04, a1 = p0 + (i + 1) * pw - 0.04;
             for (const zz of [z0 + 0.02, z1 - 0.06]) box(rect(a0, a1, 0.07), z + zz, 0.04, blk);
             for (const e of [a0, a1 - 0.03]) box(rect(e, e + 0.03, 0.07), z + z0 + 0.02, z1 - z0 - 0.04, blk);
+          });
+          row.forEach((k, i) => {                                   // glazing bars inside the pane
+            const x0 = p0 + i * pw + (k === 'awning' ? 0.07 : 0.04), x1 = p0 + (i + 1) * pw - (k === 'awning' ? 0.07 : 0.04);
+            const g0 = z0 + (k === 'awning' ? 0.06 : 0.02), g1 = z1 - (k === 'awning' ? 0.06 : 0.02);
+            if (g1 - g0 < 0.1) return;                              // cut view: pane mostly hidden
+            for (let j = 1; j < gc; j++) { const x = x0 + (x1 - x0) * j / gc; box(rect(x - 0.011, x + 0.011, 0.05), z + g0, g1 - g0, blk); }
+            for (let j = 1; j < gr; j++) { const zz = g0 + (g1 - g0) * j / gr; box(rect(x0, x1, 0.05), z + zz - 0.011, 0.022, blk); }
           });
         }
       }
