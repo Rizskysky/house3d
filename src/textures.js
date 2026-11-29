@@ -85,6 +85,42 @@ const PATTERNS = {
     }
     grid(ctx, 2, 2, 'rgba(175,168,155,0.55)', 2);
   },
+  // vein-cut travertine floor tile 60 × 60 (tile scale 1.2: 2 × 2): horizontal sedimentary bands, light filled pores
+  // stretched along the bands, a tone shift from tile to tile (V3), thin grout in the tile colour (epoxy)
+  travertine60(ctx, r) {
+    base(ctx, 236);
+    const n = 2, s = SIZE / n;
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+      const x0 = i * s, y0 = j * s;
+      ctx.save(); ctx.beginPath(); ctx.rect(x0, y0, s, s); ctx.clip();
+      ctx.fillStyle = grey(228 + (r() - 0.5) * 14); ctx.fillRect(x0, y0, s, s);
+      const strata = [];
+      const band = (y, th, g, a) => {                     // one soft, slightly wavy stratum across the tile
+        const xa = x0 - 20, xb = x0 + s + 20, ph = r() * 9, amp = 0.5 + r() * 1.5;
+        ctx.strokeStyle = `rgba(${g | 0},${g | 0},${(g - 3) | 0},${a})`; ctx.lineWidth = th; ctx.lineCap = 'butt';
+        ctx.beginPath();
+        for (let x = xa; x <= xb; x += 8) { const yy = y + Math.sin(x * 0.015 + ph) * amp; x === xa ? ctx.moveTo(x, yy) : ctx.lineTo(x, yy); }
+        ctx.stroke();
+      };
+      for (let k = 0; k < 16; k++) {                       // broad light and dark strata
+        const y = y0 + r() * s, light = r() < 0.5;
+        band(y, 6 + r() * 26, light ? 250 : 205 + r() * 15, 0.05 + r() * 0.09);
+        if (light) strata.push(y);
+      }
+      for (let k = 0; k < 26; k++) band(y0 + r() * s, 0.8 + r() * 1.8, r() < 0.6 ? 248 : 200, 0.05 + r() * 0.1);   // fine lines
+      for (let k = 0; k < 220; k++) {                      // filled pores, stretched along the strata and clustered in the light ones
+        const g = 238 + r() * 17;
+        const y = strata.length && r() < 0.7 ? strata[(r() * strata.length) | 0] + (r() - 0.5) * 14 : y0 + r() * s;
+        ellipse(ctx, x0 + r() * s, y, 2 + r() * r() * 12, 0.7 + r() * 1.6, (r() - 0.5) * 0.06, `rgba(${g | 0},${g | 0},${(g - 4) | 0},${0.14 + r() * 0.26})`);
+      }
+      for (let k = 0; k < 50; k++) {                       // a few darker flecks
+        ellipse(ctx, x0 + r() * s, y0 + r() * s, 1 + r() * 2.5, 0.4 + r() * 0.5, 0, `rgba(160,150,135,${0.1 + r() * 0.15})`);
+      }
+      ctx.restore();
+    }
+    speckle(ctx, r, 9000, 1, 0.07);
+    grid(ctx, n, n, 'rgba(160,152,140,0.6)', 1.6);
+  },
   // stone-look floor tile 60 × 60 (tile scale 1.2: 2 × 2), fine grain and soft relief, thin dark grout
   stoneTile60(ctx, r) {
     base(ctx, 236);

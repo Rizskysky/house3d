@@ -144,7 +144,7 @@ export function createViewer(container) {
     controls.target.set(...preset.target);
     // narrow (portrait) screens: pull aerial views back so the whole lot fits
     const aspect = container.clientWidth / Math.max(container.clientHeight, 1);
-    if (aspect < 1 && preset.pos[1] > 3) {
+    if (aspect < 1 && preset.pos[1] > 3 && !preset.inside) {      // `inside`: an indoor view on lantai 2, keep it in the room
       const dir = camera.position.clone().sub(controls.target);
       camera.position.copy(controls.target).add(dir.multiplyScalar(Math.pow(1 / aspect, 0.75)));
     }
