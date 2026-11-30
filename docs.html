@@ -99,7 +99,7 @@ const legend = `<div class="legend"><span><i style="background:#232220"></i>dind
 
 const ceilLegend = `<div class="legend"><span><i style="background:repeating-linear-gradient(45deg,#ECE7DC 0 3px,#B9B1A3 3px 4px)"></i>drop ceiling (pinggiran turun)</span>
   <span><i style="background:#fff"></i>plafon datar / bagian tengah</span><span><i style="background:#F6E3C4;border-color:#C9A36A"></i>celah LED di ujung plafon</span>
-  <span><i style="border:0;border-top:2px dashed #E08A1E;height:0"></i>LED strip 2700–3000K</span><span>⊗ downlight</span><span>● lampu gantung</span></div>`;
+  <span><i style="border:0;border-top:2px dashed #E08A1E;height:0"></i>LED strip 4000K</span><span>⊗ downlight</span><span>● lampu gantung</span></div>`;
 const sched = openingSchedule(data).map((o) => `<tr><td class="code">${o.code}</td><td>${o.kind}</td><td>${o.level.replace('Lantai ', 'Lt ')}</td>
   <td class="n">${num(o.w)}</td><td class="n">${num(o.h)}</td><td class="n">${o.sill ? num(o.sill) : '–'}</td><td>${esc(o.note)}</td></tr>`).join('');
 // technical notes split over pages by text length so nothing is clipped on A4

@@ -256,7 +256,7 @@ export function buildHouse(data, state) {
         const g = box([x - 0.06, y - 0.025, x - 0.01, y + 0.025], zz, 0.005, glow, { noShadow: true }); g.userData.lamp = true;
       }
       for (const dir of [1, -1]) {
-        const sp = new THREE.SpotLight(l.color || '#FFD9A8', l.power || 5, l.range || 3, 0.42, 0.6, 2);
+        const sp = new THREE.SpotLight(l.color || '#FFE9D0', l.power || 5, l.range || 3, 0.42, 0.6, 2);
         sp.position.set(x - 0.09, z + dir * 0.09, y);
         sp.target.position.set(x - 0.02, z + dir * 2, y);
         sp.userData.nightOnly = true; sp.visible = false;
@@ -270,7 +270,7 @@ export function buildHouse(data, state) {
       const m = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.015, 16), glow);
       m.position.set(x, z, y); m.userData.lamp = true; add(m, { shadow: false });
     }
-    const light = new THREE.PointLight(l.color || '#FFD9A8', l.power || 12, l.range || 7, 2);
+    const light = new THREE.PointLight(l.color || '#FFE9D0', l.power || 12, l.range || 7, 2);
     light.position.set(x, l.kind === 'up' ? z + 0.3 : l.kind === 'strip' ? z : z - 0.12, y);
     light.userData.nightOnly = true; light.visible = false;
     root.add(light);
@@ -369,10 +369,10 @@ function mergeStatic(root) {
   }
 }
 
-// one shared glowing material for light fixtures; the viewer turns its glow on at night
+// one shared glowing material for light fixtures (interior 4000K); the viewer turns its glow on at night
 let lampMat = null;
 function lampMaterial() {
-  if (!lampMat) lampMat = new THREE.MeshStandardMaterial({ color: '#F4EFE6', emissive: new THREE.Color('#FFD9A8'), emissiveIntensity: 0, roughness: 0.4 });
+  if (!lampMat) lampMat = new THREE.MeshStandardMaterial({ color: '#F4EFE6', emissive: new THREE.Color('#FFE9D0'), emissiveIntensity: 0, roughness: 0.4 });
   return lampMat;
 }
 

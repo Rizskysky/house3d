@@ -524,6 +524,25 @@ const BUILDERS = {
     }
   },
 
+  // recessed soap niche seen from the room: darker tile-lined back, matte black trim around the opening,
+  // LED strip tucked under the top edge (glows at night). The wall stays solid, so the depth is suggested only.
+  niche(k, W, D, h) {
+    const tr = 0.012;
+    k.box('nicheBack', [-W / 2, W / 2], [0, h], [-D / 2, D / 2 - 0.004]);
+    k.box('black', [-W / 2 - tr, W / 2 + tr], [h, h + tr], [-D / 2, D / 2]);
+    k.box('black', [-W / 2 - tr, W / 2 + tr], [-tr, 0], [-D / 2, D / 2]);
+    k.box('black', [-W / 2 - tr, -W / 2], [0, h], [-D / 2, D / 2]);
+    k.box('black', [W / 2, W / 2 + tr], [0, h], [-D / 2, D / 2]);
+    k.box('led', [-W / 2 + 0.02, W / 2 - 0.02], [h - 0.014, h - 0.004], [-D / 2, D / 2 - 0.002]);
+  },
+
+  // electric storage water heater, box type, wall-mounted (front at +z), two pipes down to the wall
+  waterHeater(k, W, D, h) {
+    k.box('white', [-W / 2, W / 2], [0, h], [-D / 2, D / 2], 0.03);
+    k.box('steelDark', [-0.06, 0.06], [h * 0.55, h * 0.63], [D / 2 - 0.002, D / 2 + 0.004], 0.004);
+    for (const x of [-0.08, 0.08]) k.cyl('steel', x, -D / 2 + 0.06, -0.14, 0, 0.011);
+  },
+
   // wall-mounted split AC indoor unit (front at +z, louver at the bottom front)
   acIndoor(k, W, D, h) {
     k.box('white', [-W / 2, W / 2], [0, h], [-D / 2, D / 2], 0.03);
