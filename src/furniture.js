@@ -72,6 +72,19 @@ function kit(g, M, meterUV) {
   };
 }
 
+// a flat plate (worktop, sink rim) with a rectangular hole [xa, xb, za, zb] (corner radius r), top at yTop, `thick` down
+function plateWithHole(k, m, [x0, x1], [z0, z1], [xa, xb, za, zb], yTop, thick, r) {
+  const plate = new THREE.Shape(), hole = new THREE.Path();
+  plate.moveTo(x0, z0); plate.lineTo(x1, z0); plate.lineTo(x1, z1); plate.lineTo(x0, z1); plate.closePath();
+  hole.moveTo(xa + r, za); hole.lineTo(xb - r, za); hole.quadraticCurveTo(xb, za, xb, za + r); hole.lineTo(xb, zb - r);
+  hole.quadraticCurveTo(xb, zb, xb - r, zb); hole.lineTo(xa + r, zb); hole.quadraticCurveTo(xa, zb, xa, zb - r);
+  hole.lineTo(xa, za + r); hole.quadraticCurveTo(xa, za, xa + r, za);
+  plate.holes.push(hole);
+  const mesh = k.extrude(m, plate, thick, 0);
+  mesh.rotation.x = Math.PI / 2; mesh.position.y = yTop;          // shape (x, z) lies in plan; extrudes down from yTop
+  return mesh;
+}
+
 // a run of cabinet doors (or drawers) on the front face
 function fronts(k, m, W, D, ya, yb, n, { handle = 'v', gap = 0.004, inset = 0.003, proud = 0.018, handles = true } = {}) {
   const dw = (W - inset * 2) / n;
@@ -175,14 +188,25 @@ const BUILDERS = {
     for (let b = 0; b < 3; b++) k.box(['cloth2', 'linen', 'sage'][b], [-W / 2 + 0.06 + b * 0.16, -W / 2 + 0.2 + b * 0.16], [1.77, 1.9], [-D / 2 + 0.06, D / 2 - 0.1], 0.02);
   },
 
-  // base cabinets with worktop; doors sized ~60 cm; optional `sinkAt` / `cookAt` (m from the left end)
+  // base cabinets with worktop; doors sized ~60 cm. `flush`: worktop flush with the doors (no 2 cm lip), so the
+  // rect depth is the worktop depth. `sinkAt` (m from the left end to the sink centre) cuts a `sinkCut` [w, d]
+  // hole for a topmount sink, centred in the worktop depth; the carcass under it drops by `sinkDepth`.
   kitchen(k, W, D, h, it) {
-    const m = it.mat || 'oak', top = it.top || 'white';
+    const m = it.mat || 'oak', top = it.top || 'white', lip = it.flush ? 0 : 0.02;
     k.box('charcoal', [-W / 2, W / 2], [0, 0.1], [-D / 2, D / 2 - 0.06]);
-    k.box(m, [-W / 2, W / 2], [0.1, h - 0.04], [-D / 2, D / 2 - 0.02]);
     const n = it.doors || Math.max(1, Math.round(W / 0.6));
+    if (it.sinkAt == null) {
+      k.box(m, [-W / 2, W / 2], [0.1, h - 0.04], [-D / 2, D / 2 - 0.02]);
+      k.box(top, [-W / 2, W / 2], [h - 0.04, h], [-D / 2, D / 2 + lip], 0.004);
+    } else {
+      const [cw, cd] = it.sinkCut || [0.788, 0.488], cx = -W / 2 + it.sinkAt, cz = lip / 2;
+      const xa = cx - cw / 2, xb = cx + cw / 2, za = cz - cd / 2, zb = cz + cd / 2;
+      k.box(m, [-W / 2, xa], [0.1, h - 0.04], [-D / 2, D / 2 - 0.02]);
+      k.box(m, [xb, W / 2], [0.1, h - 0.04], [-D / 2, D / 2 - 0.02]);
+      k.box(m, [xa, xb], [0.1, h - (it.sinkDepth ?? 0.26)], [-D / 2, D / 2 - 0.02]);     // room for the bowl
+      plateWithHole(k, top, [-W / 2, W / 2], [-D / 2, D / 2 + lip], [xa, xb, za, zb], h, 0.04, 0.008);   // worktop in one piece
+    }
     fronts(k, m, W, D - 0.04, 0.1, h - 0.04, n, { handle: 'h' });
-    k.box(top, [-W / 2, W / 2], [h - 0.04, h], [-D / 2, D / 2 + 0.02], 0.004);
     if (it.backsplash) k.box(it.backsplash, [-W / 2, W / 2], [h, h + 0.55], [-D / 2, -D / 2 + 0.012]);
   },
 
@@ -390,11 +414,34 @@ const BUILDERS = {
     }
   },
 
-  sink(k, W, D) {
-    k.box('steel', [-W / 2, W / 2], [-0.002, 0.008], [-D / 2, D / 2], 0.004);
-    k.box('steelDark', [-W / 2 + 0.03, W / 2 - 0.03], [-0.001, 0.009], [-D / 2 + 0.03, D / 2 - 0.03]);
-    k.cyl('black', 0, -D / 2 - 0.02, 0.0, 0.3, 0.014);
-    const spout = k.torus('black', 0, 0.3, -D / 2 + 0.08, 0.1, 0.012, 0); spout.rotation.y = Math.PI / 2;
+  // topmount sink: rim W × D, one bowl `bowl` [w, d, depth] dropped into the worktop cutout (kitchen `sinkAt`),
+  // a tap ledge notch `notch` [w, d] at the back of the bowl (centre offset `tapAt`), the tap on that ledge.
+  // Without `bowl` it is drawn flat (a plate on the worktop).
+  sink(k, W, D, h, it) {
+    const tx = it.tapAt ?? 0, tz = -D / 2 + (it.tapFromBack ?? 0.05);
+    if (!it.bowl) {
+      k.box('steel', [-W / 2, W / 2], [-0.002, 0.008], [-D / 2, D / 2], 0.004);
+      k.box('steelDark', [-W / 2 + 0.03, W / 2 - 0.03], [-0.001, 0.009], [-D / 2 + 0.03, D / 2 - 0.03]);
+    } else {
+      const [bw, bd, dep] = it.bowl, [nw, nd] = it.notch || [0, 0], bx = bw / 2, bz = bd / 2, t = 0.006, rim = 0.008;
+      plateWithHole(k, 'steel', [-W / 2, W / 2], [-D / 2, D / 2], [-bx, bx, -bz, bz], rim, rim, 0.05);  // rim around the bowl
+      k.box('steel', [-bx, bx], [-dep - t, -dep], [-bz, bz]);                           // bowl: bottom + four walls
+      k.box('steel', [-bx - t, -bx], [-dep - t, rim], [-bz, bz]);
+      k.box('steel', [bx, bx + t], [-dep - t, rim], [-bz, bz]);
+      k.box('steel', [-bx - t, bx + t], [-dep - t, rim], [bz, bz + t]);
+      k.box('steel', [-bx - t, bx + t], [-dep - t, rim], [-bz - t, -bz]);
+      if (nw) k.box('steel', [tx - nw / 2, tx + nw / 2], [-dep, rim], [-bz, -bz + nd], 0.01);   // tap ledge notch
+      k.cyl('steelDark', 0, -0.04, -dep, -dep + 0.004, 0.055);                           // 3½" waste
+      k.cyl('black', 0, -0.04, -dep + 0.001, -dep + 0.005, 0.03);
+    }
+    const tap = it.tapMat || 'black', th = 0.3;                                         // gooseneck tap on the ledge
+    k.cyl(tap, tx, tz, 0.008, 0.03, 0.025);
+    k.cyl(tap, tx, tz, 0.03, th, 0.013);
+    const arc = new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.012, 8, 20, Math.PI), k.M(tap));
+    arc.position.set(tx, th, tz + 0.1); arc.rotation.y = Math.PI / 2; arc.castShadow = true;
+    k.group.add(arc);
+    k.cyl(tap, tx, tz + 0.2, th - 0.06, th, 0.015);
+    k.box(tap, [tx + 0.012, tx + 0.075], [0.2, 0.213], [tz - 0.007, tz + 0.007], 0.004);  // lever
   },
 
   hood(k, W, D, h, it) {

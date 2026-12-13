@@ -76,6 +76,8 @@ Opening `type` values: `door` (gap; with `hinge` `start`/`end`, `side` ±1 and o
 
 ## Notes on data types
 
+Kitchen runs (`type: "kitchen"`): `flush: true` makes the worktop flush with the doors (the rect depth is then the worktop depth); `sinkAt` (m from the left end to the sink centre) with `sinkCut` [w, d] cuts the sink hole in the worktop. A `sink` with `bowl` [w, d, depth] and optional `notch` [w, d] (tap ledge) is drawn dropped into that hole, with the tap on the ledge.
+
 Roster walls (`kind: "roster"`) accept `open` like other walls; a `gate` opening draws a closed slatted leaf, or a roster-pattern leaf with `"leaf": "roster"`. Furniture type `pot` is a tall round garden pot (put the tree in `plants`).
 
 ## Viewer controls
