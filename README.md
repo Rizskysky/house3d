@@ -29,7 +29,7 @@ src/geometry.js     house.json → three.js meshes (walls, openings, stairs, roo
 src/furniture.js    parametric furniture, fixtures, cars and plants, sized from each item's rect
 src/textures.js     procedural material patterns (wood, plaster, stone, terrazzo, grass…), drawn on canvas
 src/plan.js         2D floor plans (SVG, 1:100 on A4) and the door/window schedule
-docs.html           contractor documents: summary, floor plans, ceiling plans, door/window schedule, technical notes, renders (print to PDF)
+docs.html           contractor documents: summary, floor plans, ceiling plans, power/data + lighting plans, panel diagram, door/window schedule, technical notes, renders (print to PDF)
 src/stair.js        winder (anak tangga putar) geometry shared by the model, plans and walk mode
 src/walk.js         first-person walk: collision and floor heights from house.json
 src/viewer.js       renderer, sky, lights, shadows, ambient occlusion, day/night, camera, PNG snapshot
@@ -66,6 +66,7 @@ A `rect` is always `[x0, y0, x1, y1]`. In three.js, `x → X`, `z → Y` (up), `
 | `cars`, `plants` | position and size | |
 | `context.houses` | simple neighbor blocks (toggle "Tetangga") | |
 | `notes` | technical notes for the contractor, grouped by `topic`, shown in docs.html | add a note |
+| `electrical` | electrical design for docs.html: `circuits` (panel groups; `ess` = on the backup busbar), `points` (sockets, data, AC/WH points: `lv`, `at` on the wall centerline, `dir` facing the room, `h` box height, `t` type, `c` circuit), `switches` (`g` gangs, `two` = two-way partner), `lights` (`t` fixture type, `sw` switch+gang, `path` for LED strips), `scenes`, `notes`. Not used by the 3D viewer (night lamps stay in `lights`) | move a socket or a lamp |
 | `cameras` | camera presets (`pos`, `target`, optional `fov`) shown as buttons | add a viewpoint |
 | `walk` | walk-mode `start` and `spots` (`label`, `level`, `at` [x, y], `yaw` in degrees, 0 = facing the back, −90 = facing east) | add a place to jump to |
 

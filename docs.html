@@ -21,7 +21,7 @@ html, body { margin: 0; background: #E9E6DF; color: var(--ink); font-family: var
 .toolbar a { color: var(--accent); background: transparent; }
 .page { width: 210mm; min-height: 297mm; margin: 12px auto; padding: 14mm 14mm 12mm; background: var(--paper); box-shadow: 0 1px 6px rgba(0,0,0,0.12);
   display: flex; flex-direction: column; overflow: hidden; }
-@media (max-width: 820px) { .page { width: auto; min-height: 0; margin: 12px 16px; padding: 18px 16px; } .plan { width: 100% !important; height: auto !important; } }
+@media (max-width: 820px) { .page { width: auto; min-height: 0; margin: 12px 16px; padding: 18px 16px; } .plan, .sld { width: 100% !important; height: auto !important; } }
 header.ph { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--line); padding-bottom: 6px; margin-bottom: 10px; }
 header.ph h2 { font-family: var(--display); font-weight: 600; font-size: 19px; margin: 0; }
 header.ph span { color: var(--muted); font-size: 11px; }
@@ -54,6 +54,9 @@ td.code { font-weight: 600; color: var(--accent); white-space: nowrap; }
 .renders figure { margin: 0; }
 .renders img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 6px; background: var(--chip); }
 .renders figcaption { font-size: 11px; color: var(--muted); margin-top: 2px; }
+/* print: plans keep their drawn size (true scale) instead of stretching to the page width */
+@media print { svg.mep { width: 146.7mm !important; height: 208mm !important; } svg.plan:not(.mep) { width: 124mm !important; height: 174mm !important; }
+  .renders img { aspect-ratio: 16 / 9; } }
 @page { size: A4; margin: 0; }
 @media print {
   html, body { background: #fff; }
@@ -67,9 +70,10 @@ td.code { font-weight: 600; color: var(--accent); white-space: nowrap; }
 <main id="doc"><p style="text-align:center;padding:40px">Memuat dokumen…</p></main>
 <script type="module">
 const bust = `?v=${Date.now()}`;
-const { planSVG, ceilingSVG, openingSchedule } = await import(`./src/plan.js${bust}`);
+const { planSVG, ceilingSVG, openingSchedule, powerSVG, lightingSVG, singleLineSVG } = await import(`./src/plan.js${bust}`);
 const data = await (await fetch('data/house.json', { cache: 'no-cache' })).json();
 const imgDir = 'docs/img';
+const NOTE_BUDGET = 5200;   // characters per A4 page of technical notes
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const num = (v, d = 2) => v.toLocaleString('id-ID', { minimumFractionDigits: d, maximumFractionDigits: d });
 const norm = ([a, b, c, d]) => [Math.min(a, c), Math.min(b, d), Math.max(a, c), Math.max(b, d)];
@@ -87,7 +91,7 @@ const roomTable = (levels) => `<table class="rooms"><thead><tr><th>Ruang</th><th
 
 const lb = data.meta.lb;
 const cover = `<h1>Rumah Japandi Tropis</h1>
-  <p class="lede">Dokumen kontraktor: denah, daftar pintu & jendela, dan catatan teknis. Dibuat otomatis dari data model 3D, jadi selalu sama dengan model.</p>
+  <p class="lede">Dokumen kontraktor: denah, denah plafon, listrik & lampu, daftar pintu & jendela, dan catatan teknis. Dibuat otomatis dari data model 3D, jadi selalu sama dengan model.</p>
   <img class="hero" src="${imgDir}/all-corner.jpg" alt="Tampak dari tikungan jalan">
   <div class="stats"><div><b>9 × 14 m</b><span>tanah, posisi hook</span></div><div><b>±${lb.total} m²</b><span>luas bangunan</span></div>
     <div><b>±${lb.lt1} m²</b><span>lantai 1</span></div><div><b>±${lb.lt2} m²</b><span>lantai 2</span></div></div>
@@ -102,15 +106,95 @@ const ceilLegend = `<div class="legend"><span><i style="background:repeating-lin
   <span><i style="border:0;border-top:2px dashed #E08A1E;height:0"></i>LED strip 4000K</span><span>⊗ downlight</span><span>● lampu gantung</span></div>`;
 const sched = openingSchedule(data).map((o) => `<tr><td class="code">${o.code}</td><td>${o.kind}</td><td>${o.level.replace('Lantai ', 'Lt ')}</td>
   <td class="n">${num(o.w)}</td><td class="n">${num(o.h)}</td><td class="n">${o.sill ? num(o.sill) : '–'}</td><td>${esc(o.note)}</td></tr>`).join('');
-// technical notes split over pages by text length so nothing is clipped on A4
-const noteHtml = (n) => `<h3>${esc(n.topic)}</h3><ul>${n.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`;
+// technical notes split over pages by text length so nothing is clipped on A4; a long topic continues on the next page
 const notePages = [[]];
 let used = 0;
 for (const n of data.notes || []) {
-  const len = n.topic.length + n.items.reduce((a, i) => a + i.length + 60, 0);
-  if (used + len > 5900 && notePages[notePages.length - 1].length) { notePages.push([]); used = 0; }
-  notePages[notePages.length - 1].push(noteHtml(n)); used += len;
+  let chunk = [], first = true;
+  const flush = () => { if (chunk.length) notePages[notePages.length - 1].push(`<h3>${esc(n.topic)}${first ? '' : ' (lanjutan)'}</h3><ul>${chunk.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`); chunk = []; first = false; };
+  used += n.topic.length + 80;
+  for (const i of n.items) {
+    const len = i.length + 60;
+    if (used + len > NOTE_BUDGET && (notePages[notePages.length - 1].length || chunk.length)) { flush(); notePages.push([]); used = n.topic.length + 80; }
+    chunk.push(i); used += len;
+  }
+  flush();
 }
+
+// ---------- listrik & lampu (data.electrical)
+const EL = data.electrical || {};
+const ico = (inner, vb = '-0.16 -0.16 0.32 0.32') => `<svg viewBox="${vb}" width="15" height="15" style="vertical-align:middle;margin-right:4px">${inner}</svg>`;
+const half = (fill, stroke, sw = 0.014) => `<path d="M-0.1,0.04 A0.1,0.1 0 0 1 0.1,0.04 Z" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/><line x1="0" y1="0.04" x2="0" y2="-0.06" stroke="${stroke}" stroke-width="0.012"/>`;
+const sq = (t, fill = '#fff', stroke = '#232220') => `<rect x="-0.09" y="-0.09" width="0.18" height="0.18" fill="${fill}" stroke="${stroke}" stroke-width="0.016"/><text y="0.03" font-size="0.08" font-weight="700" text-anchor="middle">${t}</text>`;
+const powerLegend = `<div class="legend">
+  <span>${ico(half('#fff', '#232220'))}stopkontak ganda (tanpa garis: tunggal)</span>
+  <span>${ico(half('#E9A84F', '#8A5A1C'))}jalur esensial (tetap menyala lewat power station)</span>
+  <span>${ico(half('#E3EEF6', '#2F6F9C', 0.022))}IP44 (basah/luar)</span>
+  <span>${ico(half('#fff', '#232220') + '<circle cx="0.045" cy="0" r="0.02"/>')}+ USB-C</span>
+  <span>${ico('<rect x="-0.1" y="-0.1" width="0.2" height="0.2" fill="#fff" stroke="#232220" stroke-width="0.018"/>' + '<path d="M-0.065,0.02 A0.065,0.065 0 0 1 0.065,0.02 Z" fill="#fff" stroke="#232220" stroke-width="0.012"/>')}floor box</span>
+  <span>${ico(sq('AC'))}AC · ${ico(sq('WH'))}water heater · ${ico(sq('P'))}isolator pompa</span>
+  <span>${ico(sq('IN', '#E9A84F', '#8A5A1C'))}inlet cadangan · ${ico(sq('EV'))}pipa kosong EV</span>
+  <span>${ico('<polygon points="-0.08,0.06 0.08,0.06 0,-0.08" fill="#3E6E8E"/>')}LAN Cat6 (2D = 2 titik)</span>
+  <span>${ico('<circle r="0.11" fill="#fff" stroke="#3E6E8E" stroke-width="0.016"/><text y="0.03" font-size="0.08" font-weight="700" text-anchor="middle" fill="#3E6E8E">AP</text>')}access point · CCTV · BV bel video</span>
+  <span>${ico('<circle r="0.11" fill="#fff" stroke="#B0473A" stroke-width="0.016"/><text y="0.03" font-size="0.08" font-weight="700" text-anchor="middle" fill="#B0473A">AS</text>')}detektor asap · G detektor gas</span>
+  <span>label <b>L1·40</b> = grup L1, as dus 40 cm dari lantai jadi</span></div>`;
+const dl = '<circle r="0.08" fill="#fff" stroke="#232220" stroke-width="0.015"/><path d="M-0.055,-0.055 L0.055,0.055 M0.055,-0.055 L-0.055,0.055" stroke="#232220" stroke-width="0.012"/>';
+const lightLegend = `<div class="legend">
+  <span>${ico(dl)}downlight 4000K CRI ≥90</span>
+  <span>${ico('<circle r="0.11" fill="none" stroke="#2F6F9C" stroke-width="0.016"/>' + dl)}downlight IP44/IP65 (KM)</span>
+  <span>${ico('<circle r="0.085" fill="#E6E2DA" stroke="#232220" stroke-width="0.015"/>')}lampu tempel</span>
+  <span>${ico('<circle r="0.14" fill="none" stroke="#232220" stroke-width="0.012"/><circle r="0.08" fill="#232220"/>')}lampu gantung</span>
+  <span>${ico('<line x1="-0.15" x2="0.15" stroke="#E08A1E" stroke-width="0.04" stroke-dasharray="0.08 0.04"/>')}LED strip 4000K</span>
+  <span>${ico('<line x1="-0.15" x2="0.15" stroke="#E08A1E" stroke-width="0.025" stroke-dasharray="0.03 0.03"/>')}LED rendah (kolong, niche)</span>
+  <span>${ico('<rect x="-0.07" y="-0.07" width="0.14" height="0.14" rx="0.02" fill="#FFF1DC" stroke="#E08A1E" stroke-width="0.016"/>')}step light / lampu kaki</span>
+  <span>${ico('<circle cy="0.04" r="0.065" fill="#FFF1DC" stroke="#232220" stroke-width="0.013"/>')}lampu baca</span>
+  <span>${ico('<circle r="0.085" fill="#F7DDBB" stroke="#232220" stroke-width="0.015"/>')}lampu luar 2700–3000K (sorot tanam, up-down)</span>
+  <span>${ico(sq('EF'))}exhaust fan · kipas: lingkaran bilah putus-putus</span>
+  <span>${ico('<circle r="0.06" fill="#2F5D4A"/><line x2="0.11" y2="-0.11" stroke="#2F5D4A" stroke-width="0.016"/>')}saklar (gelombang = dimmer) · ${ico('<path d="M-0.09,0.03 A0.09,0.09 0 0 1 0.09,0.03 Z" fill="#fff" stroke="#2F5D4A" stroke-width="0.016"/>')}sensor gerak</span>
+  <span>garis putus berwarna = kabel saklar → lampu (indikatif) · label <b>S2 abc·120</b> = saklar S2, gang a–c, 120 cm</span></div>`;
+
+const circTable = `<table class="sched"><thead><tr><th>Grup</th><th>Melayani</th><th>Proteksi</th><th>Kabel</th></tr></thead><tbody>` +
+  (EL.circuits || []).map((c) => `<tr><td class="code" style="${c.ess ? 'color:#8A5A1C' : ''}">${c.id}</td><td style="white-space:normal">${esc(c.name)}${c.ess ? ' <b style="color:#8A5A1C">· esensial</b>' : ''}</td><td>${esc(c.prot)}</td><td>${esc(c.cable)}</td></tr>`).join('') + '</tbody></table>';
+const ul = (items) => `<ul>${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`;
+const elNote = (k) => (EL.notes || []).find((n) => n.topic.startsWith(k)) || { topic: k, items: [] };
+const heights = `<table class="sched"><thead><tr><th>Titik</th><th class="n">Tinggi as dus (m)</th></tr></thead><tbody>` +
+  (EL.meta?.heights || []).map(([a, b]) => `<tr><td>${esc(a)}</td><td class="n">${esc(b)}</td></tr>`).join('') + '</tbody></table>';
+const scenes = `<table class="sched"><thead><tr><th>Skenario</th><th>Ruang keluarga + makan</th><th>Kamar</th><th>Luar</th></tr></thead><tbody>` +
+  (EL.scenes || []).map((s) => `<tr><td style="white-space:normal;font-weight:600">${esc(s.name)}</td><td style="white-space:normal">${esc(s.living)}</td><td style="white-space:normal">${esc(s.rooms)}</td><td style="white-space:normal">${esc(s.out)}</td></tr>`).join('') + '</tbody></table>';
+const swTable = `<table class="sched"><thead><tr><th>Saklar</th><th>Ruang</th><th class="n">Tinggi</th><th>Gang</th></tr></thead><tbody>` +
+  (EL.switches || []).map((s) => `<tr><td class="code">${s.id}</td><td>${esc(s.room)}</td><td class="n">${s.h ? num(s.h) : s.t === 'pir' ? 'plafon' : '–'}</td><td style="white-space:normal">${s.g.map((g) => `<b>${g.k}</b> ${esc(g.label)}${g.dim ? ' (dimmer)' : ''}${g.two ? ` ↔ ${g.two}` : ''}`).join('; ')}${s.note ? `<br><span style="color:#6B665E">${esc(s.note)}</span>` : ''}</td></tr>`).join('') + '</tbody></table>';
+// recap per room
+const rec = new Map();
+const R0 = () => ({ dus: 0, lub: 0, usb: 0, ip: 0, khusus: [], lan: 0, lampu: 0, saklar: 0 });
+for (const p of EL.points || []) {
+  const r = rec.get(p.room) || R0(); rec.set(p.room, r);
+  if (p.t === 'socket' || p.t === 'floor') { r.dus++; r.lub += 2; }
+  else if (p.t === 'single' && !p.lab) { r.dus++; r.lub += 1; }
+  if (p.usb) r.usb++; if (p.ip && ['socket', 'single'].includes(p.t)) r.ip++;
+  if (['ac', 'wh', 'iso', 'gas', 'ev', 'inlet'].includes(p.t) || p.lab) r.khusus.push({ ac: 'AC', wh: 'WH', iso: 'pompa', gas: 'detektor gas', ev: 'EV', inlet: 'inlet' }[p.t] || p.lab);
+  if (p.c === 'E5') r.khusus.push('kulkas');
+  if (p.t === 'lan') r.lan += p.n || 1; if (['ap', 'cctv', 'bell'].includes(p.t)) r.lan += 1;
+}
+for (const l of EL.lights || []) { const r = rec.get(l.room) || R0(); rec.set(l.room, r); r.lampu++; }
+for (const s of EL.switches || []) { const r = rec.get(s.room) || R0(); rec.set(s.room, r); r.saklar++; }
+const tot = R0();
+const recRows = [...rec.entries()].map(([room, r]) => { for (const k of ['dus', 'lub', 'usb', 'ip', 'lan', 'lampu', 'saklar']) tot[k] += r[k];
+  return `<tr><td>${esc(room)}</td><td class="n">${r.dus || '–'}</td><td class="n">${r.lub || '–'}</td><td class="n">${r.usb || '–'}</td><td class="n">${r.ip || '–'}</td><td>${esc(r.khusus.join(', ')) || '–'}</td><td class="n">${r.lan || '–'}</td><td class="n">${r.lampu || '–'}</td><td class="n">${r.saklar || '–'}</td></tr>`; }).join('');
+const recap = `<table class="sched"><thead><tr><th>Ruang</th><th class="n">Dus</th><th class="n">Lubang</th><th class="n">USB-C</th><th class="n">IP44</th><th>Khusus</th><th class="n">Data</th><th class="n">Lampu</th><th class="n">Saklar</th></tr></thead><tbody>${recRows}
+  <tr style="font-weight:600"><td>Total</td><td class="n">${tot.dus}</td><td class="n">${tot.lub}</td><td class="n">${tot.usb}</td><td class="n">${tot.ip}</td><td></td><td class="n">${tot.lan}</td><td class="n">${tot.lampu}</td><td class="n">${tot.saklar}</td></tr></tbody></table>
+  <p style="color:#6B665E;font-size:11px;margin:4px 0 0">Dus = titik stopkontak (ganda dihitung 2 lubang, floor box 2 lubang). Data = LAN + AP + CCTV + bel video. Lampu = titik/garis lampu, termasuk exhaust dan kipas.</p>`;
+const elPages = () => !EL.points ? '' : [
+  page('Denah Stopkontak & Data Lantai 1', `<div class="plan-wrap">${powerSVG(data, 'lt1')}</div>${powerLegend}`, 'termasuk tapak · 1:75 di A4'),
+  page('Denah Stopkontak & Data Lantai 2', `<div class="plan-wrap">${powerSVG(data, 'lt2')}</div>${powerLegend}`, '1:75 di A4'),
+  page('Denah Lampu & Saklar Lantai 1', `<div class="plan-wrap">${lightingSVG(data, 'lt1')}</div>${lightLegend}`, 'termasuk tapak · 1:75 di A4'),
+  page('Denah Lampu & Saklar Lantai 2', `<div class="plan-wrap">${lightingSVG(data, 'lt2')}</div>${lightLegend}`, '1:75 di A4'),
+  page('Panel & Grup Listrik', `<div class="plan-wrap">${singleLineSVG(data)}</div><p class="lede" style="font-size:12px;margin:6px 0 8px">PHB: ${esc(EL.panel.where)}. PLN ${esc(EL.meta.pln)}.</p>${circTable}`, 'diagram garis tunggal · ' + (EL.meta?.std || '')),
+  page('Listrik 24 Jam & Pemasangan', `<div class="cols"><div class="notes"><h3>${esc(elNote('Listrik 24 jam').topic)}</h3>${ul(elNote('Listrik 24 jam').items)}<h3>PHB (panel utama)</h3>${ul(EL.panel.items)}</div>
+    <div class="notes"><h3>${esc(elNote('Pemasangan').topic)}</h3>${ul(elNote('Pemasangan').items)}</div></div>`, 'untuk pemilik, kontraktor, dan tukang listrik'),
+  page('Konsep Lampu & Skenario', `<div class="notes"><h3>${esc(elNote('Lampu').topic)}</h3>${ul(elNote('Lampu').items)}<h3>Skenario malam (dimmer)</h3>${scenes}</div>`, 'interior 4000K CRI ≥90 · luar 2700–3000K'),
+  page('Jadwal Saklar', `<div class="notes">${swTable}</div>`, 'tinggi = as dus dari lantai jadi (m)'),
+  page('Rekap Titik & Tinggi Pemasangan', `<div class="notes"><h3>Rekap titik per ruang</h3>${recap}<h3>Tinggi pemasangan</h3><div style="max-width:60%">${heights}</div></div>`, 'tinggi = as dus dari lantai jadi (m)'),
+].join('');
 
 const renders = [['all-corner-malam', 'Tampak tikungan, malam'], ['all-living', 'Ruang keluarga, dapur, meja makan'], ['all-garden', 'Taman dari deck ke pintu P14'], ['teras-depan', 'Teras depan'],
   ['lt1-iso', 'Potongan lantai 1'], ['lt2-iso', 'Potongan lantai 2'], ['all-corner', 'Tampak tikungan, siang'], ['all-depan', 'Tampak depan: jendela J13, carport 1 mobil']]
@@ -122,6 +206,7 @@ document.getElementById('doc').innerHTML =
   page('Denah Lantai 2', `<div class="plan-wrap">${planSVG(data, 'lt2')}</div>${legend}`, '1:100 di A4') +
   page('Denah Plafon Lantai 1', `<div class="plan-wrap">${ceilingSVG(data, 'lt1')}</div>${ceilLegend}`, 'tinggi dari lantai jadi · 1:100 di A4') +
   page('Denah Plafon Lantai 2', `<div class="plan-wrap">${ceilingSVG(data, 'lt2')}</div>${ceilLegend}`, 'tinggi dari lantai jadi · 1:100 di A4') +
+  elPages() +
   page('Pintu & Jendela', `<table class="sched"><thead><tr><th>Kode</th><th>Jenis</th><th>Lantai</th><th class="n">Lebar</th><th class="n">Tinggi</th><th class="n">Ambang</th><th>Keterangan</th></tr></thead><tbody>${sched}</tbody></table>`, 'meter; tinggi = tinggi bukaan, ambang = tinggi dari lantai') +
   notePages.map((ns, i) => page(notePages.length > 1 ? `Catatan Teknis (${i + 1}/${notePages.length})` : 'Catatan Teknis', `<div class="notes">${ns.join('')}</div>`)).join('') +
   page('Tampak 3D', `<div class="renders">${renders}</div>`, 'render dari model 3D') +
