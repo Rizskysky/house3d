@@ -51,8 +51,8 @@ function kit(g, M, meterUV) {
       const mesh = add(new THREE.CylinderGeometry(r, r, Math.abs(xb - xa), 10), mat(m), (xa + xb) / 2, y, z);
       mesh.rotation.z = Math.PI / 2; return mesh;
     },
-    rodZ(m, x, y, za, zb, r) {
-      const mesh = add(new THREE.CylinderGeometry(r, r, Math.abs(zb - za), 10), mat(m), x, y, (za + zb) / 2);
+    rodZ(m, x, y, za, zb, r, seg = 10) {
+      const mesh = add(new THREE.CylinderGeometry(r, r, Math.abs(zb - za), seg), mat(m), x, y, (za + zb) / 2);
       mesh.rotation.x = Math.PI / 2; return mesh;
     },
     ball(m, x, y, z, r, sx = 1, sy = 1, sz = 1, detail = 1) {
@@ -97,6 +97,33 @@ function legs4(k, m, W, D, ya, yb, inset, r, rb = r, round = true) {
     if (round) k.cyl(m, x, z, ya, yb, r, rb, 12);
     else k.box(m, [x - r, x + r], [ya, yb], [z - r, z + r]);
   }
+}
+
+// IKEA EKTORP-style sofa (`type: "sofa"`, `style: "ektorp"`): rolled arms, thick loose seat and back cushions,
+// slipcover down to small hidden feet. `arm` = armrest width (EKTORP 3-seat 0.22: seat 174 cm between the arms;
+// 2-seat 0.24: 131 cm), `seats`, `pillows` = throw-pillow materials (left arm first), seat 45 cm high, 49 cm deep.
+function ektorp(k, W, D, h, it) {
+  const m = it.mat || 'linen', a = it.arm ?? 0.22, seat = 0.45, armTop = 0.64, back = 0.17;
+  for (const x of [-W / 2 + 0.06, W / 2 - 0.06]) for (const z of [-D / 2 + 0.06, D / 2 - 0.06]) k.cyl('black', x, z, 0, 0.025, 0.02, 0.02, 8);
+  k.box(m, [-W / 2 + a - 0.02, W / 2 - a + 0.02], [0.025, 0.34], [-D / 2 + 0.01, D / 2], 0.03);        // seat deck
+  k.box(m, [-W / 2 + a - 0.02, W / 2 - a + 0.02], [0.025, h - 0.08], [-D / 2, -D / 2 + back], 0.05);  // back frame
+  for (const s of [-1, 1]) {                                                                              // rolled arms
+    const out = s * W / 2, inn = s * (W / 2 - a), rr = a * 0.46, body = out - s * 0.022;
+    k.box(m, [Math.min(body, inn), Math.max(body, inn)], [0.025, armTop - rr], [-D / 2, D / 2 - 0.005], 0.03);
+    k.rodZ(m, out - s * rr, armTop - rr, -D / 2, D / 2 - 0.005, rr, 32);
+  }
+  const n = it.seats || 3, sw = (W - 2 * a) / n;
+  for (let i = 0; i < n; i++) {
+    const xa = -W / 2 + a + i * sw;
+    k.box(m, [xa + 0.006, xa + sw - 0.006], [0.33, seat + 0.025], [-D / 2 + back, D / 2 + 0.01], 0.065);       // seat cushion
+    k.box(m, [xa + 0.008, xa + sw - 0.008], [seat, h], [-D / 2 + back - 0.02, -D / 2 + back + 0.22], 0.1)
+      .rotation.x = -0.1;                                                                                        // back cushion
+  }
+  (it.pillows ?? ['sage', 'clay']).forEach((pm, i) => {
+    const s = i % 2 === 0 ? -1 : 1, x0 = s * (W / 2 - a - 0.05);
+    k.box(pm, [s < 0 ? x0 : x0 - 0.42, s < 0 ? x0 + 0.42 : x0], [seat + 0.01, seat + 0.4], [-D / 2 + back + 0.2, -D / 2 + back + 0.33], 0.07)
+      .rotation.z = -s * 0.12;
+  });
 }
 
 // ---------------------------------------------------------------------------
@@ -195,6 +222,7 @@ const BUILDERS = {
   },
 
   sofa(k, W, D, h, it) {
+    if (it.style === 'ektorp') return ektorp(k, W, D, h, it);
     const m = it.mat || 'linen', arm = 0.16, seatTop = 0.45;
     for (const x of [-W / 2 + 0.08, W / 2 - 0.08]) for (const z of [-D / 2 + 0.08, D / 2 - 0.08]) k.cyl('teak', x, z, 0, 0.1, 0.025, 0.018, 10);
     k.box(m, [-W / 2, W / 2], [0.1, 0.32], [-D / 2, D / 2], 0.04);                              // base
@@ -568,6 +596,16 @@ const BUILDERS = {
     k.cyl(m, 0, 0, 0.02, h - 0.03, 0.035, 0.05, 12);
     k.cyl(m, 0, 0, 0, 0.02, r * 0.6, r * 0.6, 24);
     k.cyl('ceramic', 0.05, 0, h, h + 0.09, 0.04, 0.035);
+  },
+
+  // floor lamp: round base, thin pole, drum shade; the shade glows in Malam (material with `emissive`),
+  // the light itself is a `lights` entry
+  floorLamp(k, W, D, h, it) {
+    const r = Math.min(W, D) / 2;
+    k.cyl('black', 0, 0, 0, 0.02, r * 0.7, r * 0.75, 24);
+    k.cyl('black', 0, 0, 0.02, h - 0.12, 0.01, 0.01, 8);
+    const shade = k.cyl(it.mat || 'shade', 0, 0, h - 0.32, h, r * 0.85, r, 28);
+    shade.userData.lamp = true; shade.castShadow = false;
   },
 
   loungeChair(k, W, D, h, it) {
