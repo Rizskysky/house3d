@@ -161,7 +161,11 @@ const BUILDERS = {
     const m = it.mat || 'oak';
     k.box('charcoal', [-W / 2 + 0.03, W / 2 - 0.03], [0, 0.08], [-D / 2, D / 2 - 0.05]);         // recessed plinth
     k.box(m, [-W / 2, W / 2], [0.08, h], [-D / 2, D / 2 - 0.02]);
-    fronts(k, m, W, D - 0.04, 0.08, h, it.doors || Math.max(1, Math.round(W / 0.5)), { handle: 'v' });
+    const n = it.doors || Math.max(1, Math.round(W / 0.5));
+    // `upper` (m): a separate row of top doors under the ceiling (full-height cupboard), pull at the bottom edge
+    const split = it.upper ? h - it.upper : h;
+    fronts(k, m, W, D - 0.04, 0.08, split, n, { handle: 'v' });
+    if (it.upper) fronts(k, m, W, D - 0.04, split, h, n, { handle: 'hb' });
   },
 
   // walk-in hanging rail: open frame, rail with clothes, a shelf above, shoes below
