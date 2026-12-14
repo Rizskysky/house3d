@@ -406,11 +406,30 @@ const BUILDERS = {
     k.box('steel', [W / 2 - 0.07, W / 2 - 0.05], [split + 0.08, split + 0.3], [D / 2, D / 2 + 0.03], 0.006);
   },
 
-  cooktop(k, W, D) {
-    k.box('screen', [-W / 2, W / 2], [0, 0.012], [-D / 2, D / 2], 0.004);
-    for (const x of [-W / 4, W / 4]) {
-      k.torus('steel', x, 0.016, 0, 0.09, 0.008);
-      k.torus('steel', x, 0.016, 0, 0.045, 0.006);
+  // built-in gas hob: glass top W × D on the worktop, `burners` (default 2) evenly spaced across the width, each with
+  // a square cast-iron pan support; one knob per burner at the front centre
+  cooktop(k, W, D, h, it) {
+    const n = it.burners || 2, zc = -0.02, t = 0.009, top = 0.045;
+    const g = Math.min(W / n - 0.1, D - 0.18) / 2;                                      // half size of a pan support
+    k.box(it.glass || 'screen', [-W / 2, W / 2], [0, 0.008], [-D / 2, D / 2], 0.006);
+    for (let i = 0; i < n; i++) {
+      const x = -W / 2 + (W / n) * (i + 0.5);
+      k.cyl('steelDark', x, zc, 0.008, 0.02, 0.07);                                    // burner bowl + cap
+      k.torus('black', x, 0.022, zc, 0.058, 0.007);
+      k.cyl('black', x, zc, 0.02, 0.032, 0.04);
+      for (const s of [-1, 1]) {
+        k.box('black', [x - g, x + g], [top - 0.01, top], [zc + s * g - t / 2, zc + s * g + t / 2]);   // frame
+        k.box('black', [x + s * g - t / 2, x + s * g + t / 2], [top - 0.01, top], [zc - g, zc + g]);
+        k.box('black', [x + s * g - s * 0.075, x + s * g], [top - 0.013, top], [zc - t / 2, zc + t / 2]); // fingers
+        k.box('black', [x - t / 2, x + t / 2], [top - 0.013, top], [zc + s * g - s * 0.075, zc + s * g]);
+        for (const r of [-1, 1]) k.box('black', [x + s * g - t / 2, x + s * g + t / 2], [0.008, top], [zc + r * g - t / 2, zc + r * g + t / 2]);
+      }
+    }
+    const kn = Math.min(0.05, W / (2 * n));                                             // knobs, front centre
+    for (let i = 0; i < n; i++) {
+      const x = (i - (n - 1) / 2) * 2 * kn;
+      k.cyl('black', x, D / 2 - 0.05, 0.008, 0.03, 0.02);
+      k.cyl('steel', x, D / 2 - 0.05, 0.03, 0.033, 0.017);
     }
   },
 
