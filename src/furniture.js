@@ -207,7 +207,7 @@ const BUILDERS = {
       plateWithHole(k, top, [-W / 2, W / 2], [-D / 2, D / 2 + lip], [xa, xb, za, zb], h, 0.04, 0.008);   // worktop in one piece
     }
     fronts(k, m, W, D - 0.04, 0.1, h - 0.04, n, { handle: 'h' });
-    if (it.backsplash) k.box(it.backsplash, [-W / 2, W / 2], [h, h + 0.55], [-D / 2, -D / 2 + 0.012]);
+    if (it.backsplash) k.box(it.backsplash, [-W / 2, W / 2 + (it.backsplashExt || 0)], [h, h + (it.backsplashH ?? 0.55)], [-D / 2, -D / 2 + 0.012]);   // `backsplashExt` runs it on past the right end (into a corner)
   },
 
   // wall-hung upper cabinet
