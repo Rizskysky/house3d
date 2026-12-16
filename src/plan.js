@@ -64,7 +64,7 @@ export function planSVG(data, level, { scale = 100 } = {}) {
   if (data.facade?.screen && lv.includes(data.facade.screen.level)) {
     const p = screenParts(data);
     for (const b of [...p.fins, ...p.back]) r(b.x0, b.y0, b.x1 - b.x0, b.y1 - b.y0, 'fill="#232220"');
-    text((p.fins[0].x0 + p.fins.at(-1).x1) / 2, p.fins[0].y1 + 0.17, 'kisi besi hitam', 'font-size="0.12" text-anchor="middle" fill="#4A4741" class="halo"');
+    text((p.fins[0].x0 + p.fins.at(-1).x1) / 2, p.fins[0].y1 + 0.17, 'kisi besi', 'font-size="0.12" text-anchor="middle" fill="#4A4741" class="halo"');
   }
 
   // stairs
