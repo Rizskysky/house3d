@@ -8,6 +8,7 @@ const bust = new URL(import.meta.url).search;
 const { patternTexture } = await import(`./textures.js${bust}`);
 const { buildItem, buildCar, buildPlant } = await import(`./furniture.js${bust}`);
 const { winderPolys } = await import(`./stair.js${bust}`);
+const { grooveRows, gableLines, screenParts, roofLine } = await import(`./facade.js${bust}`);
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const CUT_HEIGHT = 1.3;          // wall height when "Potong dinding" is on
@@ -167,6 +168,29 @@ export function buildHouse(data, state) {
     return M(kind === 'boundary' ? 'boundary' : kind === 'low' ? 'plasterExt' : kind === 'ext' ? 'plasterExt' : 'plaster');
   }
   if (show.level('lt1')) for (const b of data.facadeBands || []) box(b.rect, b.z, b.h, M(b.mat));
+  if (data.facade && show.level(data.facade.grooves.level)) facade();
+  // front facade (src/facade.js): plaster rows with grooves between them, black steel band, steel balcony screen
+  function facade() {
+    const { grooves: g, band, screen: sc } = data.facade, z = lz(g.level), cut = show.cutLevel === g.level;
+    const h = cut ? CUT_HEIGHT : L[g.level].h, quiet = { noShadow: true }, wallM = M(g.mat);
+    const { rows, lines } = grooveRows(data, L[g.level].h);
+    for (const r of rows) if (r.z0 < h - 0.01) box([r.x0, g.face, r.x1, g.face + g.d], z + r.z0, Math.min(r.z1, h) - r.z0, wallM, quiet);
+    for (const l of lines) if (l.z < h - 0.01) box([l.x0, g.face, l.x1, g.face + 0.002], z + l.z - g.w / 2, g.w, M(g.grooveMat), quiet);
+    box([g.x[0], g.wallY, g.x[0] + 0.075, g.face], z, h, wallM);                  // closes the notch at the outer corner
+    const st = norm(sc ? [sc.x[1], 0, g.x[1], 0] : [g.x[0], 0, g.x[1], 0]);
+    box([st[0], g.wallY, st[2], g.face + g.d], z - 0.15, 0.15, wallM, quiet);     // slab edge beside the balcony, flush with the wall
+    if (band && !cut) box([band.x[0], g.face, band.x[1], g.face + g.d + band.t], z + band.z, band.h, M(band.mat));
+    if (!sc) return;
+    const p = screenParts(data), m = M(sc.mat), full = state.view === 'all' && state.roof, zMax = cut ? z + CUT_HEIGHT : full ? Infinity : p.zm + sc.fin / 2;
+    const bar = (b) => { if (b.z0 < zMax) box([b.x0, b.y0, b.x1, b.y1], b.z0, Math.min(b.z1, zMax) - b.z0, m); };
+    [...p.fins, ...p.back, ...p.rails, ...p.arms].forEach(bar);
+    if (full) {
+      const t = p.top, geo = new THREE.BoxGeometry(t.len, t.h, t.y1 - t.y0), mesh = new THREE.Mesh(geo, m);
+      mesh.rotation.z = Math.atan(t.slope);
+      mesh.position.set((t.x0 + t.x1) / 2, (t.za + t.zb) / 2 - t.v / 2, (t.y0 + t.y1) / 2);
+      add(mesh);
+    }
+  }
   // anti-rain louvre bands (ventilation slot under the garden roof): black frame + sloped-looking blades
   if (show.roof({ type: 'glass' })) for (const lv of data.louvres || []) {
     const horiz = Math.abs(lv.a[1] - lv.b[1]) < 1e-6, blk = M('black');
@@ -287,7 +311,10 @@ export function buildHouse(data, state) {
   // ---------- roofs ----------
   for (const r of data.roofs || []) {
     if (!show.roof(r)) continue;
-    if (r.type === 'gable') gable(r, M(r.mat), M('teak'), M('charcoal'), root, add, box);
+    if (r.type === 'gable') {
+      gable(r, M(r.mat), M('teak'), M('charcoal'), root, add, box);
+      if (r.gableFront === 'grooves' && data.facade) groovedGable(r, data, M, add);
+    }
     else if (r.type === 'flat') {
       const sky = r.skylight;                                   // one strip [x0,y0,x1,y1] cut out of the slab
       if (!sky) box(r.rect, r.z, r.t, M(r.mat));
@@ -660,6 +687,7 @@ function gable(r, roofMat, slatMat, backMat, root, add, box) {
   const tri = new THREE.Shape();
   tri.moveTo(x0, r.eave); tri.lineTo(x1, r.eave); tri.lineTo(xm, ridge); tri.closePath();
   for (const [yy, isFront] of [[y0, false], [y1, true]]) {
+    if (isFront && r.gableFront === 'grooves') continue;       // plastered gable wall: groovedGable()
     const g = new THREE.ShapeGeometry(tri);
     const mesh = new THREE.Mesh(g, backMat);
     mesh.material = backMat.clone(); mesh.material.side = THREE.DoubleSide;
@@ -671,6 +699,25 @@ function gable(r, roofMat, slatMat, backMat, root, add, box) {
         if (hh > 0.05) box([x, yy + 0.0, x + 0.07, yy + 0.07], r.eave, hh, slatMat);
       }
     }
+  }
+}
+
+// front gable as a plastered wall in the same plane as the wall below, with the horizontal grooves running on
+function groovedGable(r, data, M, add) {
+  const g = data.facade.grooves, L = roofLine(r), mat = M(g.mat), half = (z) => (L.ridge - z) / L.tan;
+  const prism = (z0, z1, y, d, m, shadow) => {
+    const s = new THREE.Shape(), a = half(z0), b = Math.max(half(z1), 0);
+    s.moveTo(L.xm - a, z0); s.lineTo(L.xm + a, z0); s.lineTo(L.xm + b, z1); if (b > 0.001) s.lineTo(L.xm - b, z1); s.closePath();
+    const geo = new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: false }), mesh = new THREE.Mesh(geo, m);
+    mesh.position.z = y; if (m.map) meterUV(geo, mesh.position);
+    add(mesh, { shadow });
+  };
+  prism(r.eave, L.ridge, g.face - 0.15, 0.15, mat, true);
+  let z = r.eave;
+  for (const l of [...gableLines(data), null]) {
+    const top = l ? l.z - g.w / 2 : L.ridge - 0.002;
+    prism(z, top, g.face, g.d, mat, false);
+    if (l) { prism(l.z - g.w / 2, l.z + g.w / 2, g.face, 0.002, M(g.grooveMat), false); z = l.z + g.w / 2; }
   }
 }
 

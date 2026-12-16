@@ -1,6 +1,7 @@
 // 2D floor plans as SVG, drawn from data/house.json (same source as the 3D model).
 // Units are meters; the SVG is sized in millimetres so it prints at 1:100 on A4.
 const { winderPolys } = await import(`./stair.js${new URL(import.meta.url).search}`);
+const { screenParts } = await import(`./facade.js${new URL(import.meta.url).search}`);
 const THICK = { ext: 0.15, int: 0.1, boundary: 0.15, low: 0.12, roster: 0.12 };
 const FILL = {
   tile: '#F2EFE9', oakFloor: '#EEDFC4', terrazzo: '#E7E7E3', stone: '#DEDDD7', grass: '#E1EBD4',
@@ -57,6 +58,13 @@ export function planSVG(data, level, { scale = 100 } = {}) {
   if (lv.includes('site')) for (const c of data.cars || []) {
     const w = (c.width || 1.85) / 2, l = (c.length || 4.75) / 2;
     r(c.c[0] - w, c.c[1] - l, w * 2, l * 2, 'fill="none" stroke="#B0AAA0" stroke-width="0.012" stroke-dasharray="0.08 0.05" rx="0.25"');
+  }
+
+  // steel balcony screen: every upright, cut
+  if (data.facade?.screen && lv.includes(data.facade.screen.level)) {
+    const p = screenParts(data);
+    for (const b of [...p.fins, ...p.back]) r(b.x0, b.y0, b.x1 - b.x0, b.y1 - b.y0, 'fill="#232220"');
+    text((p.fins[0].x0 + p.fins.at(-1).x1) / 2, p.fins[0].y1 + 0.17, 'kisi besi hitam', 'font-size="0.12" text-anchor="middle" fill="#4A4741" class="halo"');
   }
 
   // stairs
@@ -297,6 +305,10 @@ function mepBase(data, level, out, { bands = false } = {}) {
     const [x0, y0, x1, y1] = norm(b.rect);
     const dash = ['wallCabinet', 'acIndoor', 'waterHeater'].includes(b.type) ? 'stroke-dasharray="0.05 0.04"' : '';
     r(x0, y0, x1 - x0, y1 - y0, `fill="none" stroke="#D2CCC1" stroke-width="0.01" ${dash}`);
+  }
+  if (data.facade?.screen && lv.includes(data.facade.screen.level)) {
+    const p = screenParts(data);
+    for (const b of [...p.fins, ...p.back]) r(b.x0, b.y0, b.x1 - b.x0, b.y1 - b.y0, 'fill="#B9B3A8"');
   }
   if (lv.includes('site')) for (const c of data.cars || []) {
     const w = (c.width || 1.85) / 2, l = (c.length || 4.75) / 2;

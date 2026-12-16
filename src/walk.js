@@ -154,6 +154,11 @@ function buildBlockers(data) {
     const z0 = (L[b.level] || { z: 0 }).z + (b.z || 0);
     out.push({ r: norm(b.rect), zb: z0, zt: z0 + h });
   }
+  const sc = data.facade && data.facade.screen;             // steel balcony screen: front and the return to the wall
+  if (sc) {
+    const z0 = (L[sc.level] || { z: 0 }).z, f = sc.fin / 2, [x0, x1] = sc.x;
+    out.push({ r: [x0, sc.y - f, x1, sc.y + f], zb: z0, zt: z0 + sc.mid }, { r: [x1 - sc.fin, sc.wallFace, x1, sc.y], zb: z0, zt: z0 + sc.mid });
+  }
   for (const c of data.cars || []) {
     const W = (c.width || 1.85) / 2, Lh = (c.length || 4.75) / 2;
     out.push({ r: [c.c[0] - W, c.c[1] - Lh, c.c[0] + W, c.c[1] + Lh], zb: 0, zt: 1.8 });
