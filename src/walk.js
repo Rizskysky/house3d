@@ -157,7 +157,8 @@ function buildBlockers(data) {
   const sc = data.facade && data.facade.screen;             // steel balcony screen: front and the return to the wall
   if (sc) {
     const z0 = (L[sc.level] || { z: 0 }).z, f = sc.fin / 2, [x0, x1] = sc.x;
-    out.push({ r: [x0, sc.y - f, x1, sc.y + f], zb: z0, zt: z0 + sc.mid }, { r: [x1 - sc.fin, sc.wallFace, x1, sc.y], zb: z0, zt: z0 + sc.mid });
+    out.push({ r: [x0, sc.y - f, x1, sc.y + f], zb: z0, zt: z0 + sc.mid });
+    if (sc.returnN) out.push({ r: [x1 - sc.fin, sc.wallFace, x1, sc.y], zb: z0, zt: z0 + sc.mid });
   }
   for (const c of data.cars || []) {
     const W = (c.width || 1.85) / 2, Lh = (c.length || 4.75) / 2;

@@ -72,27 +72,30 @@ export function facadeElevation(data, { scale = 75 } = {}) {
   const xa = wx0 - ow, xb = wx1 + oe;
   poly([[xa, L.z(xa)], [L.xm, L.ridge], [xb, L.z(xb)], [xb, L.z(xb) + v], [L.xm, L.ridge + v], [xa, L.z(xa) + v]], `fill="#8B877F" ${thin(INK, 0.2)}`);
   // balcony slab and steel screen
-  rect(sc.x[0], lz - 0.15, sc.x[1], lz, `fill="#FFFFFF" ${thin(INK, 0.3)}`);
+  const bx = F.balcony.x, rh = F.balcony.railing;
+  rect(bx[0], lz - 0.15, bx[1], lz, `fill="#FFFFFF" ${thin(INK, 0.3)}`);
+  if (sc.x[1] < bx[1] - 0.05) rect(sc.x[1], lz, bx[1], lz + rh, `fill="#CFE1EC" fill-opacity="0.55" ${thin('#4F7F9C', 0.25)}`);   // glass railing beside the screen
   for (const b of [...p.fins, ...p.rails.filter((r) => r.x1 - r.x0 > 1)]) rect(b.x0, b.z0, b.x1, b.z1, `fill="${STEEL}"`);
   const t = p.top; poly([[t.x0, t.za], [t.x1, t.zb], [t.x1, t.zb - t.v], [t.x0, t.za - t.v]], `fill="${STEEL}"`);
   // dimensions
-  K.dimH([0, sc.x[0], sc.x[1], wx1], -0.5); text(wx1 + 0.2, -0.53, 'as dinding', { fs: 2, col: MID });
+  K.dimH([0, ...new Set([bx[0], sc.x[1], bx[1]]), wx1], -0.5); text(wx1 + 0.2, -0.53, 'as dinding', { fs: 2, col: MID });
   K.dimV([0, lz, L.eave, L.ridge], -0.95);
   for (const z of [0, lz, L.eave, L.ridge]) line(-0.95, z, z > 5 && z < 7 ? xa - 0.1 : z > 9 ? L.xm - 0.35 : z ? 1.8 : -0.6, z, SOFT, 0.1, '1 1');
   for (const z of [0, lz, L.eave, L.ridge]) K.text(-2.2, z + 0.04, `${z ? '+' : '±'}${num(z)}`, { fs: 2.2 });
   const rx = wx1 + 0.35;
-  K.lead(8.4, lz + F.band.z + 0.1, rx, 6.75, ['Pita besi hitam', `tinggi ${num(F.band.h * 100, 0)} cm, di muka`, 'ring balok']);
+  K.lead(8.4, lz + F.band.z + 0.1, rx, 6.75, ['Pita besi hitam', `tinggi ${num(F.band.h * 100, 0)} cm, di muka`, 'ring balok', ...(F.pending ? [F.pending] : [])]);
   K.lead(8.7, lz + 1.0, rx, 4.75, ['Tali air mendatar', `${num(g.w * 100, 1)} × ${num(g.d * 100, 0)} cm, tiap ${num(g.pitch * 100, 0)} cm`, 'warna = cat dinding']);
   K.lead(6.4, L.eave + 1.4, rx - 1.2, 8.75, ['Segitiga atap: dinding plester + tali air', 'kisi kayu dihapus']);
-  K.lead(p.fins[8].x0 + 0.02, 7.2, 1.55, 8.75, ['Kisi besi hollow hitam', `${sc.n} batang, as ${num(p.pitch * 100, 1)} cm`, `celah bersih ${num(p.gap * 100, 1)} cm`], 'end');
+  if (sc.x[1] < bx[1] - 0.05) K.lead(bx[1] - 0.25, lz + 0.55, rx, 3.55, ['Railing kaca', `tinggi min. ${num(rh)} m`, 'depan + kedua sisi']);
+  K.lead(p.fins[8].x0 + 0.02, 6.6, 1.55, 8.75, ['Kisi besi hollow', `${sc.n} batang, as ${num(p.pitch * 100, 1)} cm`, `celah bersih ${num(p.gap * 100, 1)} cm`, ...(F.pending ? [F.pending] : [])], 'end');
   return K.end();
 }
 
 // section through the balcony (y–z): screen on the slab edge, middle arm to the ring beam, roof overhang
-export function facadeSection(data, { scale = 75, x = 4.6 } = {}) {
+export function facadeSection(data, { scale = 75, x = data.facade.screen.x[0] + 1 } = {}) {
   const F = data.facade, g = F.grooves, sc = F.screen, p = screenParts(data), lz = data.levels[g.level].z, h = data.levels[g.level].h;
-  const rf = data.roofs.find((r) => r.id === g.gable), L = roofLine(rf), zr = L.z(x), end = rf.rect[3] + rf.over.end, slab = 9.5, v = 0.12 / Math.cos(Math.atan(L.tan));
-  const K = kit([7.6, 2.45, 12.1, 9.35], scale), { rect, line, text } = K, st = `stroke="${INK}" stroke-width="${K.sw(0.2)}"`;
+  const rf = data.roofs.find((r) => r.id === g.gable), L = roofLine(rf), zr = L.z(x), end = rf.rect[3] + rf.over.end, slab = F.balcony.edge, v = 0.12 / Math.cos(Math.atan(L.tan));
+  const K = kit([7.6, 2.45, 12.1, zr + 0.75], scale), { rect, line, text } = K, st = `stroke="${INK}" stroke-width="${K.sw(0.2)}"`;
   const pg = facadeOpenings(data).find((o) => o.x0 < x && o.x1 > x);
   rect(7.7, lz - 0.15, slab, lz, `fill="#CFCAC0" ${st}`);                                         // slab
   rect(g.wallY - 0.075, lz + (pg ? pg.z1 : 0), g.face + g.d, zr, `fill="${WALL}" ${st}`);          // wall above the sliding door
@@ -104,9 +107,9 @@ export function facadeSection(data, { scale = 75, x = 4.6 } = {}) {
   const a = p.arms[0]; rect(a.y0, a.z0, a.y1, a.z1, `fill="${STEEL}"`);
   K.dimH([g.face + g.d, sc.y - sc.fin / 2, slab], lz - 0.4, (d) => num(d * 100, 0));
   K.dimH([g.wallY, end], zr + 0.35, (d) => num(d * 100, 0));
-  K.lead(sc.y, 5.0, 9.75, 5.0, ['Kisi di tepi plat', 'as 6 cm dari tepi']);
-  K.lead(9.1, a.z0 + 0.02, 9.75, 6.35, ['Lengan penahan', `${sc.arms} buah, ke ring balok`]);
-  K.lead(end - 0.1, zr + 0.06, 9.75, 7.95, ['Tritisan tetap 80 cm', 'rangka atas dibaut', 'ke ujung atap']);
+  K.lead(sc.y, 4.6, 9.75, 4.6, ['Kisi di tepi plat', 'as 6 cm dari tepi']);
+  K.lead(9.1, a.z0 + 0.02, 9.75, 5.75, ['Lengan penahan', `${sc.arms} buah, ke ring balok`]);
+  K.lead(end - 0.1, zr + 0.06, 9.75, zr - 0.05, ['Tritisan tetap 80 cm', 'rangka atas dibaut', 'ke ujung atap']);
   K.lead(8.0, lz - 0.08, 7.8, lz - 0.62, ['Plat']);
   text(8.2, lz + 1.15, 'PG3', { fs: 2.1, col: GREEN, w: 600, anchor: 'middle' });
   return K.end();

@@ -54,13 +54,13 @@ export function screenParts(data) {
     const a = x0 + i * pitch, low = Math.min(L.z(a), L.z(a + f));
     fins.push({ x0: a, x1: a + f, y0, y1, z0: zb, z1: low - railV });
   }
-  const wall = s.wallFace, span = y0 - wall, m = s.returnN, gap = (span - m * f) / (m + 1), back = [];
+  const wall = s.wallFace, span = y0 - wall, m = s.returnN || 0, gap = (span - m * f) / (m + 1), back = [];   // returnN 0 = no return (glass railing there)
   for (let i = 0; i < m; i++) { const a = wall + gap + i * (gap + f); back.push({ x0: x1 - f, x1, y0: a, y1: a + f, z0: zb, z1: zm - f / 2 }); }
   const arms = [];
   for (let i = 0; i < s.arms; i++) { const k = Math.round((s.n - 1) * i / (s.arms - 1)), a = fins[k].x0; arms.push({ x0: a, x1: a + f, y0: wall, y1: y0, z0: zm - f / 2, z1: zm + f / 2 }); }
   const rails = [
     { x0, x1, y0, y1, z0: lz + s.foot, z1: zb, k: 'bawah' },
-    { x0: x1 - f, x1, y0: wall, y1: y0, z0: lz + s.foot, z1: zb, k: 'bawah' },
+    ...(m ? [{ x0: x1 - f, x1, y0: wall, y1: y0, z0: lz + s.foot, z1: zb, k: 'bawah' }] : []),
     { x0, x1, y0: y0 - rw, y1: y0, z0: zm - f / 2, z1: zm + f / 2, k: 'tengah' },
   ];
   const top = { x0, x1, y0, y1, za: L.z(x0), zb: L.z(x1), h: rh, v: railV, slope: L.tan, len: (x1 - x0) / cos };

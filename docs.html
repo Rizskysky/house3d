@@ -211,7 +211,7 @@ document.getElementById('doc').innerHTML =
   page('Denah Lantai 2', `<div class="plan-wrap">${planSVG(data, 'lt2')}</div>${legend}`, '1:100 di A4') +
   (data.facade ? page('Tampak Depan & Detail Fasad', `<div class="plan-wrap">${facadeElevation(data)}</div>
     <div class="facade-row"><div><h3>Potongan balkon <span>1:75</span></h3>${facadeSection(data)}</div>
-    <div class="pair"><div><h3>Kisi besi, dilihat dari atas <span>1:5 · mm</span></h3>${screenDetail(data)}</div><div><h3>Tali air, potongan tegak <span>1:5 · mm</span></h3>${grooveDetail(data)}</div></div></div>`, 'revisi 16 Des: besi + tali air · 1:75 di A4') : '') +
+    <div class="pair"><div><h3>Kisi besi, dilihat dari atas <span>1:5 · mm</span></h3>${screenDetail(data)}</div><div><h3>Tali air, potongan tegak <span>1:5 · mm</span></h3>${grooveDetail(data)}</div></div></div>`, 'revisi 16 Des: kisi 1/2 balkon · 1:75 di A4') : '') +
   page('Denah Plafon Lantai 1', `<div class="plan-wrap">${ceilingSVG(data, 'lt1')}</div>${ceilLegend}`, 'tinggi dari lantai jadi · 1:100 di A4') +
   page('Denah Plafon Lantai 2', `<div class="plan-wrap">${ceilingSVG(data, 'lt2')}</div>${ceilLegend}`, 'tinggi dari lantai jadi · 1:100 di A4') +
   elPages() +

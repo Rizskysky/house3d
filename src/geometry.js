@@ -177,7 +177,7 @@ export function buildHouse(data, state) {
     for (const r of rows) if (r.z0 < h - 0.01) box([r.x0, g.face, r.x1, g.face + g.d], z + r.z0, Math.min(r.z1, h) - r.z0, wallM, quiet);
     for (const l of lines) if (l.z < h - 0.01) box([l.x0, g.face, l.x1, g.face + 0.002], z + l.z - g.w / 2, g.w, M(g.grooveMat), quiet);
     box([g.x[0], g.wallY, g.x[0] + 0.075, g.face], z, h, wallM);                  // closes the notch at the outer corner
-    const st = norm(sc ? [sc.x[1], 0, g.x[1], 0] : [g.x[0], 0, g.x[1], 0]);
+    const bal = data.facade.balcony, st = norm([bal ? bal.x[1] : g.x[0], 0, g.x[1], 0]);
     box([st[0], g.wallY, st[2], g.face + g.d], z - 0.15, 0.15, wallM, quiet);     // slab edge beside the balcony, flush with the wall
     if (band && !cut) box([band.x[0], g.face, band.x[1], g.face + g.d + band.t], z + band.z, band.h, M(band.mat));
     if (!sc) return;
