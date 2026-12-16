@@ -47,7 +47,8 @@ export function gableLines(data) {
 // steel screen: uprights, rails, arms and the return to the wall, as world boxes [x0, y0, x1, y1, z0, z1]
 export function screenParts(data) {
   const s = data.facade.screen, lz = data.levels[s.level].z, L = roofLine(data.roofs.find((r) => r.id === s.roof));
-  const f = s.fin, [rw, rh] = s.rail, y0 = s.y - f / 2, y1 = s.y + f / 2, [x0, x1] = s.x;
+  const f = s.fin, dp = s.depth || f, [rw, rh] = s.rail, y0 = s.y - dp / 2, y1 = s.y + dp / 2,   // fin = face width, depth = front to back
+    [x0, x1] = s.x;
   const zb = lz + s.foot + rh, zm = lz + s.mid, cos = Math.cos(Math.atan(L.tan)), railV = rh / cos;   // railV = height of the sloped top rail, measured vertically
   const pitch = (x1 - x0 - f) / (s.n - 1);
   const fins = [];
@@ -58,11 +59,11 @@ export function screenParts(data) {
   const wall = s.wallFace, span = y0 - wall, m = s.returnN || 0, gap = (span - m * f) / (m + 1), back = [];   // returnN 0 = no return (glass railing there)
   for (let i = 0; i < m; i++) { const a = wall + gap + i * (gap + f); back.push({ x0: x1 - f, x1, y0: a, y1: a + f, z0: zb, z1: zm - f / 2 }); }
   const arms = [];
-  for (let i = 0; i < s.arms; i++) { const k = Math.round((s.n - 1) * i / (s.arms - 1)), a = fins[k].x0; arms.push({ x0: a, x1: a + f, y0: wall, y1: y0, z0: zm - f / 2, z1: zm + f / 2 }); }
+  if (s.arms) for (let i = 0; i < s.arms; i++) { const k = Math.round((s.n - 1) * i / (s.arms - 1)), a = fins[k].x0; arms.push({ x0: a, x1: a + f, y0: wall, y1: y0, z0: zm - f / 2, z1: zm + f / 2 }); }
   const rails = [
     { x0, x1, y0, y1, z0: lz + s.foot, z1: zb, k: 'bawah' },
     ...(m ? [{ x0: x1 - f, x1, y0: wall, y1: y0, z0: lz + s.foot, z1: zb, k: 'bawah' }] : []),
-    { x0, x1, y0: y0 - rw, y1: y0, z0: zm - f / 2, z1: zm + f / 2, k: 'tengah' },
+    ...(s.arms ? [{ x0, x1, y0: y0 - rw, y1: y0, z0: zm - f / 2, z1: zm + f / 2, k: 'tengah' }] : []),                     // middle rail only with arms to the ring beam
   ];
   const top = { x0, x1, y0, y1, za: L.z(x0), zb: L.z(x1), h: rh, v: railV, slope: L.tan, len: (x1 - x0) / cos };
   const len = (p) => Math.max(p.x1 - p.x0, p.y1 - p.y0, p.z1 - p.z0);

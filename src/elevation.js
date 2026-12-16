@@ -103,12 +103,13 @@ export function facadeSection(data, { scale = 75, x = data.facade.screen.x[0] + 
   if (pg) rect(g.wallY - 0.02, lz, g.wallY + 0.02, lz + pg.z1, `fill="#CFE1EC" stroke="${MID}" stroke-width="${K.sw(0.15)}"`);
   if (F.band) rect(g.face + g.d, lz + F.band.z, g.face + g.d + F.band.t, lz + F.band.z + F.band.h, `fill="${STEEL}"`);
   rect(7.7, zr, end, zr + v, `fill="#8B877F" ${st}`);                                              // roof
-  rect(sc.y - sc.fin / 2, p.zb - sc.rail[1], sc.y + sc.fin / 2, zr, `fill="${STEEL}"`);
-  const a = p.arms[0]; rect(a.y0, a.z0, a.y1, a.z1, `fill="${STEEL}"`);
-  K.dimH([g.face + g.d, sc.y - sc.fin / 2, slab], lz - 0.4, (d) => num(d * 100, 0));
+  const sd = (sc.depth || sc.fin) / 2;
+  rect(sc.y - sd, p.zb - sc.rail[1], sc.y + sd, zr, `fill="${STEEL}"`);
+  const a = p.arms[0]; if (a) rect(a.y0, a.z0, a.y1, a.z1, `fill="${STEEL}"`);
+  K.dimH([g.face + g.d, sc.y - sd, slab], lz - 0.4, (d) => num(d * 100, 0));
   K.dimH([g.wallY, end], zr + 0.35, (d) => num(d * 100, 0));
   K.lead(sc.y, 4.6, 9.75, 4.6, ['Kisi di tepi plat', 'as 6 cm dari tepi']);
-  K.lead(9.1, a.z0 + 0.02, 9.75, 5.75, ['Lengan penahan', `${sc.arms} buah, ke ring balok`]);
+  if (a) K.lead(9.1, a.z0 + 0.02, 9.75, 5.75, ['Lengan penahan', `${sc.arms} buah, ke ring balok`]);
   K.lead(end - 0.1, zr + 0.06, 9.75, zr - 0.05, ['Tritisan tetap 80 cm', 'rangka atas dibaut', 'ke ujung atap']);
   K.lead(8.0, lz - 0.08, 7.8, lz - 0.62, ['Plat']);
   text(8.2, lz + 1.15, 'PG3', { fs: 2.1, col: GREEN, w: 600, anchor: 'middle' });
@@ -117,9 +118,10 @@ export function facadeSection(data, { scale = 75, x = data.facade.screen.x[0] + 
 
 // plan detail of the uprights
 export function screenDetail(data, { scale = 5 } = {}) {
-  const sc = data.facade.screen, p = screenParts(data), K = kit([-0.045, -0.1, 0.345, 0.12], scale), { rect } = K, fi = sc.fin, t = 0.0016;
+  const sc = data.facade.screen, p = screenParts(data), K = kit([-0.045, -0.1, 0.345, 0.12], scale), { rect } = K, fi = sc.fin, fd = sc.depth || fi, t = 0.0012;
   for (let i = 0; i < 3; i++) { const a = i * p.pitch;
-    rect(a, 0, a + fi, fi, `fill="${STEEL}"`); rect(a + t, t, a + fi - t, fi - t, 'fill="#FBFAF7"'); }
+    rect(a, 0, a + fi, fd, `fill="${STEEL}"`); rect(a + t, t, a + fi - t, fd - t, 'fill="#FBFAF7"'); }
+  K.tick(-0.008, 0); K.tick(-0.008, fd); K.line(-0.008, 0, -0.008, fd, MID, 0.12); K.text(-0.012, fd / 2 - 0.004, num(fd * 1000, 0), { fs: 2.1, col: MID, anchor: 'end' });
   K.dimH([0, fi, p.pitch], -0.025, (d) => num(d * 1000, 0)); K.dimH([fi / 2, fi / 2 + p.pitch, fi / 2 + 2 * p.pitch], -0.06, (d) => num(d * 1000, 0));
   K.text(-0.04, 0.085, 'luar (jalan) ↓ · dalam (balkon) ↑', { fs: 2.1, col: MID });
   return K.end();
