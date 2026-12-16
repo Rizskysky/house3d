@@ -21,7 +21,7 @@ export function facadeOpenings(data) {
 // plaster rows between grooves on the wall, split at openings: {x0, x1, z0, z1} above the level floor,
 // and the groove lines themselves {x0, x1, z}
 export function grooveRows(data, h) {
-  const g = data.facade.grooves, n = Math.round(h / g.pitch), ops = facadeOpenings(data), rows = [], lines = [];
+  const g = data.facade.grooves, n = Math.round(h / g.pitch), ops = facadeOpenings(data), rows = [], lines = [], joint = !data.facade.band;   // joint: without the band a groove also runs between wall and gable
   const spans = (z) => {
     const out = []; let cur = g.x[0];
     for (const o of ops) if (z > o.z0 && z < o.z1) { if (o.x0 > cur) out.push([cur, o.x0]); cur = Math.max(cur, o.x1); }
@@ -30,9 +30,10 @@ export function grooveRows(data, h) {
   };
   for (let k = 0; k < n; k++) {
     const a = k * g.pitch, b = Math.min((k + 1) * g.pitch, h), mid = (a + b) / 2;
-    for (const [x0, x1] of spans(mid)) rows.push({ x0, x1, z0: k ? a + g.w / 2 : a, z1: b - (b < h - 1e-6 ? g.w / 2 : 0) });
+    for (const [x0, x1] of spans(mid)) rows.push({ x0, x1, z0: k ? a + g.w / 2 : a, z1: b - (joint || b < h - 1e-6 ? g.w / 2 : 0) });
     if (k) for (const [x0, x1] of spans(a)) lines.push({ x0, x1, z: a });
   }
+  if (joint) lines.push({ x0: g.x[0], x1: g.x[1], z: h });
   return { rows, lines };
 }
 

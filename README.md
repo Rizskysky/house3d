@@ -30,7 +30,7 @@ src/furniture.js    parametric furniture, fixtures, cars and plants, sized from 
 src/textures.js     procedural material patterns (wood, plaster, stone, terrazzo, grass…), drawn on canvas
 src/plan.js         2D floor plans (SVG, 1:100 on A4) and the door/window schedule
 docs.html           contractor documents: summary, floor plans, front elevation + facade details, ceiling plans, power/data + lighting plans, panel diagram, door/window schedule, technical notes, renders (print to PDF)
-src/facade.js       front facade (grooved plaster, black steel band, balcony screen): numbers shared by the model, plans, elevation and walk mode
+src/facade.js       front facade (grooved plaster, balcony screen, optional black band): numbers shared by the model, plans, elevation and walk mode
 src/elevation.js    front elevation, balcony section and facade details (SVG, true scale on A4)
 src/stair.js        winder (anak tangga putar) geometry shared by the model, plans and walk mode
 src/walk.js         first-person walk: collision and floor heights from house.json
@@ -60,7 +60,7 @@ A `rect` is always `[x0, y0, x1, y1]`. In three.js, `x → X`, `z → Y` (up), `
 | `ceilings` | ceilings under the roof (`level`, `rect`, `z`, `t`), drawn while the roof is shown; with `cove` {`band`, `drop`, `raise`} a drop ceiling with a hidden LED strip; with `slot` {`sides` ('+x', '-x', '+y', '-y' or 'all'), `w`, `depth`} a flat ceiling with an LED slot that washes the wall | drop ceiling, LED at the ceiling edge |
 | `walls` | centerline `a → b`, `kind` (`ext`, `int`, `boundary`, `low`), optional `h`, and `open` | move a wall |
 | `walls[].open` | `at` (m from the wall's lower-coordinate end), `w`, `type`, `sill`, `head` | move or resize a door/window |
-| `facade` | front facade: `grooves` (horizontal grooves: `pitch`, `w`, `d`, wall range `x`; continue on the gable named in `gable`, whose roof has `gableFront: "grooves"`), `band` (black steel band), `screen` (steel uprights on the balcony edge up to the roof line: `n` uprights of `fin` m, `rail`, `mid` rail height, `arms` to the ring beam, `returnN` uprights closing the east side, 0 = none), `balcony` (slab range `x`, front `edge`, glass `railing` height; the glass panes themselves are `boxes`) | change the groove spacing or the number of bars (keep the clear gap ≤ 10 cm) |
+| `facade` | front facade: `grooves` (horizontal grooves: `pitch`, `w`, `d`, wall range `x`; continue on the gable named in `gable`, whose roof has `gableFront: "grooves"`), `band` (optional black steel band, not used now), `screen` (steel uprights on the balcony edge up to the roof line: `n` uprights of `fin` m, `rail`, `mid` rail height, `arms` to the ring beam, `returnN` uprights closing the east side, 0 = none), `balcony` (slab range `x`, front `edge`, glass `railing` height; the glass panes themselves are `boxes`) | change the groove spacing or the number of bars (keep the clear gap ≤ 10 cm) |
 | `stairs` | flights (`dir`, `steps`, `z0`, `z1`), landings, `winders` (corner `rect`, inner-corner `pivot`, angles `a0`→`a1`, `steps`, `z0`, `z1`), rails | change the stair |
 | `boxes` | furniture and small objects: `rect`, `z` (above the level), `h`, `mat`; with `type` (and `face`: `+y`/`-y`/`+x`/`-x`, the side its front points to) it is modeled by `src/furniture.js`, otherwise drawn as a plain box | move furniture |
 | `prayerMats` | center, size, rotation toward qibla (degrees) | |

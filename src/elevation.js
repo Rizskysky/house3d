@@ -66,7 +66,7 @@ export function facadeElevation(data, { scale = 75 } = {}) {
     if (o.o.type !== 'window') line((o.x0 + o.x1) / 2, lz, (o.x0 + o.x1) / 2, lz + o.z1, INK, 0.25);
     else text((o.x0 + o.x1) / 2, lz + (o.z0 + o.z1) / 2 - 0.06, (o.o.note || '').slice(0, 3).trim(), { fs: 2.1, col: GREEN, w: 600, anchor: 'middle' });
   }
-  rect(F.band.x[0], lz + F.band.z, F.band.x[1], lz + F.band.z + F.band.h, `fill="${STEEL}"`);
+  if (F.band) rect(F.band.x[0], lz + F.band.z, F.band.x[1], lz + F.band.z + F.band.h, `fill="${STEEL}"`);
   // roof edge (unchanged): thickness 12 cm, overhang only on the west side
   const v = 0.12 / Math.cos(Math.atan(L.tan)), ow = rf.over.west ?? rf.over.side ?? 0, oe = rf.over.east ?? rf.over.side ?? 0;
   const xa = wx0 - ow, xb = wx1 + oe;
@@ -83,11 +83,11 @@ export function facadeElevation(data, { scale = 75 } = {}) {
   for (const z of [0, lz, L.eave, L.ridge]) line(-0.95, z, z > 5 && z < 7 ? xa - 0.1 : z > 9 ? L.xm - 0.35 : z ? 1.8 : -0.6, z, SOFT, 0.1, '1 1');
   for (const z of [0, lz, L.eave, L.ridge]) K.text(-2.2, z + 0.04, `${z ? '+' : '±'}${num(z)}`, { fs: 2.2 });
   const rx = wx1 + 0.35;
-  K.lead(8.4, lz + F.band.z + 0.1, rx, 6.75, ['Pita besi hitam', `tinggi ${num(F.band.h * 100, 0)} cm, di muka`, 'ring balok', ...(F.pending ? [F.pending] : [])]);
+  if (F.band) K.lead(8.4, lz + F.band.z + 0.1, rx, 6.75, ['Pita besi hitam', `tinggi ${num(F.band.h * 100, 0)} cm, di muka`, 'ring balok', ...(F.pending ? [F.pending] : [])]);
   K.lead(8.7, lz + 1.0, rx, 4.75, ['Tali air mendatar', `${num(g.w * 100, 1)} × ${num(g.d * 100, 0)} cm, tiap ${num(g.pitch * 100, 0)} cm`, 'warna = cat dinding']);
   K.lead(6.4, L.eave + 1.4, rx - 1.2, 8.75, ['Segitiga atap: dinding plester + tali air', 'kisi kayu dihapus']);
   if (sc.x[1] < bx[1] - 0.05) K.lead(bx[1] - 0.25, lz + 0.55, rx, 3.55, ['Railing kaca', `tinggi min. ${num(rh)} m`, 'depan + kedua sisi']);
-  K.lead(p.fins[8].x0 + 0.02, 6.6, 1.55, 8.75, ['Kisi besi hollow', `${sc.n} batang, as ${num(p.pitch * 100, 1)} cm`, `celah bersih ${num(p.gap * 100, 1)} cm`, ...(F.pending ? [F.pending] : [])], 'end');
+  K.lead(p.fins[8].x0 + 0.02, 6.6, 1.55, 8.75, ['Kisi besi hollow hitam', `${sc.n} batang, as ${num(p.pitch * 100, 1)} cm`, `celah bersih ${num(p.gap * 100, 1)} cm`, ...(F.pending ? [F.pending] : [])], 'end');
   return K.end();
 }
 
@@ -101,7 +101,7 @@ export function facadeSection(data, { scale = 75, x = data.facade.screen.x[0] + 
   rect(g.wallY - 0.075, lz + (pg ? pg.z1 : 0), g.face + g.d, zr, `fill="${WALL}" ${st}`);          // wall above the sliding door
   rect(g.wallY - 0.075, lz + h - 0.2, g.face, lz + h, `fill="#CFCAC0" ${st}`);                     // ring beam
   if (pg) rect(g.wallY - 0.02, lz, g.wallY + 0.02, lz + pg.z1, `fill="#CFE1EC" stroke="${MID}" stroke-width="${K.sw(0.15)}"`);
-  rect(g.face + g.d, lz + F.band.z, g.face + g.d + F.band.t, lz + F.band.z + F.band.h, `fill="${STEEL}"`);
+  if (F.band) rect(g.face + g.d, lz + F.band.z, g.face + g.d + F.band.t, lz + F.band.z + F.band.h, `fill="${STEEL}"`);
   rect(7.7, zr, end, zr + v, `fill="#8B877F" ${st}`);                                              // roof
   rect(sc.y - sc.fin / 2, p.zb - sc.rail[1], sc.y + sc.fin / 2, zr, `fill="${STEEL}"`);
   const a = p.arms[0]; rect(a.y0, a.z0, a.y1, a.z1, `fill="${STEEL}"`);
