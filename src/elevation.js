@@ -94,7 +94,7 @@ export function facadeElevation(data, { scale = 75 } = {}) {
 // section through the balcony (y–z): screen on the slab edge, middle arm to the ring beam, roof overhang
 export function facadeSection(data, { scale = 75, x = data.facade.screen.x[0] + 1 } = {}) {
   const F = data.facade, g = F.grooves, sc = F.screen, p = screenParts(data), lz = data.levels[g.level].z, h = data.levels[g.level].h;
-  const rf = data.roofs.find((r) => r.id === g.gable), L = roofLine(rf), zr = L.z(x), end = rf.rect[3] + rf.over.end, slab = F.balcony.edge, v = 0.12 / Math.cos(Math.atan(L.tan));
+  const rf = data.roofs.find((r) => r.id === g.gable), L = roofLine(rf), zr = L.z(x), over = rf.over.front ?? rf.over.end, end = rf.rect[3] + over, slab = F.balcony.edge, v = 0.12 / Math.cos(Math.atan(L.tan));
   const K = kit([7.6, 2.45, 12.1, zr + 0.75], scale), { rect, line, text } = K, st = `stroke="${INK}" stroke-width="${K.sw(0.2)}"`;
   const pg = facadeOpenings(data).find((o) => o.x0 < x && o.x1 > x);
   rect(7.7, lz - 0.15, slab, lz, `fill="#CFCAC0" ${st}`);                                         // slab
@@ -110,7 +110,7 @@ export function facadeSection(data, { scale = 75, x = data.facade.screen.x[0] + 
   K.dimH([g.wallY, end], zr + 0.35, (d) => num(d * 100, 0));
   K.lead(sc.y, 4.6, 9.75, 4.6, ['Kisi di tepi plat', 'as 6 cm dari tepi']);
   if (a) K.lead(9.1, a.z0 + 0.02, 9.75, 5.75, ['Lengan penahan', `${sc.arms} buah, ke ring balok`]);
-  K.lead(end - 0.1, zr + 0.06, 9.75, zr - 0.05, ['Tritisan tetap 80 cm', 'rangka atas dibaut', 'ke ujung atap']);
+  K.lead(end - 0.1, zr + 0.06, 9.75, zr - 0.05, [`Tritisan ${num(over * 100, 0)} cm`, 'rangka atas dibaut', 'ke rangka atap']);
   K.lead(8.0, lz - 0.08, 7.8, lz - 0.62, ['Plat']);
   text(8.2, lz + 1.15, 'PG3', { fs: 2.1, col: GREEN, w: 600, anchor: 'middle' });
   return K.end();

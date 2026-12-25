@@ -666,9 +666,10 @@ function gable(r, roofMat, slatMat, backMat, root, add, box) {
   const [x0, y0, x1, y1] = norm(r.rect);
   const W = (x1 - x0) / 2, xm = (x0 + x1) / 2;
   const sideAll = r.over?.side ?? 0.5, end = r.over?.end ?? 0.6;
+  const back = r.over?.back ?? end, front = r.over?.front ?? end;   // over.front / over.back override over.end
   const tan = r.rise / W, ang = Math.atan(tan);
   const ridge = r.eave + r.rise;
-  const depth = (y1 - y0) + 2 * end;
+  const depth = (y1 - y0) + back + front;
   const thick = 0.12;
   for (const sgn of [-1, 1]) {
     // per-side eave overhang: over.west / over.east override over.side (e.g. no overhang on a boundary wall)
@@ -679,7 +680,7 @@ function gable(r, roofMat, slatMat, backMat, root, add, box) {
     const m = new THREE.Mesh(geo, roofMat);
     const cx = xm + sgn * (W + side) / 2;
     const cy = ridge - (W + side) / 2 * tan + thick / 2 / Math.cos(ang);
-    m.position.set(cx, cy, (y0 + y1) / 2);
+    m.position.set(cx, cy, (y0 - back + y1 + front) / 2);
     m.rotation.z = -sgn * ang;
     add(m);
   }
