@@ -76,6 +76,7 @@ td.code { font-weight: 600; color: var(--accent); white-space: nowrap; }
 const bust = `?v=${Date.now()}`;
 const { planSVG, ceilingSVG, openingSchedule, powerSVG, lightingSVG, singleLineSVG } = await import(`./src/plan.js${bust}`);
 const { facadeElevation, facadeSection, screenDetail, grooveDetail } = await import(`./src/elevation.js${bust}`);
+const { servicePlan, serviceSection } = await import(`./src/service.js${bust}`);
 const data = await (await fetch('data/house.json', { cache: 'no-cache' })).json();
 const imgDir = 'docs/img';
 const NOTE_BUDGET = 5200;   // characters per A4 page of technical notes
@@ -212,6 +213,7 @@ document.getElementById('doc').innerHTML =
   (data.facade ? page('Tampak Depan & Detail Fasad', `<div class="plan-wrap">${facadeElevation(data)}</div>
     <div class="facade-row"><div><h3>Potongan balkon <span>1:75</span></h3>${facadeSection(data)}</div>
     <div class="pair"><div><h3>Kisi besi, dilihat dari atas <span>1:5 · mm</span></h3>${screenDetail(data)}</div>${data.facade.grooves.plain ? '' : `<div><h3>Tali air, potongan tegak <span>1:5 · mm</span></h3>${grooveDetail(data)}</div>`}</div></div>`, 'revisi 25 Des: dinding polos, tritisan 100 cm · 1:75 di A4') : '') +
+  (data.drains ? page('Service Area: Kanopi & Pipa Buangan', `<div class="plan-wrap">${servicePlan(data)}</div><div class="plan-wrap" style="margin-top:10px">${serviceSection(data)}</div><div class="renders" style="margin-top:12px"><figure><img src="${imgDir}/service-atas.jpg" alt="Kanopi service area dari atas"><figcaption>Dari atas: kanopi, kisi, roster nako</figcaption></figure><figure><img src="${imgDir}/service-dalam.jpg" alt="Service area dari ujung timur"><figcaption>Dari ujung timur ke pintu dapur P5</figcaption></figure></div>`, 'denah pipa + potongan · ukuran dari model, ukur ulang di lapangan') : '') +
   page('Denah Plafon Lantai 1', `<div class="plan-wrap">${ceilingSVG(data, 'lt1')}</div>${ceilLegend}`, 'tinggi dari lantai jadi · 1:100 di A4') +
   page('Denah Plafon Lantai 2', `<div class="plan-wrap">${ceilingSVG(data, 'lt2')}</div>${ceilLegend}`, 'tinggi dari lantai jadi · 1:100 di A4') +
   elPages() +

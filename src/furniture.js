@@ -719,6 +719,29 @@ const BUILDERS = {
     }
   },
 
+  // ceiling hoist rack: five bars on two cross rails, hung from the canopy frame, with laundry
+  hoistRack(k, W, D, h) {
+    const st = 'steel', bars = 5, cols = ['white', 'cloth1', 'cloth3', 'white', 'sage', 'cloth2'];
+    for (let i = 0; i < bars; i++) {
+      const z = -D / 2 + 0.03 + i * (D - 0.06) / (bars - 1);
+      k.rodX(st, -W / 2, W / 2, h, z, 0.009);
+      for (let j = 0, x = -W / 2 + 0.08; x + 0.34 < W / 2; j++, x += 0.42) if ((i + j) % 2 === 0) {
+        const l = Math.min(0.5 + ((i * 7 + j * 3) % 3) * 0.1, h - 0.1);
+        k.box(cols[(i * 2 + j) % 6], [x, x + 0.34], [h - l, h + 0.01], [z - 0.011, z + 0.011]);
+      }
+    }
+    for (const x of [-W / 2 + 0.14, W / 2 - 0.14]) {
+      k.rodZ(st, x, h + 0.02, -D / 2, D / 2, 0.009);
+      if (h > 1.5) k.cyl(st, x, 0, h, 2.9, 0.003, 0.003, 6);
+    }
+  },
+
+  // retractable clothesline between two walls
+  clothesline(k, W, D, h) {
+    k.box('white', [W / 2 - 0.07, W / 2], [h - 0.06, h + 0.05], [-D / 2, D / 2], 0.02);
+    for (const z of [-D / 2 + 0.05, 0, D / 2 - 0.05]) k.rodX('white', -W / 2, W / 2 - 0.07, h, z, 0.003);
+  },
+
   // mihrab: green fabric panel inside an oak frame with an arched opening
   mihrab(k, W, D, h, it) {
     k.box(it.mat || 'mihrab', [-W / 2 + 0.02, W / 2 - 0.02], [0.02, h - 0.02], [-D / 2, D / 2 - 0.05]);

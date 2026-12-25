@@ -150,7 +150,7 @@ function buildBlockers(data) {
   for (const b of data.boxes || []) {
     const h = b.h ?? 0.75;
     if (h < 0.25 || (b.z || 0) > 1.2 || b.type === 'steppingStone' || b.mat === 'jute') continue;
-    if (b.type === 'hood' || b.type === 'tv' || b.type === 'wallCabinet') continue;
+    if (['hood', 'tv', 'wallCabinet', 'hoistRack', 'clothesline'].includes(b.type)) continue;
     const z0 = (L[b.level] || { z: 0 }).z + (b.z || 0);
     out.push({ r: norm(b.rect), zb: z0, zt: z0 + h });
   }

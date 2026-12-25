@@ -33,6 +33,7 @@ docs.html           contractor documents: summary, floor plans, front elevation 
 lampu/              ceiling-lamp layout page: lamp plans per floor, positions in cm, reference images + image prompts per room (static; redo the images after a layout change)
 src/facade.js       front facade (grooved plaster, balcony screen, optional black band): numbers shared by the model, plans, elevation and walk mode
 src/elevation.js    front elevation, balcony section and facade details (SVG, true scale on A4)
+src/service.js      service area sheet: canopy, drain runs and section (SVG)
 src/stair.js        winder (anak tangga putar) geometry shared by the model, plans and walk mode
 src/walk.js         first-person walk: collision and floor heights from house.json
 src/viewer.js       renderer, sky, lights, shadows, ambient occlusion, day/night, camera, PNG snapshot

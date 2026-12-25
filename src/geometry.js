@@ -246,6 +246,7 @@ export function buildHouse(data, state) {
   // ---------- furniture & small objects ----------
   for (let b of data.boxes || []) {
     if (!show.level(b.level)) continue;
+    if (show.cutLevel === 'lt1' && ['hoistRack', 'clothesline'].includes(b.type)) continue;   // hung above the cut
     const z = lz(b.level) + (b.z || 0);
     if (b.type) {                                          // modeled furniture (src/furniture.js)
       let item = b;
@@ -339,7 +340,10 @@ export function buildHouse(data, state) {
       }
       for (const p of r.posts || []) box([p[0] - 0.05, p[1] - 0.05, p[0] + 0.05, p[1] + 0.05], 0, r.z, M('charcoal'));
     } else if (r.type === 'glass') glassCanopy(r, M, box);
+    else if (r.type === 'yard') yardCanopy(r, M, box, add);
   }
+
+  if (data.drains) drainage(data.drains, state.pipes, show.cutLevel === 'lt1' ? CUT_HEIGHT : 9, M, box, add);
 
   // ---------- cars, plants, context ----------
   for (const c of data.cars || []) root.add(buildCar(c, M));
@@ -384,7 +388,7 @@ function mergeStatic(root) {
   root.updateMatrixWorld(true);
   const buckets = new Map(), done = [];
   root.traverse((o) => {
-    if (!o.isMesh || o.userData.lamp || Array.isArray(o.material)) return;
+    if (!o.isMesh || o.userData.lamp || o.userData.overlay || Array.isArray(o.material)) return;
     let geo = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
     for (const name of Object.keys(geo.attributes)) if (!['position', 'normal', 'uv'].includes(name)) geo.deleteAttribute(name);
     if (!geo.attributes.uv) geo.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(geo.attributes.position.count * 2), 2));
@@ -830,6 +834,55 @@ function glassCanopy(r, M, box) {
   box([x1 - f, y0, x1, y1], r.z - 0.04, 0.06, blk);
   for (let y = y0 + (r.frame || 1); y < y1 - 0.2; y += (r.frame || 1)) box([x0, y - 0.025, x1, y + 0.025], r.z - 0.04, 0.05, blk);
   for (let x = x0 + 0.2; x < x1 - 0.1; x += 0.22) box([x, y0 + 0.05, x + 0.04, y1 - 0.05], r.z - 0.09, 0.04, M('teak'));
+}
+
+// Service-area canopy: lean-to sloping down to the rear wall. The frame runs the full length; the first `sheets`
+// polycarbonate sheets are roofed, the rest is an open bay under a security grille with a hinged part (`hatch`).
+function yardCanopy(r, M, box, add) {
+  const [X0, y0, X1, y1] = norm(r.rect), blk = M('black'), wall = M('plasterExt'), end = X0 + r.sheets * r.sheet;
+  const run = y1 - y0, rise = r.zHouse - r.zRear, ang = Math.atan2(rise, run), zAt = (y) => r.zRear + rise * (y - y0) / run;
+  const slab = (xa, xb, ya, yb, off, t, mat, opts) => {                     // piece lying in the roof plane
+    const m = new THREE.Mesh(new THREE.BoxGeometry(xb - xa, t, (yb - ya) / Math.cos(ang)), mat);
+    m.position.set((xa + xb) / 2, (zAt(ya) + zAt(yb)) / 2 + off, (ya + yb) / 2); m.rotation.x = -ang; add(m, opts);
+  };
+  for (let i = 0; i < r.sheets; i++) slab(X0 + i * r.sheet + 0.004, X0 + (i + 1) * r.sheet - 0.004, y0, y1, 0.035, 0.012, M(r.mat || 'frost'), { shadow: false });
+  for (let i = 0; i <= r.sheets; i++) slab(X0 + i * r.sheet - (i ? 0.02 : 0), X0 + i * r.sheet + (i ? 0.02 : 0.04), y0, y1, 0, 0.06, blk);
+  for (const y of [y0 + 0.04, (y0 + y1) / 2, y1 - 0.02]) slab(X0, X1, y - 0.02, y + 0.02, -0.005, 0.05, blk);
+  const n = Math.round((X1 - end) / r.gap), g = (X1 - end) / n;
+  for (let i = 1; i < n; i++) slab(end + i * g - 0.006, end + i * g + 0.006, y0 + 0.05, y1 - 0.03, 0.02, 0.012, wall);
+  if (r.hatch) {                                                            // hinged frame inside the grille
+    const [h0, h1] = r.hatch;
+    for (const x of [h0 + 0.015, h1 - 0.015]) slab(x - 0.015, x + 0.015, y0 + 0.07, y1 - 0.05, 0.03, 0.03, wall);
+    for (const y of [y0 + 0.085, y1 - 0.065]) slab(h0, h1, y - 0.015, y + 0.015, 0.03, 0.03, wall);
+  }
+  box([X0, y0 - 0.06, end, y0 + 0.04], r.zRear - 0.03, 0.09, M('charcoal'));   // gutter over the own wall
+}
+
+// Waste-water and rainwater runs of the service area. Lids, drains and the parts above the floor are always drawn;
+// with the "Pipa buangan" switch on, every run shows through the floor (blue = rain, orange = grey water).
+const DRAIN_COLOR = { bekas: '#D9772B', hujan: '#2F7FC1' };
+function drainage(dr, xray, top, M, box, add) {
+  for (const n of dr.nodes) {
+    const h = n.size / 2, [x, y] = n.at, lid = [x - h, y - h, x + h, y + h];
+    box(lid, 0.004, 0.006, M(n.type === 'fd' ? 'steel' : 'steelDark'), { noShadow: true });
+    if (n.type !== 'fd') box([x - h + 0.012, y - h + 0.012, x + h - 0.012, y + h - 0.012], 0.006, 0.007, M('tile'), { noShadow: true });
+  }
+  for (const l of dr.lines) {
+    const rad = l.d * 0.0127, pts = l.pts.map(([x, y, z]) => new THREE.Vector3(x, Math.min(z + rad, top), y));
+    for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1], b = pts[i], above = Math.max(a.y, b.y) > 0.1;
+      if (!above && !xray) continue;
+      const m = new THREE.Mesh(new THREE.CylinderGeometry(rad, rad, a.distanceTo(b), 14), xray ? drainMat(l.kind) : M(l.pts[0][2] > 1.5 ? 'charcoal' : 'white'));
+      m.position.copy(a).add(b).multiplyScalar(0.5);
+      m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize());
+      if (xray) { m.renderOrder = 20; m.userData.overlay = true; }
+      add(m, { shadow: !xray });
+    }
+  }
+}
+const drainMats = {};
+function drainMat(kind) {
+  return drainMats[kind] ||= new THREE.MeshBasicMaterial({ color: DRAIN_COLOR[kind], transparent: true, opacity: 0.92, depthTest: false });
 }
 
 function label(text) {
