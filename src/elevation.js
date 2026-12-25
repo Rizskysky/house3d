@@ -57,7 +57,8 @@ export function facadeElevation(data, { scale = 75 } = {}) {
     text(4.4, 1.25, 'lantai 1 + carport: tidak berubah', { fs: 2.1, col: MID, anchor: 'middle' });
   }
   // lantai 2 wall, gable, grooves
-  rect(g.x[0], lz - 0.15, wx1 + 0.075, lz + h, `fill="${WALL}" ${thin(INK, 0.2)}`);
+  rect(g.x[0], lz - 0.15, wx1 + 0.075, lz + h, `fill="${WALL}" ${g.plain ? 'stroke="none"' : thin(INK, 0.2)}`);
+  if (g.plain) for (const q of [[g.x[0], lz - 0.15, g.x[0], lz + h], [wx1 + 0.075, lz - 0.15, wx1 + 0.075, lz + h], [g.x[0], lz - 0.15, wx1 + 0.075, lz - 0.15]]) line(...q, INK, 0.2);   // no line between wall and gable
   poly([[wx0, L.eave], [wx1, L.eave], [L.xm, L.ridge]], `fill="${WALL}"`);
   for (const l of grooveRows(data, h).lines) line(l.x0, lz + l.z, l.x1, lz + l.z, MID, 0.13);
   for (const l of gableLines(data)) line(l.x0, l.z, l.x1, l.z, MID, 0.13);
@@ -84,8 +85,8 @@ export function facadeElevation(data, { scale = 75 } = {}) {
   for (const z of [0, lz, L.eave, L.ridge]) K.text(-2.2, z + 0.04, `${z ? '+' : '±'}${num(z)}`, { fs: 2.2 });
   const rx = wx1 + 0.35;
   if (F.band) K.lead(8.4, lz + F.band.z + 0.1, rx, 6.75, ['Pita besi hitam', `tinggi ${num(F.band.h * 100, 0)} cm, di muka`, 'ring balok', ...(F.pending ? [F.pending] : [])]);
-  K.lead(8.7, lz + 1.0, rx, 4.75, ['Tali air mendatar', `${num(g.w * 100, 1)} × ${num(g.d * 100, 0)} cm, tiap ${num(g.pitch * 100, 0)} cm`, 'warna = cat dinding']);
-  K.lead(6.4, L.eave + 1.4, rx - 1.2, 8.75, ['Segitiga atap: dinding plester + tali air', 'kisi kayu dihapus']);
+  K.lead(8.7, lz + 1.0, rx, 4.75, g.plain ? ['Dinding polos', 'plester + acian halus', 'tanpa tali air'] : ['Tali air mendatar', `${num(g.w * 100, 1)} × ${num(g.d * 100, 0)} cm, tiap ${num(g.pitch * 100, 0)} cm`, 'warna = cat dinding']);
+  K.lead(6.4, L.eave + 1.4, rx - 1.2, 8.75, [g.plain ? 'Segitiga atap: dinding plester polos' : 'Segitiga atap: dinding plester + tali air', 'rata dengan dinding di bawahnya']);
   if (sc.x[1] < bx[1] - 0.05) K.lead(bx[1] - 0.25, lz + 0.55, rx, 3.55, ['Railing kaca', `tinggi min. ${num(rh)} m`, 'depan + kedua sisi']);
   K.lead(p.fins[8].x0 + 0.02, 6.6, 1.55, 8.75, ['Kisi besi hollow hitam', `${sc.n} batang, as ${num(p.pitch * 100, 1)} cm`, `celah bersih ${num(p.gap * 100, 1)} cm`, ...(F.pending ? [F.pending] : [])], 'end');
   return K.end();

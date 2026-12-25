@@ -714,7 +714,7 @@ function groovedGable(r, data, M, add) {
     add(mesh, { shadow });
   };
   prism(r.eave, L.ridge, g.face - 0.15, 0.15, mat, true);
-  let z = r.eave + (data.facade.band ? 0 : g.w / 2);
+  let z = r.eave + (data.facade.band || g.plain ? 0 : g.w / 2);
   for (const l of [...gableLines(data), null]) {
     const top = l ? l.z - g.w / 2 : L.ridge - 0.002;
     prism(z, top, g.face, g.d, mat, false);
