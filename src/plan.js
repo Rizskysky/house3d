@@ -221,11 +221,12 @@ export function ceilingSVG(data, level, { scale = 100 } = {}) {
     } else if (c.slot) {
       const w = c.slot.w ?? 0.15, sides = c.slot.sides || [], has = (sd) => sides.includes(sd) || sides.includes('all');
       r(x0, y0, x1 - x0, y1 - y0, 'fill="#FFFFFF" stroke="#8F8A80" stroke-width="0.01"');
-      const strip = { '-x': [x0, y0, w, y1 - y0], '+x': [x1 - w, y0, w, y1 - y0], '-y': [x0, y0, x1 - x0, w], '+y': [x0, y1 - w, x1 - x0, w] };
+      const [s0, s1] = c.slot.span || [x0, x1];   // optional part of a north/south wall
+      const strip = { '-x': [x0, y0, w, y1 - y0], '+x': [x1 - w, y0, w, y1 - y0], '-y': [s0, y0, s1 - s0, w], '+y': [s0, y1 - w, s1 - s0, w] };
       for (const [sd, q] of Object.entries(strip)) if (has(sd)) {
         r(q[0], q[1], q[2], q[3], 'fill="#F6E3C4" stroke="#C9A36A" stroke-width="0.008"');
         const vert = sd.endsWith('x'), lx = sd === '-x' ? x0 + w : sd === '+x' ? x1 - w : 0, ly = sd === '-y' ? y0 + w : sd === '+y' ? y1 - w : 0;
-        out.push(vert ? `<line x1="${f(lx)}" y1="${f(y0 + 0.05)}" x2="${f(lx)}" y2="${f(y1 - 0.05)}" ${LED}/>` : `<line x1="${f(x0 + 0.05)}" y1="${f(ly)}" x2="${f(x1 - 0.05)}" y2="${f(ly)}" ${LED}/>`);
+        out.push(vert ? `<line x1="${f(lx)}" y1="${f(y0 + 0.05)}" x2="${f(lx)}" y2="${f(y1 - 0.05)}" ${LED}/>` : `<line x1="${f(s0 + 0.05)}" y1="${f(ly)}" x2="${f(s1 - 0.05)}" y2="${f(ly)}" ${LED}/>`);
       }
       if (x1 - x0 > 2.5) text(cx, cy + 0.32, `datar ${hlab(c.z)} · LED di ujung plafon`, 'font-size="0.12" text-anchor="middle" fill="#4A4741" class="halo"');
       else { text(cx, cy + 0.3, `datar ${hlab(c.z)}`, 'font-size="0.11" text-anchor="middle" fill="#4A4741" class="halo"'); text(cx, cy + 0.44, 'garis LED tanam', 'font-size="0.1" text-anchor="middle" fill="#4A4741" class="halo"'); }

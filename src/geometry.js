@@ -58,12 +58,15 @@ export function buildHouse(data, state) {
       const has = (sd) => sides.includes(sd) || sides.includes('all');
       const px0 = x0 + (has('-x') ? w : 0), py0 = y0 + (has('-y') ? w : 0), px1 = x1 - (has('+x') ? w : 0), py1 = y1 - (has('+y') ? w : 0);
       box([px0, py0, px1, py1], z, c.t, mat);
+      // optional span [from, to] (x) for a slot on a north/south wall: the rest of that edge stays flat (e.g. above a wardrobe)
+      const [s0, s1] = c.slot.span || [x0, x1];
+      for (const [sd, a, b] of [['-y', y0, py0], ['+y', py1, y1]]) if (has(sd)) for (const [u, v] of [[x0, s0], [s1, x1]]) if (v - u > 0.005) box([u, a, v, b], z, c.t, mat);
       const ledM = M('led'), lt = 0.02;
       const strips = {
         '-x': { top: [x0, y0, px0, y1], lip: [px0, py0, px0 + lt, py1], led: [px0 - 0.012, py0 + 0.05, px0, py1 - 0.05] },
         '+x': { top: [px1, y0, x1, y1], lip: [px1 - lt, py0, px1, py1], led: [px1, py0 + 0.05, px1 + 0.012, py1 - 0.05] },
-        '-y': { top: [x0, y0, x1, py0], lip: [px0, py0, px1, py0 + lt], led: [px0 + 0.05, py0 - 0.012, px1 - 0.05, py0] },
-        '+y': { top: [x0, py1, x1, y1], lip: [px0, py1 - lt, px1, py1], led: [px0 + 0.05, py1, px1 - 0.05, py1 + 0.012] },
+        '-y': { top: [s0, y0, s1, py0], lip: [Math.max(px0, s0), py0, Math.min(px1, s1), py0 + lt], led: [Math.max(px0, s0) + 0.05, py0 - 0.012, Math.min(px1, s1) - 0.05, py0] },
+        '+y': { top: [s0, py1, s1, y1], lip: [Math.max(px0, s0), py1 - lt, Math.min(px1, s1), py1], led: [Math.max(px0, s0) + 0.05, py1, Math.min(px1, s1) - 0.05, py1 + 0.012] },
       };
       for (const [sd, s] of Object.entries(strips)) {
         if (!has(sd)) continue;
