@@ -45,7 +45,7 @@ export function facadeElevation(data, { scale = 75 } = {}) {
   line(-0.6, 0, 9.6, 0, INK, 0.4);
   rect(wx0 - 0.075, 0, wx1 + 0.075, 3.0, `fill="#FBFAF7" ${thin(SOFT)}`);
   rect(0, 0, wx0 - 0.075, 2.8, `fill="none" ${thin(SOFT)} stroke-dasharray="${K.sw(1.5)} ${K.sw(1)}"`);
-  text(0.96, 1.35, 'roster', { fs: 2, col: SOFT, anchor: 'middle' }); text(0.96, 1.1, 'taman', { fs: 2, col: SOFT, anchor: 'middle' });
+  text(0.96, 1.35, 'roster nako', { fs: 2, col: SOFT, anchor: 'middle' }); text(0.96, 1.1, 'taman', { fs: 2, col: SOFT, anchor: 'middle' });
   for (const w of data.walls) if (w.level === 'lt1' && Math.abs(w.a[1] - g.wallY) < 1e-6 && Math.abs(w.b[1] - g.wallY) < 1e-6) for (const o of w.open || []) {
     const a = Math.min(w.a[0], w.b[0]) + o.at, s = o.type === 'window' ? o.sill : 0;
     rect(a, s, a + o.w, o.head, `fill="#FFFFFF" ${thin(MID)}`); text(a + o.w / 2, (s + o.head) / 2 - 0.05, (o.note || '').slice(0, 3).trim(), { fs: 2.1, col: GREEN, w: 600, anchor: 'middle' });
@@ -68,7 +68,7 @@ export function facadeElevation(data, { scale = 75 } = {}) {
     else text((o.x0 + o.x1) / 2, lz + (o.z0 + o.z1) / 2 - 0.06, (o.o.note || '').slice(0, 3).trim(), { fs: 2.1, col: GREEN, w: 600, anchor: 'middle' });
   }
   if (F.band) rect(F.band.x[0], lz + F.band.z, F.band.x[1], lz + F.band.z + F.band.h, `fill="${STEEL}"`);
-  // roof edge (unchanged): thickness 12 cm, overhang only on the west side
+  // roof edge: thickness 12 cm, overhang only on the west side
   const v = 0.12 / Math.cos(Math.atan(L.tan)), ow = rf.over.west ?? rf.over.side ?? 0, oe = rf.over.east ?? rf.over.side ?? 0;
   const xa = wx0 - ow, xb = wx1 + oe;
   poly([[xa, L.z(xa)], [L.xm, L.ridge], [xb, L.z(xb)], [xb, L.z(xb) + v], [L.xm, L.ridge + v], [xa, L.z(xa) + v]], `fill="#8B877F" ${thin(INK, 0.2)}`);

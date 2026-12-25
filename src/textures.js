@@ -276,6 +276,11 @@ const PATTERNS = {
       line(ctx, 0, y, SIZE, y, 'rgba(0,0,0,0.5)', 3);
     }
   },
+  // glazed roof tile: 8 × 8 slightly different tones, one picked per tile (see roofTiles)
+  glaze(ctx, r) {
+    const c = SIZE / 8;
+    for (let i = 0; i < 64; i++) { const g = 222 + Math.round(r() * 33); ctx.fillStyle = `rgb(${g},${g},${g})`; ctx.fillRect((i % 8) * c, Math.floor(i / 8) * c, c, c); }
+  },
   // breeze-block face texture (cement)
   roster(ctx, r) {
     base(ctx, 242);

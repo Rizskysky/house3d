@@ -82,7 +82,7 @@ Opening `type` values: `door` (gap; with `hinge` `start`/`end`, `side` ±1 and o
 
 Kitchen runs (`type: "kitchen"`): `flush: true` makes the worktop flush with the doors (the rect depth is then the worktop depth); `sinkAt` (m from the left end to the sink centre) with `sinkCut` [w, d] cuts the sink hole in the worktop. `backsplashH` sets the tile height (default 0.55 m) and `backsplashExt` runs it on past the right end into a corner. A `sink` with `bowl` [w, d, depth] and optional `notch` [w, d] (tap ledge) is drawn dropped into that hole, with the tap on the ledge.
 
-Roster walls (`kind: "roster"`) accept `open` like other walls; a `gate` opening draws a closed slatted leaf, or a roster-pattern leaf with `"leaf": "roster"`. Furniture type `pot` is a tall round garden pot (put the tree in `plants`).
+Roster walls (`kind: "roster"`) accept `open` like other walls; a `gate` opening draws a closed slatted leaf, or a roster-pattern leaf with `"leaf": "roster"`. `"block": "nako"` builds the wall from nako blocks (20 × 20 cm, one turned fin each) on the grid `"grid": [start, columns]`; `nakoBands` holds the ventilation bands under the garden roof (`rows`, blocks per bay in `bays`). A gable roof with `"tile": {"w", "l"}` is laid tile by tile (visible width × batten spacing). Furniture type `pot` is a tall round garden pot (put the tree in `plants`).
 
 ## Viewer controls
 

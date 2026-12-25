@@ -12,7 +12,9 @@ const { grooveRows, gableLines, screenParts, roofLine } = await import(`./facade
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const CUT_HEIGHT = 1.3;          // wall height when "Potong dinding" is on
-const THICK = { ext: 0.15, int: 0.1, boundary: 0.15, low: 0.12, roster: 0.12 };
+const THICK = { ext: 0.15, int: 0.1, boundary: 0.15, low: 0.12, roster: 0.12, nako: 0.1 };
+const NAKO = 0.2;                // nako breeze block: 20 × 20 cm face, 10 cm deep
+const FIN = THREE.MathUtils.degToRad(40);   // angle of its fin to the wall line
 
 export function buildHouse(data, state) {
   const root = new THREE.Group();
@@ -164,7 +166,7 @@ export function buildHouse(data, state) {
     const full = w.h || (L[w.level] && L[w.level].h) || 2.4;
     const cut = show.cutLevel === w.level && w.kind !== 'boundary' && w.kind !== 'low' && w.kind !== 'roster';
     const h = cut ? Math.min(full, CUT_HEIGHT) : full;
-    if (w.kind === 'roster') { rosterWall(w, lz(w.level), h, M, box); continue; }
+    if (w.kind === 'roster') { (w.block === 'nako' ? nakoWall : rosterWall)(w, lz(w.level), h, M, box, add); continue; }
     buildWall(w, lz(w.level), h, THICK[w.kind] || 0.15, w.mat ? M(w.mat) : wallMat(w.kind), M, box);
   }
   function wallMat(kind) {
@@ -194,17 +196,22 @@ export function buildHouse(data, state) {
       add(mesh);
     }
   }
-  // anti-rain louvre bands (ventilation slot under the garden roof): black frame + sloped-looking blades
-  if (show.roof({ type: 'glass' })) for (const lv of data.louvres || []) {
-    const horiz = Math.abs(lv.a[1] - lv.b[1]) < 1e-6, blk = M('black');
-    const s0 = horiz ? Math.min(lv.a[0], lv.b[0]) : Math.min(lv.a[1], lv.b[1]);
-    const len = horiz ? Math.abs(lv.b[0] - lv.a[0]) : Math.abs(lv.b[1] - lv.a[1]), c = horiz ? lv.a[1] : lv.a[0];
-    const rect = (p0, p1, t, off = 0) => horiz ? [s0 + p0, c - t / 2 + off, s0 + p1, c + t / 2 + off] : [c - t / 2 + off, s0 + p0, c + t / 2 + off, s0 + p1];
-    for (let p = 0; p <= len - 0.04 + 1e-6; p += Math.max(len / Math.round(len / 1.0), 0.5)) box(rect(p, p + 0.04, 0.08), lv.z, lv.h, blk);
-    box(rect(len - 0.04, len, 0.08), lv.z, lv.h, blk);
-    for (let zz = lv.z + 0.03; zz < lv.z + lv.h - 0.04; zz += 0.065) {
-      box(rect(0, len, 0.025, -0.02), zz, 0.04, blk, { noShadow: true });
-      box(rect(0, len, 0.025, 0.02), zz + 0.02, 0.04, blk, { noShadow: true });
+  // ventilation bands under the garden roof: nako breeze blocks between slim plastered posts
+  if (show.roof({ type: 'glass' })) for (const nb of data.nakoBands || []) {
+    const horiz = Math.abs(nb.a[1] - nb.b[1]) < 1e-6, t = THICK.nako;
+    const s0 = horiz ? Math.min(nb.a[0], nb.b[0]) : Math.min(nb.a[1], nb.b[1]);
+    const len = horiz ? Math.abs(nb.b[0] - nb.a[0]) : Math.abs(nb.b[1] - nb.a[1]), c = horiz ? nb.a[1] : nb.a[0];
+    const bays = nb.bays, joint = 0.01, sill = nb.sill || 0;
+    const post = (len - bays.reduce((n, k) => n + k * NAKO + joint * (k + 1), 0)) / (bays.length + 1);
+    const rect = (p0, p1) => horiz ? [s0 + p0, c - t / 2, s0 + p1, c + t / 2] : [c - t / 2, s0 + p0, c + t / 2, s0 + p1];
+    if (sill) box(rect(0, len), nb.z, sill, M('plasterExt'));
+    let p = 0;
+    for (const k of [...bays, null]) {
+      box(rect(p, p + post), nb.z + sill, nb.h - sill, M('plasterExt')); p += post;
+      if (k === null) break;
+      const w = k * NAKO + joint * (k + 1);
+      nakoField({ horiz, s0, c }, p, p + w, nb.z + sill, nb.z + nb.h, k, nb.rows, M(nb.mat || 'nako'), box, add);
+      p += w;
     }
   }
 
@@ -641,6 +648,55 @@ function rosterWall(w, z, h, M, box) {
   }
 }
 
+// Field of nako blocks from p0..p1 along a wall, z0..z1 high: straight grid (stack bond), two slots per block
+// with one vertical fin between them, turned FIN from the wall line. All fins lean the same way.
+function nakoField(ax, p0, p1, z0, z1, cols, rows, mat, box, add) {
+  const t = THICK.nako, f = 0.014, dp = (p1 - p0) / cols, dz = (z1 - z0) / rows;
+  const rect = (a, b) => ax.horiz ? [ax.s0 + a, ax.c - t / 2, ax.s0 + b, ax.c + t / 2] : [ax.c - t / 2, ax.s0 + a, ax.c + t / 2, ax.s0 + b];
+  for (let i = 0; i <= cols; i++) box(rect(Math.max(p0 + i * dp - f, p0), Math.min(p0 + i * dp + f, p1)), z0, z1 - z0, mat);
+  for (let j = 0; j <= rows; j++) { const a = Math.max(z0 + j * dz - f, z0), b = Math.min(z0 + j * dz + f, z1); box(rect(p0, p1), a, b - a, mat); }
+  for (let i = 0; i < cols; i++) fin(ax, p0 + (i + 0.5) * dp, z0, z1 - z0, 0.13, 0.024, mat, add);
+}
+// one vertical blade, `w` wide and `d` thick, turned FIN from the wall line
+function fin(ax, p, z, h, w, d, mat, add) {
+  const geo = new THREE.BoxGeometry(w, h, d);
+  if (mat.map) meterUV(geo, new THREE.Vector3(p, z, 0));
+  const m = new THREE.Mesh(geo, mat);
+  m.position.set(ax.horiz ? ax.s0 + p : ax.c, z + h / 2, ax.horiz ? ax.c : ax.s0 + p);
+  m.rotation.y = FIN;
+  add(m);
+}
+// Nako screen: solid plinth, one unbroken block field up to `h`, slim plastered posts at both ends, and a gate whose
+// steel leaf repeats the turned fins. The grid is fixed by `grid: [start, cols]` (m along the wall, block columns).
+function nakoWall(w, z, h, M, box, add) {
+  const horiz = Math.abs(w.a[1] - w.b[1]) < 1e-6;
+  const s0 = horiz ? Math.min(w.a[0], w.b[0]) : Math.min(w.a[1], w.b[1]);
+  const len = horiz ? Math.abs(w.b[0] - w.a[0]) : Math.abs(w.b[1] - w.a[1]);
+  const c = horiz ? w.a[1] : w.a[0], ax = { horiz, s0, c }, t = THICK.roster;
+  const rect = (a, b, tt = t) => horiz ? [s0 + a, c - tt / 2, s0 + b, c + tt / 2] : [c - tt / 2, s0 + a, c + tt / 2, s0 + b];
+  const [g0, cols] = w.grid, g1 = g0 + cols * NAKO, base = M(w.baseMat || 'plasterExt'), mat = M(w.mat || 'nako');
+  const plinth = w.plinth, rows = Math.round((h - plinth) / NAKO), o = (w.open || [])[0];
+  box(rect(0, g0), z, h, base); box(rect(g1, len), z, h, base);                          // end posts
+  if (w.beam) box(rect(0, len, 0.16), z + h, w.beam, M('black'));                         // steel beam carrying the garden roof
+  if (!o) { box(rect(g0, g1), z, plinth, base); nakoField(ax, g0, g1, z + plinth, z + h, cols, rows, mat, box, add); return; }
+  const p0 = o.at, p1 = o.at + o.w, head = o.head, lintel = plinth + Math.ceil((head - plinth) / NAKO - 1e-6) * NAKO;
+  const k = Math.floor((p0 - 0.05 - g0) / NAKO + 1e-6), kr = Math.round((lintel - plinth) / NAKO);   // block columns beside the gate, rows up to the lintel top
+  box(rect(g0, g0 + k * NAKO), z, plinth, base);
+  nakoField(ax, g0, g0 + k * NAKO, z + plinth, z + lintel, k, kr, mat, box, add);
+  box(rect(g0 + k * NAKO, p0), z, lintel, base);                                          // gate post
+  if (g1 - p1 > 0.005) box(rect(p1, g1), z, lintel, base);
+  box(rect(p0, p1), z + head, lintel - head, base);                                       // lintel
+  nakoField(ax, g0, g1, z + lintel, z + h, cols, rows - kr, mat, box, add);
+  // gate leaf: steel frame, solid lower panel, turned slats
+  const fr = 0.05, kick = plinth - 0.05, a = p0 + 0.01, b = p1 - 0.01;
+  box(rect(a, a + fr, 0.05), z + 0.02, head - 0.04, mat); box(rect(b - fr, b, 0.05), z + 0.02, head - 0.04, mat);
+  for (const zz of [0.02, kick, head - 0.02 - fr]) box(rect(a, b, 0.05), z + zz, fr, mat);
+  box(rect(a + fr, b - fr, 0.03), z + 0.07, kick - 0.07, mat);
+  const n = Math.round((b - a - 2 * fr) / 0.1), st = (b - a - 2 * fr) / n;
+  for (let i = 0; i < n; i++) fin(ax, a + fr + (i + 0.5) * st, z + kick + fr, head - 0.02 - 2 * fr - kick, 0.095, 0.016, mat, add);
+  box(rect(a + 0.015, a + 0.035, 0.13), z + 0.98, 0.16, M('black'));
+}
+
 function tableLegs(rect, z, h, mat, box) {
   const [x0, y0, x1, y1] = norm(rect), s = 0.05;
   for (const [x, y] of [[x0, y0], [x1 - s, y0], [x0, y1 - s], [x1 - s, y1 - s]]) box([x, y, x + s, y + s], z, h, mat);
@@ -673,14 +729,16 @@ function gable(r, roofMat, slatMat, backMat, root, add, box) {
   const tan = r.rise / W, ang = Math.atan(tan);
   const ridge = r.eave + r.rise;
   const depth = (y1 - y0) + back + front;
-  const thick = 0.12;
+  const tl = r.tile, baseMat = tl ? backMat : roofMat;      // tiled roof: thinner deck with the tiles laid on top
+  const thick = tl ? 0.09 : 0.12;
+  if (tl) roofTiles({ xm, ridge, tan, ang, W, sideAll, over: r.over, y0: y0 - back, y1: y1 + front, thick }, tl, roofMat, add);
   for (const sgn of [-1, 1]) {
     // per-side eave overhang: over.west / over.east override over.side (e.g. no overhang on a boundary wall)
     const side = (sgn < 0 ? r.over?.west : r.over?.east) ?? sideAll;
     const lenSlope = (W + side) / Math.cos(ang);
     const geo = new THREE.BoxGeometry(lenSlope, thick, depth);
-    if (roofMat.map) meterUV(geo, new THREE.Vector3());
-    const m = new THREE.Mesh(geo, roofMat);
+    if (baseMat.map) meterUV(geo, new THREE.Vector3());
+    const m = new THREE.Mesh(geo, baseMat);
     const cx = xm + sgn * (W + side) / 2;
     const cy = ridge - (W + side) / 2 * tan + thick / 2 / Math.cos(ang);
     m.position.set(cx, cy, (y0 - back + y1 + front) / 2);
@@ -704,6 +762,43 @@ function gable(r, roofMat, slatMat, backMat, root, add, box) {
       }
     }
   }
+}
+
+// Flat interlocking ceramic tiles, laid one by one: `w` × `l` is the visible face (cover width × batten spacing),
+// every other course shifted half a tile. Each tile tips up a little so its lower edge rests on the course below.
+function roofTiles(g, tl, mat, add) {
+  const { w, l } = tl, lap = tl.lap ?? 0.068, t = tl.t ?? 0.014, gap = 0.004, geos = [];
+  const depth = g.y1 - g.y0, tip = Math.asin(t / l), cos = Math.cos(g.ang), sin = Math.sin(g.ang);
+  let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const put = (geo, sgn, along, up, y, twist) => {           // along = distance down the slope from the ridge, up = height above the deck
+    const u = (Math.floor(rnd() * 8) + 0.5) / 8, v = (Math.floor(rnd() * 8) + 0.5) / 8, uv = geo.attributes.uv;
+    for (let i = 0; i < uv.count; i++) uv.setXY(i, u, v);                                  // one tone per tile (texture 'glaze')
+    geo.rotateZ(-sgn * (g.ang - twist));
+    const h = g.thick + up;                                                                // measured square to the slope
+    geo.translate(g.xm + sgn * (along * cos + h * sin), g.ridge - along * sin + h * cos, y);
+    geos.push(geo);
+  };
+  for (const sgn of [-1, 1]) {
+    const side = (sgn < 0 ? g.over?.west : g.over?.east) ?? g.sideAll, slope = (g.W + side) / cos + 0.03;
+    const n = Math.ceil(slope / l);
+    for (let i = 0; i < n; i++) {
+      const low = slope - i * l, high = Math.max(low - l - lap, 0.02), len = low - high;   // courses start at the eave
+      for (let y = i % 2 ? -w / 2 : 0; y < depth - 0.01; y += w) {
+        const a = Math.max(y, 0), b = Math.min(y + w, depth);
+        if (b - a < 0.03) continue;
+        put(new THREE.BoxGeometry(len, t, b - a - gap), sgn, (low + high) / 2, t / 2 + 0.004 + (len / 2) * Math.sin(tip), g.y0 + (a + b) / 2, tip);
+      }
+    }
+    // ridge caps (one leg per slope) and verge tiles along both gable ends
+    for (let y = 0; y < depth - 0.01; y += tl.ridge ?? 0.3) {
+      const b = Math.min(y + (tl.ridge ?? 0.3), depth);
+      put(new THREE.BoxGeometry(0.15, 0.016, b - y - gap), sgn, 0.045, 0.05, g.y0 + (y + b) / 2, 0);
+    }
+    for (const e of [g.y0 - 0.008, g.y1 + 0.008]) put(new THREE.BoxGeometry(slope, 0.13, 0.016), sgn, slope / 2, -0.03, e, 0);
+  }
+  const m = new THREE.Mesh(mergeGeometries(geos, false), mat);
+  geos.forEach((x) => x.dispose());
+  add(m);
 }
 
 // front gable as a plastered wall in the same plane as the wall below, with the horizontal grooves running on
