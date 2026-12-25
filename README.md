@@ -30,6 +30,7 @@ src/furniture.js    parametric furniture, fixtures, cars and plants, sized from 
 src/textures.js     procedural material patterns (wood, plaster, stone, terrazzo, grass…), drawn on canvas
 src/plan.js         2D floor plans (SVG, 1:100 on A4) and the door/window schedule
 docs.html           contractor documents: summary, floor plans, front elevation + facade details, ceiling plans, power/data + lighting plans, panel diagram, door/window schedule, technical notes, renders (print to PDF)
+lampu/              ceiling-lamp layout page: lamp plans per floor, positions in cm, reference images + image prompts per room (static; redo the images after a layout change)
 src/facade.js       front facade (grooved plaster, balcony screen, optional black band): numbers shared by the model, plans, elevation and walk mode
 src/elevation.js    front elevation, balcony section and facade details (SVG, true scale on A4)
 src/stair.js        winder (anak tangga putar) geometry shared by the model, plans and walk mode

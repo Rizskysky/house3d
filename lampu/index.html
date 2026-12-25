@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Susunan lampu plafon · House 3D</title>
+<meta name="description" content="Denah titik lampu plafon dua lantai dan prompt gambar per ruangan.">
+<meta name="theme-color" content="#2B241C">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F1EDE2,#211D18);--ink:light-dark(#2B241C,#F1EDE2);--soft:light-dark(#E3DAC8,#332C24);--mute:light-dark(#6A5D4C,#BFB29D);--acc:#B4430B;--oak:light-dark(#C8A16B,#8C6A3E)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:auto;padding:0 max(16px,4vw)}h1,h2,h3,h4{font-weight:600;line-height:1.1;margin:0}h2{font-size:clamp(27px,4vw,38px)}h3{font-size:clamp(24px,3vw,32px)}h4{font-size:18px;margin-bottom:10px}
+p{max-width:66ch;margin:.5em 0}img{display:block;width:100%;height:auto;border-radius:6px}
+button{font:500 16px Outfit,system-ui,sans-serif;min-height:48px;border-radius:6px;cursor:pointer;flex:1;padding:8px 12px}.cp{background:var(--acc);color:#fff;border:0}.dl{background:transparent;color:inherit;border:1.5px solid var(--oak)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:28px;margin-top:18px}.act{display:flex;gap:10px;margin-top:12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>.back{position:absolute;margin:0;padding:12px max(16px,4vw);display:flex;gap:10px;flex-wrap:wrap}.back a{color:#F1EDE2;background:#2B241CE0;text-decoration:none;font-weight:500;font-size:16px;padding:10px 14px;border-radius:6px}main p a{color:inherit;font-weight:500}.hero{background:#2B241C;color:#F1EDE2}.hero img{border-radius:0;max-height:58vh;object-fit:cover}.hero .w{padding-block:26px 32px}h1{font-size:clamp(34px,6vw,52px)}nav{position:sticky;top:0;z-index:2;background:var(--soft)}nav div{display:flex;gap:6px;overflow-x:auto;padding-block:6px}nav a{flex:none;color:inherit;text-decoration:none;padding:10px 12px;font-size:16px}</style>
+<header class="hero"><p class="back"><a href="../">← Model 3D</a><a href="../docs.html">Dokumen kontraktor</a></p><img src="img/dapur-makan-dari-ruang-keluarga.jpg" alt="Plafon dapur dan ruang makan dari bawah"><div class="w"><h1>Susunan lampu plafon</h1><p>31 titik, disejajarkan per ruangan: 28 kop 5 inci dengan bohlam E27 dan 3 LED tertutup (2 di atas shower, 1 di KM tamu). Ada 38 prompt Gemini: empat sampai enam sudut untuk ruang keluarga, dapur, kamar utama, dan kamar tamu, dua sudut untuk ruangan lain.</p></div></header>
+<nav aria-label="Ruangan"><div class="w"><a href="#denah">Denah</a><a href="#cara">Cara pakai</a><a href="#ruang-keluarga">Ruang keluarga</a><a href="#dapur-makan">Dapur + makan</a><a href="#kamar-utama">Kamar utama</a><a href="#kamar-3">Kamar tamu (Kamar 3)</a><a href="#studio">Studio</a><a href="#genkan">Genkan</a><a href="#km-tamu">KM tamu</a><a href="#walk-in">Walk-in</a><a href="#kamar-2">Kamar 2</a><a href="#hall">Hall lantai 2</a><a href="#km-bersama">KM bersama</a><a href="#km-dalam">KM dalam</a></div></nav>
+<style>main section{padding-block:34px}main section+section{border-top:1px solid var(--soft)}.plan img{background:#fff}ol{padding-left:1.3em;max-width:66ch}li{margin:.4em 0}.fl{background:var(--soft)}.fl .w{padding-block:38px}.fl section{padding:0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 ui-monospace,monospace;background:var(--soft);padding:14px;border-radius:6px;margin:8px 0 0}summary{cursor:pointer;padding:12px 0;color:var(--mute)}table{border-collapse:collapse;width:100%;font-size:15px;align-self:start}th,td{text-align:left;padding:7px 6px 7px 0;border-bottom:1px solid var(--soft)}h2.lt{padding-top:44px}</style>
+<main><div class="w"><section id="denah"><h2>Denah titik lampu</h2><p>Cek dulu posisi balok dan pipa di lapangan sebelum plafon dilubangi. Yang paling perlu dicek: titik 5 dan 12 (di bawah kamar mandi lantai 2, ada pipa) dan titik 13 (KM tamu, berbagi ruang dengan saluran exhaust).</p><p>Halaman ini rencana lampu terbaru. Halaman Denah Plafon dan Denah Lampu di <a href="../docs.html">dokumen kontraktor</a> masih memakai susunan lama (33 titik).</p><div class="two plan">
+<article><img src="img/denah-lampu-lantai-1.png" alt="Denah lampu lantai 1 dengan 13 titik bernomor"><div class="act"><button type="button" class="dl" data-f="img/denah-lampu-lantai-1.png">Simpan denah lantai 1</button></div></article>
+<article><img src="img/denah-lampu-lantai-2.png" alt="Denah lampu lantai 2 dengan 18 titik bernomor"><div class="act"><button type="button" class="dl" data-f="img/denah-lampu-lantai-2.png">Simpan denah lantai 2</button></div></article></div><details><summary>Posisi tiap titik dalam cm</summary><p>Dari kiri = dari as dinding barat (sisi taman). Dari belakang = dari as dinding belakang (sisi service yard). Lampu gantung makan di 310 / 235.</p><div class="two"><table><thead><tr><th>No</th><th>Ruang</th><th>Dari kiri</th><th>Dari belakang</th><th>Jenis</th></tr></thead><tbody><tr><td>1</td><td>Dapur</td><td>90</td><td>80</td><td>Kop 5 inci</td></tr><tr><td>2</td><td>Dapur</td><td>200</td><td>80</td><td>Kop 5 inci</td></tr><tr><td>3</td><td>Dapur</td><td>310</td><td>80</td><td>Kop 5 inci</td></tr><tr><td>4</td><td>Dapur</td><td>420</td><td>80</td><td>Kop 5 inci</td></tr><tr><td>5</td><td>R. keluarga</td><td>90</td><td>325</td><td>Kop 5 inci</td></tr><tr><td>6</td><td>R. keluarga</td><td>420</td><td>325</td><td>Kop 5 inci</td></tr><tr><td>7</td><td>R. keluarga</td><td>90</td><td>670</td><td>Kop 5 inci</td></tr><tr><td>8</td><td>R. keluarga</td><td>420</td><td>670</td><td>Kop 5 inci</td></tr><tr><td>9</td><td>Studio</td><td>550</td><td>80</td><td>Kop 5 inci</td></tr><tr><td>10</td><td>Studio</td><td>650</td><td>80</td><td>Kop 5 inci</td></tr><tr><td>11</td><td>Lemari genkan</td><td>570</td><td>475</td><td>Kop 5 inci</td></tr><tr><td>12</td><td>Genkan</td><td>600</td><td>625</td><td>Kop 5 inci</td></tr><tr><td>13</td><td>KM tamu</td><td>550</td><td>370</td><td>LED (kop kalau muat)</td></tr></tbody></table><table><thead><tr><th>No</th><th>Ruang</th><th>Dari kiri</th><th>Dari belakang</th><th>Jenis</th></tr></thead><tbody><tr><td>14</td><td>Kamar 3</td><td>255</td><td>115</td><td>Kop 5 inci</td></tr><tr><td>15</td><td>Kamar 3</td><td>255</td><td>195</td><td>Kop 5 inci</td></tr><tr><td>16</td><td>Kamar 3</td><td>125</td><td>195</td><td>Kop 5 inci</td></tr><tr><td>17</td><td>Kamar 2</td><td>445</td><td>65</td><td>Kop 5 inci</td></tr><tr><td>18</td><td>Kamar 2</td><td>445</td><td>195</td><td>Kop 5 inci</td></tr><tr><td>19</td><td>Kamar 2</td><td>575</td><td>195</td><td>Kop 5 inci</td></tr><tr><td>20</td><td>Hall</td><td>315</td><td>325</td><td>Kop 5 inci</td></tr><tr><td>21</td><td>Hall</td><td>435</td><td>325</td><td>Kop 5 inci</td></tr><tr><td>22</td><td>Kamar utama</td><td>325</td><td>445</td><td>Kop 5 inci</td></tr><tr><td>23</td><td>Kamar utama</td><td>325</td><td>535</td><td>Kop 5 inci</td></tr><tr><td>24</td><td>Kamar utama</td><td>325</td><td>625</td><td>Kop 5 inci</td></tr><tr><td>25</td><td>Walk-in</td><td>440</td><td>455</td><td>Kop 5 inci</td></tr><tr><td>26</td><td>Walk-in</td><td>440</td><td>560</td><td>Kop 5 inci</td></tr><tr><td>27</td><td>Walk-in</td><td>440</td><td>665</td><td>Kop 5 inci</td></tr><tr><td>28</td><td>KM bersama</td><td>50</td><td>325</td><td>LED min. IP44</td></tr><tr><td>29</td><td>KM bersama</td><td>210</td><td>325</td><td>Kop 5 inci</td></tr><tr><td>30</td><td>KM dalam</td><td>550</td><td>625</td><td>Kop 5 inci</td></tr><tr><td>31</td><td>KM dalam</td><td>650</td><td>625</td><td>LED min. IP44</td></tr></tbody></table></div></details></section></div>
+<div class="fl"><div class="w"><section id="cara"><h2>Cara pakai di Gemini</h2><div class="two"><div><ol><li>Simpan gambar bentuk kop ini sekali saja. Dipakai untuk semua ruangan kecuali KM tamu.</li><li>Pilih ruangan, tekan <b>Simpan gambar</b>, lalu <b>Salin prompt</b>.</li><li>Di Gemini, buka chat baru, lampirkan gambar ruangan dan gambar kop, lalu tempel prompt.</li><li>Satu chat untuk satu ruangan. Sudut berikutnya di chat yang sama: lampirkan gambar dan prompt sudut itu, supaya bahan dan warnanya tetap sama.</li></ol><p>Kalau tombol simpan tidak jalan, tekan lama gambarnya.</p></div><article><img src="img/detail-kop-5-inci.png" alt="Gambar potongan dan tampak bawah kop 5 inci"><div class="act"><button type="button" class="dl" data-f="img/detail-kop-5-inci.png">Simpan gambar kop</button></div></article></div></section></div></div>
+<div class="w"><h2 class="lt">Semua sudut</h2><section id="ruang-keluarga"><h3>Ruang keluarga</h3><p>4 kop 5 inci. Plafon 2,80 m.</p><div class="two"><article><h4>Dari pojok pintu taman</h4><img src="img/ruang-keluarga-dari-taman.jpg" alt="Plafon Ruang keluarga, dari pojok pintu taman" width="1200" height="900" loading="lazy">
+<div class="act"><button type="button" class="dl" data-f="img/ruang-keluarga-dari-taman.jpg">Simpan gambar</button><button type="button" class="cp" data-p="p-ruang-keluarga-dari-taman">Salin prompt</button></div>
+<details><summary>Lihat prompt</summary><pre id="p-ruang-keluarga-dari-taman">Attached: (1) a 3D model screenshot — use it ONLY for the room layout, the exact camera angle and the exact position and size of every lamp; ignore its colours, textures, dark grey ceiling and low detail. (2) A drawing of the 5-inch recessed downlight — match this shape and these proportions; do not copy its text or dimension lines.
+
+Create a photorealistic night-time interior photograph of the living room of a Japandi-tropical house in Depok, Indonesia, looking up at the ceiling. The CEILING and its lamp layout are the subject. 4:3 landscape.
+
+CAMERA — exactly as in the screenshot: in the corner by the garden door, looking diagonally toward the TV wall and the front window, camera low and tilted up, very wide lens. The ceiling fills a large part of the image. Keep the same converging lines; do not straighten, level or move the view.
+
+CEILING: height 2.80 m, smooth matt, Jotun Century White, a warm golden white (#F1EDE2), no visible joints. A drop ceiling: a flat outer band 50 cm wide at 2.80 m and a rectangular centre panel raised 15 cm, with a hidden LED strip glowing softly all around its edges. No lamps in the raised panel.
+
+LAMPS — the most important part:
+- Exactly three recessed downlights visible, in the same positions as in the screenshot: lamp at 9% from the left, 37% from the top; lamp at 76% from the left, 40% from the top; lamp at 46% from the left, 52% from the top of the image. On the real ceiling all lamps of this room form a symmetrical rectangle, one lamp in each of the four corners of the flat outer band around the raised panel; any lamp not listed is outside the frame or hidden. Do not add, remove or move any.
+- Each lamp is a 5-inch recessed can: 12.5 cm hole, 14.5 cm matt white trim ring flush with the ceiling, satin silver reflector, and an ordinary frosted round E27 LED bulb 6 cm wide clearly visible inside, recessed about 4 cm.
+- Do not shrink them into small spotlights and do not turn them into flat LED panels.
+- Switched on, 9 W, 4000 K. Show honestly how it looks: the bright bulb visible, a brighter reflector, soft wide light and gentle scallops on nearby walls.
+
+ROOM: walls Jotun Nostalgic Whisper, a muted, very light golden beige (#E8DECB), matt. One wall of vertical teak slats with a TV. A white split AC on the front wall. Off-white linen sofas, a teak coffee table.
+
+LIGHT: about 8 pm, all lamps on, white balance about 4000 K, clean and natural, no yellow or orange cast, no blue cast. The ceiling reads as warm white, not grey. Balanced exposure, lamps not blown out.
+
+STYLE: realistic architectural interior photography, real proportions, calm Japandi mood, no people, no text, no watermark.</pre></details></article><article><h4>Dari pojok jendela depan</h4><img src="img/ruang-keluarga-dari-jendela-depan.jpg" alt="Plafon Ruang keluarga, dari pojok jendela depan" width="1200" height="900" loading="lazy">
+<div class="act"><button type="button" class="dl" data-f="img/ruang-keluarga-dari-jendela-depan.jpg">Simpan gambar</button><button type="button" class="cp" data-p="p-ruang-keluarga-dari-jendela-depan">Salin prompt</button></div>
+<details><summary>Lihat prompt</summary><pre id="p-ruang-keluarga-dari-jendela-depan">Attached: (1) a 3D model screenshot — use it ONLY for the room layout, the exact camera angle and the exact position and size of every lamp; ignore its colours, textures, dark grey ceiling and low detail. (2) A drawing of the 5-inch recessed downlight — match this shape and these proportions; do not copy its text or dimension lines.
+
+Create a photorealistic night-time interior photograph of the living room of a Japandi-tropical house in Depok, Indonesia, looking up at the ceiling. The CEILING and its lamp layout are the subject. 4:3 landscape.
+
+CAMERA — exactly as in the screenshot: in the corner by the front window, looking diagonally toward the garden door and the kitchen, camera low and tilted up, very wide lens. The ceiling fills a large part of the image. Keep the same converging lines; do not straighten, level or move the view.
+
+CEILING: height 2.80 m, smooth matt, Jotun Century White, a warm golden white (#F1EDE2), no visible joints. A drop ceiling: a flat outer band 50 cm wide at 2.80 m and a rectangular centre panel raised 15 cm, with a hidden LED strip glowing softly all around its edges. No lamps in the raised panel.
+
+LAMPS — the most important part:
+- Exactly seven recessed downlights visible, in the same positions as in the screenshot: lamp at 59% from the left, 58% from the top; lamp at 66% from the left, 57% from the top; lamp at 74% from the left, 54% from the top; lamp at 85% from the left, 52% from the top; lamp at 48% from the left, 54% from the top; lamp at 80% from the left, 40% from the top; lamp at 11% from the left, 37% from the top of the image. On the real ceiling all lamps of this room form a symmetrical rectangle, one lamp in each of the four corners of the flat outer band around the raised panel; any lamp not listed is outside the frame or hidden. Do not add, remove or move any.
+- Each lamp is a 5-inch recessed can: 12.5 cm hole, 14.5 cm matt white trim ring flush with the ceiling, satin silver reflector, and an ordinary frosted round E27 LED bulb 6 cm wide clearly visible inside, recessed about 4 cm.
+- Do not shrink them into small spotlights and do not turn them into flat LED panels.
+- Switched on, 9 W, 4000 K. Show honestly how it looks: the bright bulb visible, a brighter reflector, soft wide light and gentle scallops on nearby walls.
+
+ROOM: walls Jotun Nostalgic Whisper, a muted, very light golden beige (#E8DECB), matt. One wall of vertical teak slats with a TV. A white split AC on the front wall. Off-white linen sofas, a teak coffee table.
+
+LIGHT: about 8 pm, all lamps on, white balance about 4000 K, clean and natural, no yellow or orange cast, no blue cast. The ceiling reads as warm white, not grey. Balanced exposure, lamps not blown out.
+
+STYLE: realistic architectural interior photography, real proportions, calm Japandi mood, no people, no text, no watermark.</pre></details></article><article><h4>Duduk di sofa</h4><img src="img/ruang-keluarga-dari-sofa.jpg" alt="Plafon Ruang keluarga, duduk di sofa" width="1200" height="900" loading="lazy">
+<div class="act"><button type="button" class="dl" data-f="img/ruang-keluarga-dari-sofa.jpg">Simpan gambar</button><button type="button" class="cp" data-p="p-ruang-keluarga-dari-sofa">Salin prompt</button></div>
+<details><summary>Lihat prompt</summary><pre id="p-ruang-keluarga-dari-sofa">Attached: (1) a 3D model screenshot — use it ONLY for the room layout, the exact camera angle and the exact position and size of every lamp; ignore its colours, textures, dark grey ceiling and low detail. (2) A drawing of the 5-inch recessed downlight — match this shape and these proportions; do not copy its text or dimension lines.
+
+Create a photorealistic night-time interior photograph of the living room of a Japandi-tropical house in Depok, Indonesia, looking up at the ceiling. The CEILING and its lamp layout are the subject. 4:3 landscape.
+
+CAMERA — exactly as in the screenshot: the view of a person sitting on the sofa, looking at the TV wall and up at the ceiling, very wide lens. The ceiling fills a large part of the image. Keep the same converging lines; do not straighten, level or move the view.
+
+CEILING: height 2.80 m, smooth matt, Jotun Century White, a warm golden white (#F1EDE2), no visible joints. A drop ceiling: a flat outer band 50 cm wide at 2.80 m and a rectangular centre panel raised 15 cm, with a hidden LED strip glowing softly all around its edges. No lamps in the raised panel.
+
+LAMPS — the most important part:
+- Exactly three recessed downlights visible, in the same positions as in the screenshot: lamp at 11% from the left, 51% from the top; lamp at 34% from the left, 49% from the top; lamp at 72% from the left, 47% from the top of the image. On the real ceiling all lamps of this room form a symmetrical rectangle, one lamp in each of the four corners of the flat outer band around the raised panel; any lamp not listed is outside the frame or hidden. Do not add, remove or move any.
+- Each lamp is a 5-inch recessed can: 12.5 cm hole, 14.5 cm matt white trim ring flush with the ceiling, satin silver reflector, and an ordinary frosted round E27 LED bulb 6 cm wide clearly visible inside, recessed about 4 cm.
+- Do not shrink them into small spotlights and do not turn them into flat LED panels.
+- Switched on, 9 W, 4000 K. Show honestly how it looks: the bright bulb visible, a brighter reflector, soft wide light and gentle scallops on nearby walls.
+
+ROOM: walls Jotun Nostalgic Whisper, a muted, very light golden beige (#E8DECB), matt. One wall of vertical teak slats with a TV. A white split AC on the front wall. Off-white linen sofas, a teak coffee table.
+
+LIGHT: about 8 pm, all lamps on, white balance about 4000 K, clean and natural, no yellow or orange cast, no blue cast. The ceiling reads as warm white, not grey. Balanced exposure, lamps not blown out.
+
+STYLE: realistic architectural interior photography, real proportions, calm Japandi mood, no people, no text, no watermark.</pre></details></article><article><h4>Tepat dari bawah</h4><img src="img/ruang-keluarga-tepat-bawah.jpg" alt="Plafon Ruang keluarga, tepat dari bawah" width="1200" height="900" loading="lazy">
+<div class="act"><button type="button" class="dl" data-f="img/ruang-keluarga-tepat-bawah.jpg">Simpan gambar</button><button type="button" class="cp" data-p="p-ruang-keluarga-tepat-bawah">Salin prompt</button></div>
+<details><summary>Lihat prompt</summary><pre id="p-ruang-keluarga-tepat-bawah">Attached: (1) a 3D model screenshot — use it ONLY for the room layout, the exact camera angle and the exact position and size of every lamp; ignore its colours, textures, dark grey ceiling and low detail. (2) A drawing of the 5-inch recessed downlight — match this shape and these proportions; do not copy its text or dimension lines.
+
+Create a photorealistic night-time interior photograph of the living room of a Japandi-tropical house in Depok, Indonesia, looking straight up at the ceiling from directly below. The CEILING and its lamp layout are the subject. 4:3 landscape.
+
+CAMERA — exactly as in the screenshot: lying on the floor in the middle of the room, looking straight up at 90 degrees. The ceiling is flat and parallel to the image; the walls appear only as narrow strips converging at the four edges. No floor and no horizon visible. Do not tilt, rotate or mirror the view.
+
+CEILING: height 2.80 m, smooth matt, Jotun Century White, a warm golden white (#F1EDE2), no visible joints. A drop ceiling: a flat outer band 50 cm wide at 2.80 m and a rectangular centre panel raised 15 cm, with a hidden LED strip glowing softly all around its edges. No lamps in the raised panel.
+
+LAMPS — the most important part:
+- Exactly four recessed downlights visible, in the same positions as in the screenshot: lamp at 78% from the left, 10% from the top; lamp at 20% from the left, 10% from the top; lamp at 78% from the left, 90% from the top; lamp at 20% from the left, 90% from the top of the image. On the real ceiling all lamps of this room form a symmetrical rectangle, one lamp in each of the four corners of the flat outer band around the raised panel; any lamp not listed is outside the frame or hidden. Do not add, remove or move any.
+- Each lamp is a 5-inch recessed can: 12.5 cm hole, 14.5 cm matt white trim ring flush with the ceiling, satin silver reflector, and an ordinary frosted round E27 LED bulb 6 cm wide clearly visible inside, recessed about 4 cm.
+- Do not shrink them into small spotlights and do not turn them into flat LED panels.
+- Switched on, 9 W, 4000 K. Show honestly how it looks: the bright bulb visible, a brighter reflector, soft wide light and gentle scallops on nearby walls.
+
+ROOM (for materials only; show only the parts that are visible in the screenshot): walls Jotun Nostalgic Whisper, a muted, very light golden beige (#E8DECB), matt. One wall of vertical teak slats with a TV. A white split AC on the front wall. Off-white linen sofas, a teak coffee table.
+
+LIGHT: about 8 pm, all lamps on, white balance about 4000 K, clean and natural, no yellow or orange cast, no blue cast. The ceiling reads as warm white, not grey. Balanced exposure, lamps not blown out.
+
+STYLE: realistic architectural interior photography, real proportions, calm Japandi mood, no people, no text, no watermark.</pre></details></article></div></section><section id="dapur-makan"><h3>Dapur + makan</h3><p>4 kop 5 inci, plus titik ruang keluarga yang ikut terlihat. Plafon 2,80 m.</p><div class="two"><article><h4>Dari ruang keluarga</h4><img src="img/dapur-makan-dari-ruang-keluarga.jpg" alt="Plafon Dapur + makan, dari ruang keluarga" width="1200" height="900" loading="lazy">
+<div class="act"><button type="button" class="dl" data-f="img/dapur-makan-dari-ruang-keluarga.jpg">Simpan gambar</button><button type="button" class="cp" data-p="p-dapur-makan-dari-ruang-keluarga">Salin prompt</button></div>
+<details><summary>Lihat prompt</summary><pre id="p-dapur-makan-dari-ruang-keluarga">Attached: (1) a 3D model screenshot — use it ONLY for the room layout, the exact camera angle and the exact position and size of every lamp; ignore its colours, textures, dark grey ceiling and low detail. (2) A drawing of the 5-inch recessed downlight — match this shape and these proportions; do not copy its text or dimension lines.
+
+Create a photorealistic night-time interior photograph of the kitchen and dining room of a Japandi-tropical house in Depok, Indonesia, looking up at the ceiling. The CEILING and its lamp layout are the subject. 4:3 landscape.
+
+CAMERA — exactly as in the screenshot: standing in the living room looking toward the kitchen, camera low and tilted up, very wide lens. The ceiling fills a large part of the image. Keep the same converging lines; do not straighten, level or move the view.
+
+CEILING: height 2.80 m, smooth matt, Jotun Century White, a warm golden white (#F1EDE2), no visible joints. The kitchen side is completely flat. Where the living room begins, part of the living-room drop ceiling is visible: a centre panel raised 15 cm with a hidden LED strip glowing along its edges. No ceiling fan. One washi-paper pendant lamp on a thin black cord, dimmed.
+
+LAMPS — the most important part:
+- Exactly six recessed downlights visible, in the same positions as in the screenshot: lamp at 20% from the left, 45% from the top; lamp at 34% from the left, 48% from the top; lamp at 45% from the left, 51% from the top; lamp at 54% from the left, 53% from the top; lamp at 24% from the left, 19% from the top; lamp at 73% from the left, 43% from the top of the image. On the real ceiling all lamps of this room form one strict straight, evenly spaced row of four along the kitchen set; the other lamps belong to the living room corners; any lamp not listed is outside the frame or hidden. Do not add, remove or move any.
+- Each lamp is a 5-inch recessed can: 12.5 cm hole, 14.5 cm matt white trim ring flush with the ceiling, satin silver reflector, and an ordinary frosted round E27 LED bulb 6 cm wide clearly visible inside, recessed about 4 cm.
+- Do not shrink them into small spotlights and do not turn them into flat LED panels.
+- Switched on, 9 W, 4000 K. Show honestly how it looks: the bright bulb visible, a brighter reflector, soft wide light and gentle scallops on nearby walls.
+
+ROOM: walls Jotun Nostalgic Whisper, a muted, very light golden beige (#E8DECB), matt. Light natural-oak base cabinets in an L shape, warm off-white worktop, no upper cabinets on the kitchen walls, no cooker hood, a tall light-oak pantry, a white fridge, a teak dining table with four rattan chairs. A wall of vertical teak slats with a TV at the living-room end; outside the glass it is dark.
+
+LIGHT: about 8 pm, all lamps on, white balance about 4000 K, clean and natural, no yellow or orange cast, no blue cast. The ceiling reads as warm white, not grey. Balanced exposure, lamps not blown out.
+
+STYLE: realistic architectural interior photography, real proportions, calm Japandi mood, no people, no text, no watermark.</pre></details></article><article><h4>Dari samping pantry</h4><img src="img/dapur-makan-dari-pantry.jpg" alt="Plafon Dapur + makan, dari samping pantry" width="1200" height="900" loading="lazy">
+<div class="act"><button type="button" class="dl" data-f="img/dapur-makan-dari-pantry.jpg">Simpan gambar</button><button type="button" class="cp" data-p="p-dapur-makan-dari-pantry">Salin prompt</button></div>
+<details><summary>Lihat prompt</summary><pre id="p-dapur-makan-dari-pantry">Attached: (1) a 3D model screenshot — use it ONLY for the room layout, the exact camera angle and the exact position and size of every lamp; ignore its colours, textures, dark grey ceiling and low detail. (2) A drawing of the 5-inch recessed downlight — match this shape and these proportions; do not copy its text or dimension lines.
+
+Create a photorealistic night-time interior photograph of the kitchen and dining room of a Japandi-tropical house in Depok, Indonesia, looking up at the ceiling. The CEILING and its lamp layout are the subject. 4:3 landscape.
+
+CAMERA — exactly as in the screenshot: next to the pantry cabinet, looking diagonally toward the sink corner, camera low and tilted up, very wide lens. The ceiling fills a large part of the image. Keep the same converging lines; do not straighten, level or move the view.
+
+CEILING: height 2.80 m, smooth matt, Jotun Century White, a warm golden white (#F1EDE2), no visible joints. The kitchen side is completely flat. Where the living room begins, part of the living-room drop ceiling is visible: a centre panel raised 15 cm with a hidden LED strip glowing along its edges. No ceiling fan. One washi-paper pendant lamp on a thin black cord, dimmed.
+
+LAMPS — the most important part:
+- Exactly five recessed downlights visible, in the same positions as in the screenshot: lamp at 15% from the left, 24% from the top; lamp at 35% from the left, 41% from the top; lamp at 46% from the left, 49% from the top; lamp at 53% from the left, 55% from the top; lamp at 82% from the left, 45% from the top of the image. On the real ceiling all lamps of this room form one strict straight, evenly spaced row of four along the kitchen set; the other lamps belong to the living room corners; any lamp not listed is outside the frame or hidden. Do not add, remove or move any.
+- Each lamp is a 5-inch recessed can: 12.5 cm hole, 14.5 cm matt white trim ring flush with the ceiling, satin silver reflector, and an ordinary frosted round E27 LED bulb 6 cm wide clearly visible inside, recessed about 4 cm.
+- Do not shrink them into small spotlights and do not turn them into flat LED panels.
+- Switched on, 9 W, 4000 K. Show honestly how it looks: the bright bulb visible, a brighter reflector, soft wide light and gentle scallops on nearby walls.
+
+ROOM: walls Jotun Nostalgic Whisper, a muted, very light golden beige (#E8DECB), matt. Light natural-oak base cabinets in an L shape, warm off-white worktop, no upper cabinets on the kitchen walls, no cooker hood, a tall light-oak pantry, a white fridge, a teak dining table with four rattan chairs. A wall of vertical teak slats with a TV at the living-room end; outside the glass it is dark.
+
+LIGHT: about 8 pm, all lamps on, white balance about 4000 K, clean and natural, no yellow or orange cast, no blue cast. The ceiling reads as warm white, not grey. Balanced exposure, lamps not blown out.
+
+STYLE: realistic architectural interior photography, real proportions, calm Japandi mood, no people, no text, no watermark.</pre></details></article><article><h4>Dari pintu studio</h4><img src="img/dapur-makan-dari-studio.jpg" alt="Plafon Dapur + makan, dari pintu studio" width="1200" height="900" loading="lazy">
+<div class="act"><button type="button" class="dl" data-f="img/dapur-makan-dari-studio.jpg">Simpan gambar</button><button type="button" class="cp" data-p="p-dapur-makan-dari-studio">Salin prompt</button></div>
+<details><summary>Lihat prompt</summary><pre id="p-dapur-makan-dari-studio">Attached: (1) a 3D model screenshot — use it ONLY for the room layout, the exact camera angle and the exact position and size of every lamp; ignore its colours, textures, dark grey ceiling and low detail. (2) A drawing of the 5-inch recessed downlight — match this shape and these proportions; do not copy its text or dimension lines.
+
+Create a photorealistic night-time interior photograph of the kitchen and dining room of a Japandi-tropical house in Depok, Indonesia, looking up at the ceiling. The CEILING and its lamp layout are the subject. 4:3 landscape.
+
+CAMERA — exactly as in the screenshot: at the studio door, looking diagonally toward the pantry and the fridge, camera low and tilted up, very wide lens. The ceiling fills a large part of the image. Keep the same converging lines; do not straighten, level or move the view.
+
+CEILING: height 2.80 m, smooth matt, Jotun Century White, a warm golden white (#F1EDE2), no visible joints. The kitchen side is completely flat. Where the living room begins, part of the living-room drop ceiling is visible: a centre panel raised 15 cm with a hidden LED strip glowing along its edges. No ceiling fan. One washi-paper pendant lamp on a thin black cord, dimmed.
+
+LAMPS — the most important part:
+- Exactly five recessed downlights visible, in the same positions as in the screenshot: lamp at 47% from the left, 55% from the top; lamp at 53% from the left, 50% from the top; lamp at 62% from the left, 41% from the top; lamp at 78% from the left, 26% from the top; lamp at 21% from the left, 47% from the top of the image. On the real ceiling all lamps of this room form one strict straight, evenly spaced row of four along the kitchen set; the other lamps belong to the living room corners; any lamp not listed is outside the frame or hidden. Do not add, remove or move any.
+- Each lamp is a 5-inch recessed can: 12.5 cm hole, 14.5 cm matt white trim ring flush with the ceiling, satin silver reflector, and an ordinary frosted round E27 LED bulb 6 cm wide clearly visible inside, recessed about 4 cm.
+- Do not shrink them into small spotlights and do not turn them into flat LED panels.
+- Switched on, 9 W, 4000 K. Show honestly how it looks: the bright bulb visible, a brighter reflector, soft wide light and gentle scallops on nearby walls.
+
+ROOM: walls Jotun Nostalgic Whisper, a muted, very light golden beige (#E8DECB), matt. Light natural-oak base cabinets in an L shape, warm off-white worktop, no upper cabinets on the kitchen walls, no cooker hood, a tall light-oak pantry, a white fridge, a teak dining table with four rattan chairs. A wall of vertical teak slats with a TV at the living-room end; outside the glass it is dark.
+
+LIGHT: about 8 pm, all lamps on, white balance about 4000 K, clean and natural, no yellow or orange cast, no blue cast. The ceiling reads as warm white, not grey. Balanced exposure, lamps not blown out.
+
+STYLE: realistic architectural interior photography, real proportions, calm Japandi mood, no people, no text, no watermark.</pre></details></article><article><h4>Dari pintu belakang</h4><img src="img/dapur-makan-dari-belakang.jpg" alt="Plafon Dapur + makan, dari pintu belakang" width="1200" height="900" loading="lazy">
+<div class="act"><button type="button" class="dl" data-f="img/dapur-makan-dari-belakang.jpg">Simpan gambar</button><button type="button" class="cp" data-p="p-dapur-makan-dari-belakang">Salin prompt</button></div>
+<details><summary>Lihat prompt</summary><pre id="p-dapur-makan-dari-belakang">Attached: (1) a 3D model screenshot — use it ONLY for the room layout, the exact camera angle and the exact position and size of every lamp; ignore its colours, textures, dark grey ceiling and low detail. (2) A drawing of the 5-inch recessed downlight — match this shape and these proportions; do not copy its text or dimension lines.
+
+Create a photorealistic night-time interior photograph of the kitchen and dining room of a Japandi-tropical house in Depok, Indonesia, looking up at the ceiling. The CEILING and its lamp layout are the subject. 4:3 landscape.
+
+CAMERA — exactly as in the screenshot: just inside the back door beside the fridge, looking diagonally across the dining table, camera low and tilted up, very wide lens. The ceiling fills a large part of the image. Keep the same converging lines; do not straighten, level or move the view.
+
+CEILING: height 2.80 m, smooth matt, Jotun Century White, a warm golden white (#F1EDE2), no visible joints. The kitchen side is completely flat. Where the living room begins, part of the living-room drop ceiling is visible: a centre panel raised 15 cm with a hidden LED strip glowing along its edges. No ceiling fan. One washi-paper pendant lamp on a thin black cord, dimmed.
+
+LAMPS — the most important part:
+- Exactly six recessed downlights visible, in the same positions as in the screenshot: lamp at 39% from the left, 23% from the top; lamp at 37% from the left, 41% from the top; lamp at 35% from the left, 50% from the top; lamp at 99% from the left, 21% from the top; lamp at 58% from the left, 55% from the top; lamp at 78% from the left, 60% from the top of the image. On the real ceiling all lamps of this room form one strict straight, evenly spaced row of four along the kitchen set; the other lamps belong to the living room corners; any lamp not listed is outside the frame or hidden. Do not add, remove or move any.
+- Each lamp is a 5-inch recessed can: 12.5 cm hole, 14.5 cm matt white trim ring flush with the ceiling, satin silver reflector, and an ordinary frosted round E27 LED bulb 6 cm wide clearly visible inside, recessed about 4 cm.
+- Do not shrink them into small spotlights and do not turn them into flat LED panels.
+- Switched on, 9 W, 4000 K. Show honestly how it looks: the bright bulb visible, a brighter reflector, soft wide light and gentle scallops on nearby walls.
+
+ROOM: walls Jotun Nostalgic Whisper, a muted, very light golden beige (#E8DECB), matt. Light natural-oak base cabinets in an L shape, warm off-white worktop, no upper cabinets on the kitchen walls, no cooker hood, a tall light-oak pantry, a white fridge, a teak dining table with four rattan chairs. A wall of vertical teak slats with a TV at the living-room end; outside the glass it is dark.
+
+LIGHT: about 8 pm, all lamps on, white balance about 4000 K, clean and natural, no yellow or orange cast, no blue cast. The ceiling reads as warm white, not grey. Balanced exposure, lamps not blown out.
+
+STYLE: realistic architectural interior photography, real proportions, calm Japandi mood, no people, no text, no watermark.</pre></details></article><article><h4>Dari depan kompor</h4><img src="img/dapur-makan-dari-kompor.jpg" alt="Plafon Dapur + makan, dari depan kompor" width="1200" height="900" loading="lazy">
+<div class="act"><button type="button" class="dl" data-f="img/dapur-makan-dari-kompor.jpg">Simpan gambar</button><button type="button" class="cp" data-p="p-dapur-makan-dari-kompor">Salin prompt</button></div>
+<details><summary>Lihat prompt</summary><pre id="p-dapur-makan-dari-kompor">Attached: (1) a 3D model screenshot — use it ONLY for the room layout, the exact camera angle and the exact position and size of every lamp; ignore its colours, textures, dark grey ceiling and low detail. (2) A drawing of the 5-inch recessed downlight — match this shape and these proportions; do not copy its text or dimension lines.
+
+Create a photorealistic night-time interior photograph of the kitchen and dining room of a Japandi-tropical house in Depok, Indonesia, looking up at the ceiling. The CEILING and its lamp layout are the subject. 4:3 landscape.
+
+CAMERA — exactly as in the screenshot: standing at the hob with the back to the kitchen wall, looking up toward the living room, very wide lens. The ceiling fills a large part of the image. Keep the same converging lines; do not straighten, level or move the view.
+
+CEILING: height 2.80 m, smooth matt, Jotun Century White, a warm golden white (#F1EDE2), no visible joints. The kitchen side is completely flat. Where the living room begins, part of the living-room drop ceiling is visible: a centre panel raised 15 cm with a hidden LED strip glowing along its edges. No ceiling fan. One washi-paper pendant lamp on a thin black cord, dimmed.
+
+LAMPS — the most important part:
+- Exactly three recessed downlights visible, in the same positions as in the screenshot: lamp at 71% from the left, 51% from the top; lamp at 26% from the left, 46% from the top; lamp at 57% from the left, 63% from the top of the image. On the real ceiling all lamps of this room form one strict straight, evenly spaced row of four along the kitchen set; the other lamps belong to the living room corners; any lamp not listed is outside the frame or hidden. Do not add, remove or move any.
+- Each lamp is a 5-inch recessed can: 12.5 cm hole, 14.5 cm matt white trim ring flush with the ceiling, satin silver reflector, and an ordinary frosted round E27 LED bulb 6 cm wide clearly visible inside, recessed about 4 cm.
+- Do not shrink them into small spotlights and do not turn them into flat LED panels.
+- Switched on, 9 W, 4000 K. Show honestly how it looks: the bright bulb visible, a brighter reflector, soft wide light and gentle scallops on nearby walls.
+
+ROOM: walls Jotun Nostalgic Whisper, a muted, very light golden beige (#E8DECB), matt. Light natural-oak base cabinets in an L shape, warm off-white worktop, no upper cabinets on the kitchen walls, no cooker hood, a tall light-oak pantry, a white fridge, a teak dining table with four rattan chairs. A wall of vertical teak slats with a TV at the living-room end; outside the glass it is dark.
+
+LIGHT: about 8 pm, all lamps on, white balance about 4000 K, clean and natural, no yellow or orange cast, no blue cast. The ceiling reads as warm white, not grey. Balanced exposure, lamps not blown out.
+
+STYLE: realistic architectural interior photography, real proportions, calm Japandi mood, no people, no text, no watermark.</pre></details></article><article><h4>Tepat dari bawah</h4><img src="img/dapur-makan-tepat-bawah.jpg" alt="Plafon Dapur + makan, tepat dari bawah" width="1200" height="900" loading="lazy">
+<div class="act"><button type="button" class="dl" data-f="img/dapur-makan-tepat-bawah.jpg">Simpan gambar</button><button type="button" class="cp" data-p="p-dapur-makan-tepat-bawah">Salin prompt</button></div>
+<details><summary>Lihat prompt</summary><pre id="p-dapur-makan-tepat-bawah">Attached: (1) a 3D model screenshot — use it ONLY for the room layout, the exact camera angle and the exact position and size of every lamp; ignore its colours, textures, dark grey ceiling and low detail. (2) A drawing of the 5-inch recessed downlight — match this shape and these proportions; do not copy its text or dimension lines.
+
+Create a photorealistic night-time interior photograph of the kitchen and dining room of a Japandi-tropical house in Depok, Indonesia, looking straight up at the ceiling from directly below. The CEILING and its lamp layout are the subject. 4:3 landscape.
+
+CAMERA — exactly as in the screenshot: lying on the floor in the middle of the room, looking straight up at 90 degrees. The ceiling is flat and parallel to the image; the walls appear only as narrow strips converging at the four edges. No floor and no horizon visible. Do not tilt, rotate or mirror the view.
+
+CEILING: height 2.80 m, smooth matt, Jotun Century White, a warm golden white (#F1EDE2), no visible joints. Completely flat. No ceiling fan. One washi-paper pendant lamp on a thin black cord, dimmed.
+
+LAMPS — the most important part:
+- Exactly six recessed downlights visible, in the same positions as in the screenshot: lamp at 80% from the left, 32% from the top; lamp at 59% from the left, 32% from the top; lamp at 39% from the left, 32% from the top; lamp at 18% from the left, 32% from the top; lamp at 80% from the left, 93% from the top; lamp at 18% from the left, 93% from the top of the image. On the real ceiling all lamps of this room form one strict straight, evenly spaced row of four along the kitchen set; the other lamps belong to the living room corners; any lamp not listed is outside the frame or hidden. Do not add, remove or move any.
+- Each lamp is a 5-inch recessed can: 12.5 cm hole, 14.5 cm matt white trim ring flush with the ceiling, satin silver reflector, and an ordinary frosted round E27 LED bulb 6 cm wide clearly visible inside, recessed about 4 cm.
+- Do not shrink them into small spotlights and do not turn them into flat LED panels.
+- Switched on, 9 W, 4000 K. Show honestly how it looks: the bright bulb visible, a brighter reflector, soft wide light and gentle scallops on nearby walls.
+
+ROOM (for materials only; show only the parts that are visible in the screenshot): walls Jotun Nostalgic Whisper, a muted, very light golden beige (#E8DECB), matt. Light natural-oak base cabinets in an L shape, warm off-white worktop, no upper cabinets on the kitchen walls, no cooker hood, a tall light-oak pantry, a white fridge, a teak dining table with four rattan chairs.
+
+LIGHT: about 8 pm, all lamps on, white balance about 4000 K, clean and natural, no yellow or orange cast, no blue cast. The ceiling reads as warm white, not grey. Balanced exposure, lamps not blown out.
+
+STYLE: realistic architectural interior photography, real proportions, calm Japandi mood, no people, no text, no watermark.</pre></details></article></div></section><section id="kamar-utama"><h3>Kamar utama</h3><p>3 kop 5 inci. Plafon 2,80 m.</p><div class="two"><article><h4>Dari pojok balkon, sisi taman</h4><img src="img/kamar-utama-dari-balkon-taman.jpg" alt="Plafon Kamar utama, dari pojok balkon, sisi taman" width="1200" height="900" loading="lazy">
+<div class="act"><button type="button" class="dl" data-f="img/kamar-utama-dari-balkon-taman.jpg">Simpan gambar</button><button type="button" class="cp" data-p="p-kamar-utama-dari-balkon-taman">Salin prompt</button></div>
+<details><summary>Lihat prompt</summary><pre id="p-kamar-utama-dari-balkon-taman">Attached: (1) a 3D model screenshot — use it ONLY for the room layout, the exact camera angle and the exact position and size of every lamp; ignore its colours, textures, dark grey ceiling and low detail. (2) A drawing of the 5-inch recessed downlight — match this shape and these proportions; do not copy its text or dimension lines.
+
+Create a photorealistic night-time interior photograph of the master bedroom of a Japandi-tropical house in Depok, Indonesia, looking up at the ceiling. The CEILING and its lamp layout are the subject. 4:3 landscape.
+
+CAMERA — exactly as in the screenshot: in the balcony corner on the garden side, looking diagonally toward the dressing table, camera low and tilted up, very wide lens. The ceiling fills a large part of the image. Keep the same converging lines; do not straighten, level or move the view.
+
+CEILING: height 2.80 m, smooth matt, Jotun Century White, a warm golden white (#F1EDE2), no visible joints. A drop ceiling: a flat outer band 50 cm wide at 2.80 m and a rectangular centre panel raised 20 cm, with a hidden LED strip glowing softly all around its edges. No lamps in the raised panel and none above the pillows.
+
+LAMPS — the most important part:
+- Exactly three recessed downlights visible, in the same positions as in the screenshot: lamp at 48% from the left, 50% from the top; lamp at 57% from the left, 46% from the top; lamp at 69% from the left, 41% from the top of the image. On the real ceiling all lamps of this room form one single straight, evenly spaced line on the flat outer band above the dressing-table wall; any lamp not listed is outside the frame or hidden. Do not add, remove or move any.
+- Each lamp is a 5-inch recessed can: 12.5 cm hole, 14.5 cm matt white trim ring flush with the ceiling, satin silver reflector, and an ordinary frosted round E27 LED bulb 6 cm wide clearly visible inside, recessed about 4 cm.
+- Do not shrink them into small spotlights and do not turn them into flat LED panels.
+- Switched on, 9 W, 4000 K. Show honestly how it looks: the bright bulb visible, a brighter reflector, soft wide light and gentle scallops on nearby walls.
+
+ROOM: walls Jotun Nostalgic Whisper, a muted, very light golden beige (#E8DECB), matt. A king bed with a linen headboard, a light-oak dressing table with an arched mirror, an open doorway to the walk-in closet, a black-framed glass door to the balcony, dark night outside.
+
+LIGHT: about 8 pm, all lamps on, white balance about 4000 K, clean and natural, no yellow or orange cast, no blue cast. The ceiling reads as warm white, not grey. Balanced exposure, lamps not blown out.
+
+STYLE: realistic architectural interior photography, real proportions, calm Japandi mood, no people, no text, no watermark.</pre></details></article><article><h4>Dari pojok balkon, sisi walk-in</h4><img src="img/kamar-utama-dari-balkon-walk-in.jpg" alt="Plafon Kamar utama, dari pojok balkon, sisi walk-in" width="1200" height="900" loading="lazy">
+<div class="act"><button type="button" class="dl" data-f="img/kamar-utama-dari-balkon-walk-in.jpg">Simpan gambar</button><button type="button" class="cp" data-p="p-kamar-utama-dari-balkon-walk-in">Salin prompt</button></div>
+<details><summary>Lihat prompt</summary><pre id="p-kamar-utama-dari-balkon-walk-in">Attached: (1) a 3D model screenshot — use it ONLY for the room layout, the exact camera angle and the exact position and size of every lamp; ignore its colours, textures, dark grey ceiling and low detail. (2) A drawing of the 5-inch recessed downlight — match this shape and these proportions; do not copy its text or dimension lines.
+
+Create a photorealistic night-time interior photograph of the master bedroom of a Japandi-tropical house in Depok, Indonesia, looking up at the ceiling. The CEILING and its lamp layout are the subject. 4:3 landscape.
+
+CAMERA — exactly as in the screenshot: in the balcony corner on the walk-in side, looking diagonally across the bed, camera low and tilted up, very wide lens. The ceiling fills a large part of the image. Keep the same converging lines; do not straighten, level or move the view.
+
+CEILING: height 2.80 m, smooth matt, Jotun Century White, a warm golden white (#F1EDE2), no visible joints. A drop ceiling: a flat outer band 50 cm wide at 2.80 m and a rectangular centre panel raised 20 cm, with a hidden LED strip glowing softly all around its edges. No lamps in the raised panel and none above the pillows.
+
+LAMPS — the most important part:
+- Exactly two recessed downlights visible, in the same positions as in the screenshot: lamp at 80% from the left, 35% from the top; lamp at 74% from the left, 19% from the top of the image. On the real ceiling all lamps of this room form one single straight, evenly spaced line on the flat outer band above the dressing-table wall; any lamp not listed is outside the frame or hidden. Do not add, remove or move any.
+- Each lamp is a 5-inch recessed can: 12.5 cm hole, 14.5 cm matt white trim ring flush with the ceiling, satin silver reflector, and an ordinary frosted round E27 LED bulb 6 cm wide clearly visible inside, recessed about 4 cm.
+- Do not shrink them into small spotlights and do not turn them into flat LED panels.
+- Switched on, 9 W, 4000 K. Show honestly how it looks: the bright bulb visible, a brighter reflector, soft wide light and gentle scallops on nearby walls.
+
+ROOM: walls Jotun Nostalgic Whisper, a muted, very light golden beige (#E8DECB), matt. A king bed with a linen headboard, a light-oak dressing table with an arched mirror, an open doorway to the walk-in closet, a black-framed glass door to the balcony, dark night outside.
+
+LIGHT: about 8 pm, all lamps on, white balance about 4000 K, clean and natural, no yellow or orange cast, no blue cast. The ceiling reads as warm white, not grey. Balanced exposure, lamps not blown out.
+
+STYLE: realistic architectural interior photography, real proportions, calm Japandi mood, no people, no text, no watermark.</pre></details></article><article><h4>Dari pintu kamar</h4><img src="img/kamar-utama-dari-pintu.jpg" alt="Plafon Kamar utama, dari pintu kamar" width="1200" height="900" loading="lazy">
+<div class="act"><button type="button" class="dl" data-f="img/kamar-utama-dari-pintu.jpg">Simpan gambar</button><button type="button" class="cp" data-p="p-kamar-utama-dari-pintu">Salin prompt</button></div>
+<details><summary>Lihat prompt</summary><pre id="p-kamar-utama-dari-pintu">Attached: (1) a 3D model screenshot — use it ONLY for the room layout, the exact camera angle and the exact position and size of every lamp; ignore its colours, textures, dark grey ceiling and low detail. (2) A drawing of the 5-inch recessed downlight — match this shape and these proportions; do not copy its text or dimension lines.
+
+Create a photorealistic night-time interior photograph of the master bedroom of a Japandi-tropical house in Depok, Indonesia, looking up at the ceiling. The CEILING and its lamp layout are the subject. 4:3 landscape.
+
+CAMERA — exactly as in the screenshot: just inside the bedroom door, looking diagonally across the room, camera low and tilted up, very wide lens. The ceiling fills a large part of the image. Keep the same converging lines; do not straighten, level or move the view.
+
+CEILING: height 2.80 m, smooth matt, Jotun Century White, a warm golden white (#F1EDE2), no visible joints. A drop ceiling: a flat outer band 50 cm wide at 2.80 m and a rectangular centre panel raised 20 cm, with a hidden LED strip glowing softly all around its edges. No lamps in the raised panel and none above the pillows.
+
+LAMPS — the most important part:
+- Exactly two recessed downlights visible, in the same positions as in the screenshot: lamp at 30% from the left, 17% from the top; lamp at 26% from the left, 35% from the top of the image. On the real ceiling all lamps of this room form one single straight, evenly spaced line on the flat outer band above the dressing-table wall; any lamp not listed is outside the frame or hidden. Do not add, remove or move any.
+- Each lamp is a 5-inch recessed can: 12.5 cm hole, 14.5 cm matt white trim ring flush with the ceiling, satin silver reflector, and an ordinary frosted round E27 LED bulb 6 cm wide clearly visible inside, recessed about 4 cm.
+- Do not shrink them into small spotlights and do not turn them into flat LED panels.
+- Switched on, 9 W, 4000 K. Show honestly how it looks: the bright bulb visible, a brighter reflector, soft wide light and gentle scallops on nearby walls.
+
+ROOM: walls Jotun Nostalgic Whisper, a muted, very light golden beige (#E8DECB), matt. A king bed with a linen headboard, a light-oak dressing table with an arched mirror, an open doorway to the walk-in closet, a black-framed glass door to the balcony, dark night outside.
+
+LIGHT: about 8 pm, all lamps on, white balance about 4000 K, clean and natural, no yellow or orange cast, no blue cast. The ceiling reads as warm white, not grey. Balanced exposure, lamps not blown out.
+
+STYLE: realistic architectural interior photography, real proportions, calm Japandi mood, no people, no text, no watermark.</pre></details></article><article><h4>Dari samping nakas</h4><img src="img/kamar-utama-dari-nakas.jpg" alt="Plafon Kamar utama, dari samping nakas" width="1200" height="900" loading="lazy">
+<div class="act"><button type="button" class="dl" data-f="img/kamar-utama-dari-nakas.jpg">Simpan gambar</button><button type="button" class="cp" data-p="p-kamar-utama-dari-nakas">Salin prompt</button></div>
+<details><summary>Lihat prompt</summary><pre id="p-kamar-utama-dari-nakas">Attached: (1) a 3D model screenshot — use it ONLY for the room layout, the exact camera angle and the exact position and size of every lamp; ignore its colours, textures, dark grey ceiling and low detail. (2) A drawing of the 5-inch recessed downlight — match this shape and these proportions; do not copy its text or dimension lines.
+
+Create a photorealistic night-time interior photograph of the master bedroom of a Japandi-tropical house in Depok, Indonesia, looking up at the ceiling. The CEILING and its lamp layout are the subject. 4:3 landscape.
+
+CAMERA — exactly as in the screenshot: beside the nightstand, looking diagonally across the room, camera low and tilted up, very wide lens. The ceiling fills a large part of the image. Keep the same converging lines; do not straighten, level or move the view.
+
+CEILING: height 2.80 m, smooth matt, Jotun Century White, a warm golden white (#F1EDE2), no visible joints. A drop ceiling: a flat outer band 50 cm wide at 2.80 m and a rectangular centre panel raised 20 cm, with a hidden LED strip glowing softly all around its edges. No lamps in the raised panel and none above the pillows.
+
+LAMPS — the most important part:
+- Exactly three recessed downlights visible, in the same positions as in the screenshot: lamp at 30% from the left, 46% from the top; lamp at 42% from the left, 50% from the top; lamp at 51% from the left, 53% from the top of the image. On the real ceiling all lamps of this room form one single straight, evenly spaced line on the flat outer band above the dressing-table wall; any lamp not listed is outside the frame or hidden. Do not add, remove or move any.
+- Each lamp is a 5-inch recessed can: 12.5 cm hole, 14.5 cm matt white trim ring flush with the ceiling, satin silver reflector, and an ordinary frosted round E27 LED bulb 6 cm wide clearly visible inside, recessed about 4 cm.
+- Do not shrink them into small spotlights and do not turn them into flat LED panels.
+- Switched on, 9 W, 4000 K. Show honestly how it looks: the bright bulb visible, a brighter reflector, soft wide light and gentle scallops on nearby walls.
+
+ROOM: walls Jotun Nostalgic Whisper, a muted, very light golden beige (#E8DECB), matt. A king bed with a linen headboard, a light-oak dressing table with an arched mirror, an open doorway to the walk-in closet, a black-framed glass door to the balcony, dark night outside.
+
+LIGHT: about 8 pm, all lamps on, white balance about 4000 K, clean and natural, no yellow or orange cast, no blue cast. The ceiling reads as warm white, not grey. Balanced exposure, lamps not blown out.
+
+STYLE: realistic architectural interior photography, real proportions, calm Japandi mood, no people, no text, no watermark.</pre></details></article><article><h4>Rebahan di kasur</h4><img src="img/kamar-utama-rebahan.jpg" alt="Plafon Kamar utama, rebahan di kasur" width="1200" height="900" loading="lazy">
+<div class="act"><button type="button" class="dl" data-f="img/kamar-utama-rebahan.jpg">Simpan gambar</button><button type="button" class="cp" data-p="p-kamar-utama-rebahan">Salin prompt</button></div>
+<details><summary>Lihat prompt</summary><pre id="p-kamar-utama-rebahan">Attached: (1) a 3D model screenshot — use it ONLY for the room layout, the exact camera angle and the exact position and size of every lamp; ignore its colours, textures, dark grey ceiling and low detail. (2) A drawing of the 5-inch recessed downlight — match this shape and these proportions; do not copy its text or dimension lines.
+
+Create a photorealistic night-time interior photograph of the master bedroom of a Japandi-tropical house in Depok, Indonesia, looking up at the ceiling. The CEILING and its lamp layout are the subject. 4:3 landscape.
+
+CAMERA — exactly as in the screenshot: the view of a person lying on the bed with the head on the pillow, looking up at the ceiling, very wide lens. The ceiling fills a large part of the image. Keep the same converging lines; do not straighten, level or move the view.
+
+CEILING: height 2.80 m, smooth matt, Jotun Century White, a warm golden white (#F1EDE2), no visible joints. A drop ceiling: a flat outer band 50 cm wide at 2.80 m and a rectangular centre panel raised 20 cm, with a hidden LED strip glowing softly all around its edges. No lamps in the raised panel and none above the pillows.
+
+LAMPS — the most important part:
+- Exactly three recessed downlights visible, in the same positions as in the screenshot: lamp at 17% from the left, 34% from the top; lamp at 30% from the left, 50% from the top; lamp at 38% from the left, 60% from the top of the image. On the real ceiling all lamps of this room form one single straight, evenly spaced line on the flat outer band above the dressing-table wall; any lamp not listed is outside the frame or hidden. Do not add, remove or move any.
+- Each lamp is a 5-inch recessed can: 12.5 cm hole, 14.5 cm matt white trim ring flush with the ceiling, satin silver reflector, and an ordinary frosted round E27 LED bulb 6 cm wide clearly visible inside, recessed about 4 cm.
+- Do not shrink them into small spotlights and do not turn them into flat LED panels.
+- Switched on, 9 W, 4000 K. Show honestly how it looks: the bright bulb visible, a brighter reflector, soft wide light and gentle scallops on nearby walls.
+
+ROOM: walls Jotun Nostalgic Whisper, a muted, very light golden beige (#E8DECB), matt. A king bed with a linen headboard, a light-oak dressing table with an arched mirror, an open doorway to the walk-in closet, a black-framed glass door to the balcony, dark night outside.
+
+LIGHT: about 8 pm, all lamps on, white balance about 4000 K, clean and natural, no yellow or orange cast, no blue cast. The ceiling reads as warm white, not grey. Balanced exposure, lamps not blown out.
+
+STYLE: realistic architectural interior photography, real proportions, calm Japandi mood, no people, no text, no watermark.</pre></details></article><article><h4>Tepat dari bawah</h4><img src="img/kamar-utama-tepat-bawah.jpg" alt="Plafon Kamar utama, tepat dari bawah" width="1200" height="900" loading="lazy">
+<div class="act"><button type="button" class="dl" data-f="img/kamar-utama-tepat-bawah.jpg">Simpan gambar</button><button type="button" class="cp" data-p="p-kamar-utama-tepat-bawah">Salin prompt</button></div>
+<details><summary>Lihat prompt</summary><pre id="p-kamar-utama-tepat-bawah">Attached: (1) a 3D model screenshot — use it ONLY for the room layout, the exact camera angle and the exact position and size of every lamp; ignore its colours, textures, dark grey ceiling and low detail. (2) A drawing of the 5-inch recessed downlight — match this shape and these proportions; do not copy its text or dimension lines.
+
+Create a photorealistic night-time interior photograph of the master bedroom of a Japandi-tropical house in Depok, Indonesia, looking straight up at the ceiling from directly below. The CEILING and its lamp layout are the subject. 4:3 landscape.
+
+CAMERA — exactly as in the screenshot: lying on the floor in the middle of the room, looking straight up at 90 degrees. The ceiling is flat and parallel to the image; the walls appear only as narrow strips converging at the four edges. No floor and no horizon visible. Do not tilt, rotate or mirror the view.
+
+CEILING: height 2.80 m, smooth matt, Jotun Century White, a warm golden white (#F1EDE2), no visible joints. A drop ceiling: a flat outer band 50 cm wide at 2.80 m and a rectangular centre panel raised 20 cm, with a hidden LED strip glowing softly all around its edges. No lamps in the raised panel and none above the pillows.
+
+LAMPS — the most important part:
+- Exactly three recessed downlights visible, in the same positions as in the screenshot: lamp at 14% from the left, 17% from the top; lamp at 14% from the left, 45% from the top; lamp at 14% from the left, 74% from the top of the image. On the real ceiling all lamps of this room form one single straight, evenly spaced line on the flat outer band above the dressing-table wall; any lamp not listed is outside the frame or hidden. Do not add, remove or move any.
+- Each lamp is a 5-inch recessed can: 12.5 cm hole, 14.5 cm matt white trim ring flush with the ceiling, satin silver reflector, and an ordinary frosted round E27 LED bulb 6 cm wide clearly visible inside, recessed about 4 cm.
+- Do not shrink them into small spotlights and do not turn them into flat LED panels.
+- Switched on, 9 W, 4000 K. Show honestly how it looks: the bright bulb visible, a brighter reflector, soft wide light and gentle scallops on nearby walls.
+
+ROOM (for materials only; show only the parts that are visible in the screenshot): walls Jotun Nostalgic Whisper, a muted, very light golden beige (#E8DECB), matt. A king bed with a linen headboard, a light-oak dressing table with an arched mirror, an open doorway to the walk-in closet, a black-framed glass door to the balcony, dark night outside.
+
+LIGHT: about 8 pm, all lamps on, white balance about 4000 K, clean and natural, no yellow or orange cast, no blue cast. The ceiling reads as warm white, not grey. Balanced exposure, lamps not blown out.
+
+STYLE: realistic architectural interior photography, real proportions, calm Japandi mood, no people, no text, no watermark.</pre></details></article></div></section><section id="kamar-3"><h3>Kamar tamu (Kamar 3)</h3><p>3 kop 5 inci. Plafon 2,80 m.</p><div class="two"><article><h4>Dari pintu kamar</h4><img src="img/kamar-3-dari-pintu.jpg" alt="Plafon Kamar tamu (Kamar 3), dari pintu kamar" width="1200" height="900" loading="lazy">
+<div class="act"><button type="button" class="dl" data-f="img/kamar-3-dari-pintu.jpg">Simpan gambar</button><button type="button" class="cp" data-p="p-kamar-3-dari-pintu">Salin prompt</button></div>
+<details><summary>Lihat prompt</summary><pre id="p-kamar-3-dari-pintu">Attached: (1) a 3D model screenshot — use it ONLY for the room layout, the exact camera angle and the exact position and size of every lamp; ignore its colours, textures, dark grey ceiling and low detail. (2) A drawing of the 5-inch recessed downlight — match this shape and these proportions; do not copy its text or dimension lines.
+
+Create a photorealistic night-time interior photograph of the bedroom of a Japandi-tropical house in Depok, Indonesia, looking up at the ceiling. The CEILING and its lamp layout are the subject. 4:3 landscape.
+
+CAMERA — exactly as in the screenshot: just inside the bedroom door, looking diagonally across the room, camera low and tilted up, very wide lens. The ceiling fills a large part of the image. Keep the same converging lines; do not straighten, level or move the view.
+
+CEILING: height 2.80 m, smooth matt, Jotun Century White, a warm golden white (#F1EDE2), no visible joints. Completely flat, except one narrow continuous slot along the headboard wall with a hidden LED strip washing that wall softly from the top down.
+
+LAMPS — the most important part:
+- Exactly three recessed downlights visible, in the same positions as in the screenshot: lamp at 64% from the left, 27% from the top; lamp at 53% from the left, 9% from the top; lamp at 36% from the left, 36% from the top of the image. On the real ceiling all lamps of this room form a neat right angle, 80 cm on the short side and 130 cm on the long side; any lamp not listed is outside the frame or hidden. Do not add, remove or move any.
+- Each lamp is a 5-inch recessed can: 12.5 cm hole, 14.5 cm matt white trim ring flush with the ceiling, satin silver reflector, and an ordinary frosted round E27 LED bulb 6 cm wide clearly visible inside, recessed about 4 cm.
+- Do not shrink them into small spotlights and do not turn them into flat LED panels.
+- Switched on, 9 W, 4000 K. Show honestly how it looks: the bright bulb visible, a brighter reflector, soft wide light and gentle scallops on nearby walls.
+
+ROOM: walls Jotun Century White, a warm golden white (#F1EDE2), matt. A light-oak wardrobe, two black-framed windows, dark outside, a white split AC, a bed with a light-oak headboard against the softly lit wall.
+
+LIGHT: about 8 pm, all lamps on, white balance about 4000 K, clean and natural, no yellow or orange cast, no blue cast. The ceiling reads as warm white, not grey. Balanced exposure, lamps not blown out.
+
+STYLE: realistic architectural interior photography, real proportions, calm Japandi mood, no people, no text, no watermark.</pre></details></article><article><h4>Dari samping nakas</h4><img src="img/kamar-3-dari-nakas.jpg" alt="Plafon Kamar tamu (Kamar 3), dari samping nakas" width="1200" height="900" loading="lazy">
+<div class="act"><button type="button" class="dl" data-f="img/kamar-3-dari-nakas.jpg">Simpan gambar</button><button type="button" class="cp" data-p="p-kamar-3-dari-nakas">Salin prompt</button></div>
+<details><summary>Lihat prompt</summary><pre id="p-kamar-3-dari-nakas">Attached: (1) a 3D model screenshot — use it ONLY for the room layout, the exact camera angle and the exact position and size of every lamp; ignore its colours, textures, dark grey ceiling and low detail. (2) A drawing of the 5-inch recessed downlight — match this shape and these proportions; do not copy its text or dimension lines.
+
+Create a photorealistic night-time interior photograph of the bedroom of a Japandi-tropical house in Depok, Indonesia, looking up at the ceiling. The CEILING and its lamp layout are the subject. 4:3 landscape.
+
+CAMERA — exactly as in the screenshot: beside the nightstand, looking diagonally across the room, camera low and tilted up, very wide lens. The ceiling fills a large part of the image. Keep the same converging lines; do not straighten, level or move the view.
+
+CEILING: height 2.80 m, smooth matt, Jotun Century White, a warm golden white (#F1EDE2), no visible joints. Completely flat, except one narrow continuous slot along the headboard wall with a hidden LED strip washing that wall softly from the top down.
+
+LAMPS — the most important part:
+- Exactly three recessed downlights visible, in the same positions as in the screenshot: lamp at 51% from the left, 49% from the top; lamp at 62% from the left, 45% from the top; lamp at 54% from the left, 23% from the top of the image. On the real ceiling all lamps of this room form a neat right angle, 80 cm on the short side and 130 cm on the long side; any lamp not listed is outside the frame or hidden. Do not add, remove or move any.
+- Each lamp is a 5-inch recessed can: 12.5 cm hole, 14.5 cm matt white trim ring flush with the ceiling, satin silver reflector, and an ordinary frosted round E27 LED bulb 6 cm wide clearly visible inside, recessed about 4 cm.
+- Do not shrink them into small spotlights and do not turn them into flat LED panels.
+- Switched on, 9 W, 4000 K. Show honestly how it looks: the bright bulb visible, a brighter reflector, soft wide light and gentle scallops on nearby walls.
+
+ROOM: walls Jotun Century White, a warm golden white (#F1EDE2), matt. A light-oak wardrobe, two black-framed windows, dark outside, a white split AC, a bed with a light-oak headboard against the softly lit wall.
+
+LIGHT: about 8 pm, all lamps on, white balance about 4000 K, clean and natural, no yellow or orange cast, no blue cast. The ceiling reads as warm white, not grey. Balanced exposure, lamps not blown out.
+
+STYLE: realistic architectural interior photography, real proportions, calm Japandi mood, no people, no text, no watermark.</pre></details></article><article><h4>Dari pojok jendela, sisi kasur</h4><img src="img/kamar-3-dari-jendela-kasur.jpg" alt="Plafon Kamar tamu (Kamar 3), dari pojok jendela, sisi kasur" width="1200" height="900" loading="lazy">
+<div class="act"><button type="button" class="dl" data-f="img/kamar-3-dari-jendela-kasur.jpg">Simpan gambar</button><button type="button" class="cp" data-p="p-kamar-3-dari-jendela-kasur">Salin prompt</button></div>
+<details><summary>Lihat prompt</summary><pre id="p-kamar-3-dari-jendela-kasur">Attached: (1) a 3D model screenshot — use it ONLY for the room layout, the exact camera angle and the exact position and size of every lamp; ignore its colours, textures, dark grey ceiling and low detail. (2) A drawing of the 5-inch recessed downlight — match this shape and these proportions; do not copy its text or dimension lines.
+
+Create a photorealistic night-time interior photograph of the bedroom of a Japandi-tropical house in Depok, Indonesia, looking up at the ceiling. The CEILING and its lamp layout are the subject. 4:3 landscape.
+
+CAMERA — exactly as in the screenshot: in the window corner on the bed side, looking diagonally toward the wardrobe, camera low and tilted up, very wide lens. The ceiling fills a large part of the image. Keep the same converging lines; do not straighten, level or move the view.
+
+CEILING: height 2.80 m, smooth matt, Jotun Century White, a warm golden white (#F1EDE2), no visible joints. Completely flat, except one narrow continuous slot along the headboard wall with a hidden LED strip washing that wall softly from the top down.
+
+LAMPS — the most important part:
+- Exactly three recessed downlights visible, in the same positions as in the screenshot: lamp at 44% from the left, 49% from the top; lamp at 53% from the left, 52% from the top; lamp at 66% from the left, 40% from the top of the image. On the real ceiling all lamps of this room form a neat right angle, 80 cm on the short side and 130 cm on the long side; any lamp not listed is outside the frame or hidden. Do not add, remove or move any.
+- Each lamp is a 5-inch recessed can: 12.5 cm hole, 14.5 cm matt white trim ring flush with the ceiling, satin silver reflector, and an ordinary frosted round E27 LED bulb 6 cm wide clearly visible inside, recessed about 4 cm.
+- Do not shrink them into small spotlights and do not turn them into flat LED panels.
+- Switched on, 9 W, 4000 K. Show honestly how it looks: the bright bulb visible, a brighter reflector, soft wide light and gentle scallops on nearby walls.
+
+ROOM: walls Jotun Century White, a warm golden white (#F1EDE2), matt. A light-oak wardrobe, two black-framed windows, dark outside, a white split AC, a bed with a light-oak headboard against the softly lit wall.
+
+LIGHT: about 8 pm, all lamps on, white balance about 4000 K, clean and natural, no yellow or orange cast, no blue cast. The ceiling reads as warm white, not grey. Balanced exposure, lamps not blown out.
+
+STYLE: realistic architectural interior photography, real proportions, calm Japandi mood, no people, no text, no watermark.</pre></details></article><article><h4>Dari samping lemari</h4><img src="img/kamar-3-dari-lemari.jpg" alt="Plafon Kamar tamu (Kamar 3), dari samping lemari" width="1200" height="900" loading="lazy">
+<div class="act"><button type="button" class="dl" data-f="img/kamar-3-dari-lemari.jpg">Simpan gambar</button><button type="button" class="cp" data-p="p-kamar-3-dari-lemari">Salin prompt</button></div>
+<details><summary>Lihat prompt</summary><pre id="p-kamar-3-dari-lemari">Attached: (1) a 3D model screenshot — use it ONLY for the room layout, the exact camera angle and the exact position and size of every lamp; ignore its colours, textures, dark grey ceiling and low detail. (2) A drawing of the 5-inch recessed downlight — match this shape and these proportions; do not copy its text or dimension lines.
+
+Create a photorealistic night-time interior photograph of the bedroom of a Japandi-tropical house in Depok, Indonesia, looking up at the ceiling. The CEILING and its lamp layout are the subject. 4:3 landscape.
+
+CAMERA — exactly as in the screenshot: beside the wardrobe, looking diagonally toward the bed wall, camera low and tilted up, very wide lens. The ceiling fills a large part of the image. Keep the same converging lines; do not straighten, level or move the view.
+
+CEILING: height 2.80 m, smooth matt, Jotun Century White, a warm golden white (#F1EDE2), no visible joints. Completely flat, except one narrow continuous slot along the headboard wall with a hidden LED strip washing that wall softly from the top down.
+
+LAMPS — the most important part:
+- Exactly three recessed downlights visible, in the same positions as in the screenshot: lamp at 49% from the left, 21% from the top; lamp at 33% from the left, 29% from the top; lamp at 45% from the left, 51% from the top of the image. On the real ceiling all lamps of this room form a neat right angle, 80 cm on the short side and 130 cm on the long side; any lamp not listed is outside the frame or hidden. Do not add, remove or move any.
+- Each lamp is a 5-inch recessed can: 12.5 cm hole, 14.5 cm matt white trim ring flush with the ceiling, satin silver reflector, and an ordinary frosted round E27 LED bulb 6 cm wide clearly visible inside, recessed about 4 cm.
+- Do not shrink them into small spotlights and do not turn them into flat LED panels.
+- Switched on, 9 W, 4000 K. Show honestly how it looks: the bright bulb visible, a brighter reflector, soft wide light and gentle scallops on nearby walls.
+
+ROOM: walls Jotun Century White, a warm golden white (#F1EDE2), matt. A light-oak wardrobe, two black-framed windows, dark outside, a white split AC, a bed with a light-oak headboard against the softly lit wall.
+
+LIGHT: about 8 pm, all lamps on, white balance about 4000 K, clean and natural, no yellow or orange cast, no blue cast. The ceiling reads as warm white, not grey. Balanced exposure, lamps not blown out.
+
+STYLE: realistic architectural interior photography, real proportions, calm Japandi mood, no people, no text, no watermark.</pre></details></article><article><h4>Rebahan di kasur</h4><img src="img/kamar-3-rebahan.jpg" alt="Plafon Kamar tamu (Kamar 3), rebahan di kasur" width="1200" height="900" loading="lazy">
+<div class="act"><button type="button" class="dl" data-f="img/kamar-3-rebahan.jpg">Simpan gambar</button><button type="button" class="cp" data-p="p-kamar-3-rebahan">Salin prompt</button></div>
+<details><summary>Lihat prompt</summary><pre id="p-kamar-3-rebahan">Attached: (1) a 3D model screenshot — use it ONLY for the room layout, the exact camera angle and the exact position and size of every lamp; ignore its colours, textures, dark grey ceiling and low detail. (2) A drawing of the 5-inch recessed downlight — match this shape and these proportions; do not copy its text or dimension lines.
+
+Create a photorealistic night-time interior photograph of the bedroom of a Japandi-tropical house in Depok, Indonesia, looking up at the ceiling. The CEILING and its lamp layout are the subject. 4:3 landscape.
+
+CAMERA — exactly as in the screenshot: the view of a person lying on the bed with the head on the pillow, looking up at the ceiling, very wide lens. The ceiling fills a large part of the image. Keep the same converging lines; do not straighten, level or move the view.
+
+CEILING: height 2.80 m, smooth matt, Jotun Century White, a warm golden white (#F1EDE2), no visible joints. Completely flat, except one narrow continuous slot along the headboard wall with a hidden LED strip washing that wall softly from the top down.
+
+LAMPS — the most important part:
+- Exactly three recessed downlights visible, in the same positions as in the screenshot: lamp at 46% from the left, 54% from the top; lamp at 56% from the left, 57% from the top; lamp at 66% from the left, 37% from the top of the image. On the real ceiling all lamps of this room form a neat right angle, 80 cm on the short side and 130 cm on the long side; any lamp not listed is outside the frame or hidden. Do not add, remove or move any.
+- Each lamp is a 5-inch recessed can: 12.5 cm hole, 14.5 cm matt white trim ring flush with the ceiling, satin silver reflector, and an ordinary frosted round E27 LED bulb 6 cm wide clearly visible inside, recessed about 4 cm.
+- Do not shrink them into small spotlights and do not turn them into flat LED panels.
+- Switched on, 9 W, 4000 K. Show honestly how it looks: the bright bulb visible, a brighter reflector, soft wide light and gentle scallops on nearby walls.
+
+ROOM: walls Jotun Century White, a warm golden white (#F1EDE2), matt. A light-oak wardrobe, two black-framed windows, dark outside, a white split AC, a bed with a light-oak headboard against the softly lit wall.
+
+LIGHT: about 8 pm, all lamps on, white balance about 4000 K, clean and natural, no yellow or orange cast, no blue cast. The ceiling reads as warm white, not grey. Balanced exposure, lamps not blown out.
+
+STYLE: realistic architectural interior photography, real proportions, calm Japandi mood, no people, no text, no watermark.</pre></details></article><article><h4>Tepat dari bawah</h4><img src="img/kamar-3-tepat-bawah.jpg" alt="Plafon Kamar tamu (Kamar 3), tepat dari bawah" width="1200" height="900" loading="lazy">
+<div class="act"><button type="button" class="dl" data-f="img/kamar-3-tepat-bawah.jpg">Simpan gambar</button><button type="button" class="cp" data-p="p-kamar-3-tepat-bawah">Salin prompt</button></div>
+<details><summary>Lihat prompt</summary><pre id="p-kamar-3-tepat-bawah">Attached: (1) a 3D model screenshot — use it ONLY for the room layout, the exact camera angle and the exact position and size of every lamp; ignore its colours, textures, dark grey ceiling and low detail. (2) A drawing of the 5-inch recessed downlight — match this shape and these proportions; do not copy its text or dimension lines.
+
+Create a photorealistic night-time interior photograph of the bedroom of a Japandi-tropical house in Depok, Indonesia, looking straight up at the ceiling from directly below. The CEILING and its lamp layout are the subject. 4:3 landscape.
+
+CAMERA — exactly as in the screenshot: lying on the floor in the middle of the room, looking straight up at 90 degrees. The ceiling is flat and parallel to the image; the walls appear only as narrow strips converging at the four edges. No floor and no horizon visible. Do not tilt, rotate or mirror the view.
+
+CEILING: height 2.80 m, smooth matt, Jotun Century White, a warm golden white (#F1EDE2), no visible joints. Completely flat, except one narrow continuous slot along the headboard wall with a hidden LED strip washing that wall softly from the top down.
+
+LAMPS — the most important part:
+- Exactly three recessed downlights visible, in the same positions as in the screenshot: lamp at 28% from the left, 46% from the top; lamp at 28% from the left, 75% from the top; lamp at 64% from the left, 75% from the top of the image. On the real ceiling all lamps of this room form a neat right angle, 80 cm on the short side and 130 cm on the long side; any lamp not listed is outside the frame or hidden. Do not add, remove or move any.
+- Each lamp is a 5-inch recessed can: 12.5 cm hole, 14.5 cm matt white trim ring flush with the ceiling, satin silver reflector, and an ordinary frosted round E27 LED bulb 6 cm wide clearly visible inside, recessed about 4 cm.
+- Do not shrink them into small spotlights and do not turn them into flat LED panels.
+- Switched on, 9 W, 4000 K. Show honestly how it looks: the bright bulb visible, a brighter reflector, soft wide light and gentle scallops on nearby walls.
+
+ROOM (for materials only; show only the parts that are visible in the screenshot): walls Jotun Century White, a warm golden white (#F1EDE2), matt. A light-oak wardrobe, two black-framed windows, dark outside, a white split AC, a bed with a light-oak headboard against the softly lit wall.
+
+LIGHT: about 8 pm, all lamps on, white balance about 4000 K, clean and natural, no yellow or orange cast, no blue cast. The ceiling reads as warm white, not grey. Balanced exposure, lamps not blown out.
+
+STYLE: realistic architectural interior photography, real proportions, calm Japandi mood, no people, no text, no watermark.</pre></details></article></div></section></div><div class="w"><h2 class="lt">Ruangan lain, lantai 1</h2><section id="studio"><h3>Studio</h3><p>2 kop 5 inci. Plafon 2,80 m.</p><div class="two"><article><h4>Samping bawah</h4><img src="img/studio-samping-bawah.jpg" alt="Plafon Studio, samping bawah" width="1200" height="900" loading="lazy">
+<div class="act"><button type="button" class="dl" data-f="img/studio-samping-bawah.jpg">Simpan gambar</button><button type="button" class="cp" data-p="p-studio-samping">Salin prompt</button></div>
+<details><summary>Lihat prompt</summary><pre id="p-studio-samping">Attached: (1) a 3D model screenshot — use it ONLY for the room layout, the exact camera angle and the exact position and size of every lamp; ignore its colours, textures, dark grey ceiling and low detail. (2) A drawing of the 5-inch recessed downlight — match this shape and these proportions; do not copy its text or dimension lines.
+
+Create a photorealistic night-time interior photograph of the small home office of a Japandi-tropical house in Depok, Indonesia, looking up at the ceiling from below and from the side. The CEILING and its lamp layout are the subject. 4:3 landscape.
+
+CAMERA — exactly as in the screenshot: low, about 1 m above the floor at the edge of the room, tilted steeply up toward the ceiling, very wide lens. The ceiling fills most of the image. Keep the same converging lines; do not straighten or level the view.
+
+CEILING: height 2.80 m, smooth matt, Jotun Century White, a warm golden white (#F1EDE2), no visible joints. Completely flat.
+
+LAMPS — the most important part:
+- Exactly two recessed downlights visible, in the same positions as in the screenshot: both in one straight line parallel to the window wall, left and right of the desk. Do not add, remove or move any.
+- Each lamp is a 5-inch recessed can: 12.5 cm hole, 14.5 cm matt white trim ring flush with the ceiling, satin silver reflector, and an ordinary frosted round E27 LED bulb 6 cm wide clearly visible inside, recessed about 4 cm.
+- Do not shrink them into small spotlights and do not turn them into flat LED panels.
+- Switched on, 9 W, 4000 K. Show honestly how it looks: the bright bulb visible, a brighter reflector, soft wide light and gentle scallops on nearby walls.
+
+ROOM: walls Jotun Century White, a warm golden white (#F1EDE2), matt. A wide black-framed window, dark outside. A white split AC on the left wall, a light-oak bookshelf, a desk with a monitor.
+
+LIGHT: about 8 pm, all lamps on, white balance about 4000 K, clean and natural, no yellow or orange cast, no blue cast. The ceiling reads as warm white, not grey. Balanced exposure, lamps not blown out.
+
+STYLE: realistic architectural interior photography, real proportions, calm Japandi mood, no people, no text, no watermark.</pre></details></article><article><h4>Tepat dari bawah</h4><img src="img/studio-tepat-bawah.jpg" alt="Plafon Studio, tepat dari bawah" width="1200" height="900" loading="lazy">
+<div class="act"><button type="button" class="dl" data-f="img/studio-tepat-bawah.jpg">Simpan gambar</button><button type="button" class="cp" data-p="p-studio-tepat">Salin prompt</button></div>
+<details><summary>Lihat prompt</summary><pre id="p-studio-tepat">Attached: (1) a 3D model screenshot — use it ONLY for the room layout, the exact camera angle and the exact position and size of every lamp; ignore its colours, textures, dark grey ceiling and low detail. (2) A drawing of the 5-inch recessed downlight — match this shape and these proportions; do not copy its text or dimension lines.
+
+Create a photorealistic night-time interior photograph of the small home office of a Japandi-tropical house in Depok, Indonesia, looking straight up at the ceiling from directly below. The CEILING and its lamp layout are the subject. 4:3 landscape.
+
+CAMERA — exactly as in the screenshot: lying on the floor in the middle of the room, looking straight up at 90 degrees. The ceiling is flat and parallel to the image; the walls appear only as narrow strips converging at the four edges. No floor and no horizon visible. Do not tilt, rotate or mirror the view.
+
+CEILING: height 2.80 m, smooth matt, Jotun Century White, a warm golden white (#F1EDE2), no visible joints. Completely flat.
+
+LAMPS — the most important part:
+- Exactly two recessed downlights visible, in the same positions as in the screenshot: one above the other in one straight vertical line, left of the centre. Do not add, remove or move any.
+- Each lamp is a 5-inch recessed can: 12.5 cm hole, 14.5 cm matt white trim ring flush with the ceiling, satin silver reflector, and an ordinary frosted round E27 LED bulb 6 cm wide clearly visible inside, recessed about 4 cm.
+- Do not shrink them into small spotlights and do not turn them into flat LED panels.
+- Switched on, 9 W, 4000 K. Show honestly how it looks: the bright bulb visible, a brighter reflector, soft wide light and gentle scallops on nearby walls.
+
+ROOM (for materials only; show only the parts that are visible in the screenshot): walls Jotun Century White, a warm golden white (#F1EDE2), matt. A wide black-framed window, dark outside. A white split AC on the left wall, a light-oak bookshelf, a desk with a monitor.
+
+LIGHT: about 8 pm, all lamps on, white balance about 4000 K, clean and natural, no yellow or orange cast, no blue cast. The ceiling reads as warm white, not grey. Balanced exposure, lamps not blown out.
+
+STYLE: realistic architectural interior photography, real proportions, calm Japandi mood, no people, no text, no watermark.</pre></details></article></div></section><section id="genkan"><h3>Genkan</h3><p>1 kop 5 inci. Plafon 2,80 m.</p><div class="two"><article><h4>Samping bawah</h4><img src="img/genkan-samping-bawah.jpg" alt="Plafon Genkan, samping bawah" width="1200" height="900" loading="lazy">
+<div class="act"><button type="button" class="dl" data-f="img/genkan-samping-bawah.jpg">Simpan gambar</button><button type="button" class="cp" data-p="p-genkan-samping">Salin prompt</button></div>
+<details><summary>Lihat prompt</summary><pre id="p-genkan-samping">Attached: (1) a 3D model screenshot — use it ONLY for the room layout, the exact camera angle and the exact position and size of every lamp; ignore its colours, textures, dark grey ceiling and low detail. (2) A drawing of the 5-inch recessed downlight — match this shape and these proportions; do not copy its text or dimension lines.
+
+Create a photorealistic night-time interior photograph of the entrance hall (genkan) of a Japandi-tropical house in Depok, Indonesia, looking up at the ceiling from below and from the side. The CEILING and its lamp layout are the subject. 4:3 landscape.
+
+CAMERA — exactly as in the screenshot: low, about 1 m above the floor at the edge of the room, tilted steeply up toward the ceiling, very wide lens. The ceiling fills most of the image. Keep the same converging lines; do not straighten or level the view.
+
+CEILING: height 2.80 m, smooth matt, Jotun Century White, a warm golden white (#F1EDE2), no visible joints. Completely flat. At the rear it ends in the open stairwell.
+
+LAMPS — the most important part:
+- Exactly one recessed downlight visible, in the same position as in the screenshot: in the centre of the entrance ceiling. Do not add, remove or move any.
+- The lamp is a 5-inch recessed can: 12.5 cm hole, 14.5 cm matt white trim ring flush with the ceiling, satin silver reflector, and an ordinary frosted round E27 LED bulb 6 cm wide clearly visible inside, recessed about 4 cm.
+- Do not shrink it into a small spotlight and do not turn it into a flat LED panel.
+- Switched on, 9 W, 4000 K. Show honestly how it looks: the bright bulb visible, a brighter reflector, soft wide light and gentle scallops on nearby walls.
+
+ROOM: walls Jotun Century White, a warm golden white (#F1EDE2), matt. A wide opening to the living room, a doorway to a shoe closet, the start of an open wooden stair.
+
+LIGHT: about 8 pm, all lamps on, white balance about 4000 K, clean and natural, no yellow or orange cast, no blue cast. The ceiling reads as warm white, not grey. Balanced exposure, lamps not blown out.
+
+STYLE: realistic architectural interior photography, real proportions, calm Japandi mood, no people, no text, no watermark.</pre></details></article><article><h4>Tepat dari bawah</h4><img src="img/genkan-tepat-bawah.jpg" alt="Plafon Genkan, tepat dari bawah" width="1200" height="900" loading="lazy">
+<div class="act"><button type="button" class="dl" data-f="img/genkan-tepat-bawah.jpg">Simpan gambar</button><button type="button" class="cp" data-p="p-genkan-tepat">Salin prompt</button></div>
+<details><summary>Lihat prompt</summary><pre id="p-genkan-tepat">Attached: (1) a 3D model screenshot — use it ONLY for the room layout, the exact camera angle and the exact position and size of every lamp; ignore its colours, textures, dark grey ceiling and low detail. (2) A drawing of the 5-inch recessed downlight — match this shape and these proportions; do not copy its text or dimension lines.
+
+Create a photorealistic night-time interior photograph of the entrance hall (genkan) of a Japandi-tropical house in Depok, Indonesia, looking straight up at the ceiling from directly below. The CEILING and its lamp layout are the subject. 4:3 landscape.
+
+CAMERA — exactly as in the screenshot: lying on the floor in the middle of the room, looking straight up at 90 degrees. The ceiling is flat and parallel to the image; the walls appear only as narrow strips converging at the four edges. No floor and no horizon visible. Do not tilt, rotate or mirror the view.
+
+CEILING: height 2.80 m, smooth matt, Jotun Century White, a warm golden white (#F1EDE2), no visible joints. Completely flat. At the rear it ends in the open stairwell.
+
+LAMPS — the most important part:
+- Exactly one recessed downlight visible, in the same position as in the screenshot: in the centre of the ceiling. Do not add, remove or move any.
+- The lamp is a 5-inch recessed can: 12.5 cm hole, 14.5 cm matt white trim ring flush with the ceiling, satin silver reflector, and an ordinary frosted round E27 LED bulb 6 cm wide clearly visible inside, recessed about 4 cm.
+- Do not shrink it into a small spotlight and do not turn it into a flat LED panel.
+- Switched on, 9 W, 4000 K. Show honestly how it looks: the bright bulb visible, a brighter reflector, soft wide light and gentle scallops on nearby walls.
+
+ROOM (for materials only; show only the parts that are visible in the screenshot): walls Jotun Century White, a warm golden white (#F1EDE2), matt. A wide opening to the living room, a doorway to a shoe closet, the start of an open wooden stair.
+
+LIGHT: about 8 pm, all lamps on, white balance about 4000 K, clean and natural, no yellow or orange cast, no blue cast. The ceiling reads as warm white, not grey. Balanced exposure, lamps not blown out.
+
+STYLE: realistic architectural interior photography, real proportions, calm Japandi mood, no people, no text, no watermark.</pre></details></article></div></section><section id="km-tamu"><h3>KM tamu</h3><p>1 LED tertutup. Plafon 2,20 m. Cukup lampirkan satu gambar.</p><div class="two"><article><h4>Samping bawah</h4><img src="img/km-tamu-samping-bawah.jpg" alt="Plafon KM tamu, samping bawah" width="1200" height="900" loading="lazy">
+<div class="act"><button type="button" class="dl" data-f="img/km-tamu-samping-bawah.jpg">Simpan gambar</button><button type="button" class="cp" data-p="p-km-tamu-samping">Salin prompt</button></div>
+<details><summary>Lihat prompt</summary><pre id="p-km-tamu-samping">Attached: (1) a 3D model screenshot — use it ONLY for the room layout, the exact camera angle and the exact position and size of every lamp; ignore its colours, textures, dark grey ceiling and low detail.
+
+Create a photorealistic night-time interior photograph of the small guest toilet (1 × 1.5 m) of a Japandi-tropical house in Depok, Indonesia, looking up at the ceiling from below and from the side. The CEILING and its lamp layout are the subject. 4:3 landscape.
+
+CAMERA — exactly as in the screenshot: low, about 1 m above the floor at the edge of the room, tilted steeply up toward the ceiling, very wide lens. The ceiling fills most of the image. Keep the same converging lines; do not straighten or level the view.
+
+CEILING: height 2.20 m, smooth matt, Jotun Century White, a warm golden white (#F1EDE2), no visible joints. Completely flat, smooth moisture-proof board.
+
+LAMPS — the most important part:
+- Exactly one recessed downlight visible, in the same position as in the screenshot: in front of the small washbasin. Do not add, remove or move any.
+- The lamp is a small sealed waterproof LED downlight: 7.5 cm hole, 9 cm slim matt white trim ring, frosted cover, no bulb visible.
+- Switched on, 4000 K, soft wide light.
+
+ROOM: walls in large warm off-white matt porcelain tiles 60 × 60 cm below, light-wood fluted wall panels above the tiles in the dry area, thin matt-black trim between them. A very small wall-hung basin with a gunmetal tap and a mirror.
+
+LIGHT: about 8 pm, all lamps on, white balance about 4000 K, clean and natural, no yellow or orange cast, no blue cast. The ceiling reads as warm white, not grey. Balanced exposure, lamps not blown out.
+
+STYLE: realistic architectural interior photography, real proportions, calm Japandi mood, no people, no text, no watermark.</pre></details></article><article><h4>Tepat dari bawah</h4><img src="img/km-tamu-tepat-bawah.jpg" alt="Plafon KM tamu, tepat dari bawah" width="1200" height="900" loading="lazy">
+<div class="act"><button type="button" class="dl" data-f="img/km-tamu-tepat-bawah.jpg">Simpan gambar</button><button type="button" class="cp" data-p="p-km-tamu-tepat">Salin prompt</button></div>
+<details><summary>Lihat prompt</summary><pre id="p-km-tamu-tepat">Attached: (1) a 3D model screenshot — use it ONLY for the room layout, the exact camera angle and the exact position and size of every lamp; ignore its colours, textures, dark grey ceiling and low detail.
+
+Create a photorealistic night-time interior photograph of the small guest toilet (1 × 1.5 m) of a Japandi-tropical house in Depok, Indonesia, looking straight up at the ceiling from directly below. The CEILING and its lamp layout are the subject. 4:3 landscape.
+
+CAMERA — exactly as in the screenshot: lying on the floor in the middle of the room, looking straight up at 90 degrees. The ceiling is flat and parallel to the image; the walls appear only as narrow strips converging at the four edges. No floor and no horizon visible. Do not tilt, rotate or mirror the view.
+
+CEILING: height 2.20 m, smooth matt, Jotun Century White, a warm golden white (#F1EDE2), no visible joints. Completely flat, smooth moisture-proof board.
+
+LAMPS — the most important part:
+- Exactly one recessed downlight visible, in the same position as in the screenshot: on the centre line, close to the right end. Do not add, remove or move any.
+- The lamp is a small sealed waterproof LED downlight: 7.5 cm hole, 9 cm slim matt white trim ring, frosted cover, no bulb visible.
+- Switched on, 4000 K, soft wide light.
+
+ROOM (for materials only; show only the parts that are visible in the screenshot): walls in large warm off-white matt porcelain tiles 60 × 60 cm below, light-wood fluted wall panels above the tiles in the dry area, thin matt-black trim between them. A very small wall-hung basin with a gunmetal tap and a mirror.
+
+LIGHT: about 8 pm, all lamps on, white balance about 4000 K, clean and natural, no yellow or orange cast, no blue cast. The ceiling reads as warm white, not grey. Balanced exposure, lamps not blown out.
+
+STYLE: realistic architectural interior photography, real proportions, calm Japandi mood, no people, no text, no watermark.</pre></details></article></div></section></div><div class="w"><h2 class="lt">Ruangan lain, lantai 2</h2><section id="walk-in"><h3>Walk-in</h3><p>3 kop 5 inci. Plafon 2,80 m.</p><div class="two"><article><h4>Samping bawah</h4><img src="img/walk-in-samping-bawah.jpg" alt="Plafon Walk-in, samping bawah" width="1200" height="900" loading="lazy">
+<div class="act"><button type="button" class="dl" data-f="img/walk-in-samping-bawah.jpg">Simpan gambar</button><button type="button" class="cp" data-p="p-walk-in-samping">Salin prompt</button></div>
+<details><summary>Lihat prompt</summary><pre id="p-walk-in-samping">Attached: (1) a 3D model screenshot — use it ONLY for the room layout, the exact camera angle and the exact position and size of every lamp; ignore its colours, textures, dark grey ceiling and low detail. (2) A drawing of the 5-inch recessed downlight — match this shape and these proportions; do not copy its text or dimension lines.
+
+Create a photorealistic night-time interior photograph of the walk-in closet (1.5 m wide) of a Japandi-tropical house in Depok, Indonesia, looking up at the ceiling from below and from the side. The CEILING and its lamp layout are the subject. 4:3 landscape.
+
+CAMERA — exactly as in the screenshot: low, about 1 m above the floor at the edge of the room, tilted steeply up toward the ceiling, very wide lens. The ceiling fills most of the image. Keep the same converging lines; do not straighten or level the view.
+
+CEILING: height 2.80 m, smooth matt, Jotun Century White, a warm golden white (#F1EDE2), no visible joints. Completely flat.
+
+LAMPS — the most important part:
+- Exactly three recessed downlights visible, in the same positions as in the screenshot: in one straight, evenly spaced line along the middle of the aisle. Do not add, remove or move any.
+- Each lamp is a 5-inch recessed can: 12.5 cm hole, 14.5 cm matt white trim ring flush with the ceiling, satin silver reflector, and an ordinary frosted round E27 LED bulb 6 cm wide clearly visible inside, recessed about 4 cm.
+- Do not shrink them into small spotlights and do not turn them into flat LED panels.
+- Switched on, 9 W, 4000 K. Show honestly how it looks: the bright bulb visible, a brighter reflector, soft wide light and gentle scallops on nearby walls.
+
+ROOM: walls Jotun Century White, a warm golden white (#F1EDE2), matt. An open light-oak hanging wardrobe with clothes on one side, a full-height light-oak linen cupboard on the other, a small vanity at the end.
+
+LIGHT: about 8 pm, all lamps on, white balance about 4000 K, clean and natural, no yellow or orange cast, no blue cast. The ceiling reads as warm white, not grey. Balanced exposure, lamps not blown out.
+
+STYLE: realistic architectural interior photography, real proportions, calm Japandi mood, no people, no text, no watermark.</pre></details></article><article><h4>Tepat dari bawah</h4><img src="img/walk-in-tepat-bawah.jpg" alt="Plafon Walk-in, tepat dari bawah" width="1200" height="900" loading="lazy">
+<div class="act"><button type="button" class="dl" data-f="img/walk-in-tepat-bawah.jpg">Simpan gambar</button><button type="button" class="cp" data-p="p-walk-in-tepat">Salin prompt</button></div>
+<details><summary>Lihat prompt</summary><pre id="p-walk-in-tepat">Attached: (1) a 3D model screenshot — use it ONLY for the room layout, the exact camera angle and the exact position and size of every lamp; ignore its colours, textures, dark grey ceiling and low detail. (2) A drawing of the 5-inch recessed downlight — match this shape and these proportions; do not copy its text or dimension lines.
+
+Create a photorealistic night-time interior photograph of the walk-in closet (1.5 m wide) of a Japandi-tropical house in Depok, Indonesia, looking straight up at the ceiling from directly below. The CEILING and its lamp layout are the subject. 4:3 landscape.
+
+CAMERA — exactly as in the screenshot: lying on the floor in the middle of the room, looking straight up at 90 degrees. The ceiling is flat and parallel to the image; the walls appear only as narrow strips converging at the four edges. No floor and no horizon visible. Do not tilt, rotate or mirror the view.
+
+CEILING: height 2.80 m, smooth matt, Jotun Century White, a warm golden white (#F1EDE2), no visible joints. Completely flat.
+
+LAMPS — the most important part:
+- Exactly three recessed downlights visible, in the same positions as in the screenshot: in one straight, evenly spaced horizontal line. Do not add, remove or move any.
+- Each lamp is a 5-inch recessed can: 12.5 cm hole, 14.5 cm matt white trim ring flush with the ceiling, satin silver reflector, and an ordinary frosted round E27 LED bulb 6 cm wide clearly visible inside, recessed about 4 cm.
+- Do not shrink them into small spotlights and do not turn them into flat LED panels.
+- Switched on, 9 W, 4000 K. Show honestly how it looks: the bright bulb visible, a brighter reflector, soft wide light and gentle scallops on nearby walls.
+
+ROOM (for materials only; show only the parts that are visible in the screenshot): walls Jotun Century White, a warm golden white (#F1EDE2), matt. An open light-oak hanging wardrobe with clothes on one side, a full-height light-oak linen cupboard on the other, a small vanity at the end.
+
+LIGHT: about 8 pm, all lamps on, white balance about 4000 K, clean and natural, no yellow or orange cast, no blue cast. The ceiling reads as warm white, not grey. Balanced exposure, lamps not blown out.
+
+STYLE: realistic architectural interior photography, real proportions, calm Japandi mood, no people, no text, no watermark.</pre></details></article></div></section><section id="kamar-2"><h3>Kamar 2</h3><p>3 kop 5 inci. Plafon 2,80 m.</p><div class="two"><article><h4>Samping bawah</h4><img src="img/kamar-2-samping-bawah.jpg" alt="Plafon Kamar 2, samping bawah" width="1200" height="900" loading="lazy">
+<div class="act"><button type="button" class="dl" data-f="img/kamar-2-samping-bawah.jpg">Simpan gambar</button><button type="button" class="cp" data-p="p-kamar-2-samping">Salin prompt</button></div>
+<details><summary>Lihat prompt</summary><pre id="p-kamar-2-samping">Attached: (1) a 3D model screenshot — use it ONLY for the room layout, the exact camera angle and the exact position and size of every lamp; ignore its colours, textures, dark grey ceiling and low detail. (2) A drawing of the 5-inch recessed downlight — match this shape and these proportions; do not copy its text or dimension lines.
+
+Create a photorealistic night-time interior photograph of the children&#x27;s bedroom of a Japandi-tropical house in Depok, Indonesia, looking up at the ceiling from below and from the side. The CEILING and its lamp layout are the subject. 4:3 landscape.
+
+CAMERA — exactly as in the screenshot: low, about 1 m above the floor at the edge of the room, tilted steeply up toward the ceiling, very wide lens. The ceiling fills most of the image. Keep the same converging lines; do not straighten or level the view.
+
+CEILING: height 2.80 m, smooth matt, Jotun Century White, a warm golden white (#F1EDE2), no visible joints. Completely flat, except one narrow continuous slot along the headboard wall with a hidden LED strip washing that wall softly from the top down.
+
+LAMPS — the most important part:
+- Exactly three recessed downlights visible, in the same positions as in the screenshot: one almost overhead near the top of the image, one above the window side, one on the right near the AC; together they form a neat right angle with equal 1.3 m sides. Do not add, remove or move any.
+- Each lamp is a 5-inch recessed can: 12.5 cm hole, 14.5 cm matt white trim ring flush with the ceiling, satin silver reflector, and an ordinary frosted round E27 LED bulb 6 cm wide clearly visible inside, recessed about 4 cm.
+- Do not shrink them into small spotlights and do not turn them into flat LED panels.
+- Switched on, 9 W, 4000 K. Show honestly how it looks: the bright bulb visible, a brighter reflector, soft wide light and gentle scallops on nearby walls.
+
+ROOM: walls Jotun Century White, a warm golden white (#F1EDE2), matt. A light-oak wardrobe, a black-framed window, dark outside, a white split AC, a bed with a light-oak headboard against the softly lit wall.
+
+LIGHT: about 8 pm, all lamps on, white balance about 4000 K, clean and natural, no yellow or orange cast, no blue cast. The ceiling reads as warm white, not grey. Balanced exposure, lamps not blown out.
+
+STYLE: realistic architectural interior photography, real proportions, calm Japandi mood, no people, no text, no watermark.</pre></details></article><article><h4>Tepat dari bawah</h4><img src="img/kamar-2-tepat-bawah.jpg" alt="Plafon Kamar 2, tepat dari bawah" width="1200" height="900" loading="lazy">
+<div class="act"><button type="button" class="dl" data-f="img/kamar-2-tepat-bawah.jpg">Simpan gambar</button><button type="button" class="cp" data-p="p-kamar-2-tepat">Salin prompt</button></div>
+<details><summary>Lihat prompt</summary><pre id="p-kamar-2-tepat">Attached: (1) a 3D model screenshot — use it ONLY for the room layout, the exact camera angle and the exact position and size of every lamp; ignore its colours, textures, dark grey ceiling and low detail. (2) A drawing of the 5-inch recessed downlight — match this shape and these proportions; do not copy its text or dimension lines.
+
+Create a photorealistic night-time interior photograph of the children&#x27;s bedroom of a Japandi-tropical house in Depok, Indonesia, looking straight up at the ceiling from directly below. The CEILING and its lamp layout are the subject. 4:3 landscape.
+
+CAMERA — exactly as in the screenshot: lying on the floor in the middle of the room, looking straight up at 90 degrees. The ceiling is flat and parallel to the image; the walls appear only as narrow strips converging at the four edges. No floor and no horizon visible. Do not tilt, rotate or mirror the view.
+
+CEILING: height 2.80 m, smooth matt, Jotun Century White, a warm golden white (#F1EDE2), no visible joints. Completely flat, except one narrow continuous slot along the headboard wall with a hidden LED strip washing that wall softly from the top down.
+
+LAMPS — the most important part:
+- Exactly three recessed downlights visible, in the same positions as in the screenshot: one at the upper right, one at the lower right, one at the lower centre; together they form a neat right angle with equal sides. Do not add, remove or move any.
+- Each lamp is a 5-inch recessed can: 12.5 cm hole, 14.5 cm matt white trim ring flush with the ceiling, satin silver reflector, and an ordinary frosted round E27 LED bulb 6 cm wide clearly visible inside, recessed about 4 cm.
+- Do not shrink them into small spotlights and do not turn them into flat LED panels.
+- Switched on, 9 W, 4000 K. Show honestly how it looks: the bright bulb visible, a brighter reflector, soft wide light and gentle scallops on nearby walls.
+
+ROOM (for materials only; show only the parts that are visible in the screenshot): walls Jotun Century White, a warm golden white (#F1EDE2), matt. A light-oak wardrobe, a black-framed window, dark outside, a white split AC, a bed with a light-oak headboard against the softly lit wall.
+
+LIGHT: about 8 pm, all lamps on, white balance about 4000 K, clean and natural, no yellow or orange cast, no blue cast. The ceiling reads as warm white, not grey. Balanced exposure, lamps not blown out.
+
+STYLE: realistic architectural interior photography, real proportions, calm Japandi mood, no people, no text, no watermark.</pre></details></article></div></section><section id="hall"><h3>Hall lantai 2</h3><p>2 kop 5 inci. Plafon 2,80 m.</p><div class="two"><article><h4>Samping bawah</h4><img src="img/hall-samping-bawah.jpg" alt="Plafon Hall lantai 2, samping bawah" width="1200" height="900" loading="lazy">
+<div class="act"><button type="button" class="dl" data-f="img/hall-samping-bawah.jpg">Simpan gambar</button><button type="button" class="cp" data-p="p-hall-samping">Salin prompt</button></div>
+<details><summary>Lihat prompt</summary><pre id="p-hall-samping">Attached: (1) a 3D model screenshot — use it ONLY for the room layout, the exact camera angle and the exact position and size of every lamp; ignore its colours, textures, dark grey ceiling and low detail. (2) A drawing of the 5-inch recessed downlight — match this shape and these proportions; do not copy its text or dimension lines.
+
+Create a photorealistic night-time interior photograph of the upstairs hall of a Japandi-tropical house in Depok, Indonesia, looking up at the ceiling from below and from the side. The CEILING and its lamp layout are the subject. 4:3 landscape.
+
+CAMERA — exactly as in the screenshot: low, about 1 m above the floor at the edge of the room, tilted steeply up toward the ceiling, very wide lens. The ceiling fills most of the image. Keep the same converging lines; do not straighten or level the view.
+
+CEILING: height 2.80 m, smooth matt, Jotun Century White, a warm golden white (#F1EDE2), no visible joints. Completely flat.
+
+LAMPS — the most important part:
+- Exactly two recessed downlights visible, in the same positions as in the screenshot: in one straight line along the middle of the hall. Do not add, remove or move any.
+- Each lamp is a 5-inch recessed can: 12.5 cm hole, 14.5 cm matt white trim ring flush with the ceiling, satin silver reflector, and an ordinary frosted round E27 LED bulb 6 cm wide clearly visible inside, recessed about 4 cm.
+- Do not shrink them into small spotlights and do not turn them into flat LED panels.
+- Switched on, 9 W, 4000 K. Show honestly how it looks: the bright bulb visible, a brighter reflector, soft wide light and gentle scallops on nearby walls.
+
+ROOM: walls Jotun Century White, a warm golden white (#F1EDE2), matt. Open doorways to the bedrooms, a black metal stair railing at the far end.
+
+LIGHT: about 8 pm, all lamps on, white balance about 4000 K, clean and natural, no yellow or orange cast, no blue cast. The ceiling reads as warm white, not grey. Balanced exposure, lamps not blown out.
+
+STYLE: realistic architectural interior photography, real proportions, calm Japandi mood, no people, no text, no watermark.</pre></details></article><article><h4>Tepat dari bawah</h4><img src="img/hall-tepat-bawah.jpg" alt="Plafon Hall lantai 2, tepat dari bawah" width="1200" height="900" loading="lazy">
+<div class="act"><button type="button" class="dl" data-f="img/hall-tepat-bawah.jpg">Simpan gambar</button><button type="button" class="cp" data-p="p-hall-tepat">Salin prompt</button></div>
+<details><summary>Lihat prompt</summary><pre id="p-hall-tepat">Attached: (1) a 3D model screenshot — use it ONLY for the room layout, the exact camera angle and the exact position and size of every lamp; ignore its colours, textures, dark grey ceiling and low detail. (2) A drawing of the 5-inch recessed downlight — match this shape and these proportions; do not copy its text or dimension lines.
+
+Create a photorealistic night-time interior photograph of the upstairs hall of a Japandi-tropical house in Depok, Indonesia, looking straight up at the ceiling from directly below. The CEILING and its lamp layout are the subject. 4:3 landscape.
+
+CAMERA — exactly as in the screenshot: lying on the floor in the middle of the room, looking straight up at 90 degrees. The ceiling is flat and parallel to the image; the walls appear only as narrow strips converging at the four edges. No floor and no horizon visible. Do not tilt, rotate or mirror the view.
+
+CEILING: height 2.80 m, smooth matt, Jotun Century White, a warm golden white (#F1EDE2), no visible joints. Completely flat.
+
+LAMPS — the most important part:
+- Exactly two recessed downlights visible, in the same positions as in the screenshot: in one straight horizontal line, symmetrical left and right. Do not add, remove or move any.
+- Each lamp is a 5-inch recessed can: 12.5 cm hole, 14.5 cm matt white trim ring flush with the ceiling, satin silver reflector, and an ordinary frosted round E27 LED bulb 6 cm wide clearly visible inside, recessed about 4 cm.
+- Do not shrink them into small spotlights and do not turn them into flat LED panels.
+- Switched on, 9 W, 4000 K. Show honestly how it looks: the bright bulb visible, a brighter reflector, soft wide light and gentle scallops on nearby walls.
+
+ROOM (for materials only; show only the parts that are visible in the screenshot): walls Jotun Century White, a warm golden white (#F1EDE2), matt. Open doorways to the bedrooms, a black metal stair railing at the far end.
+
+LIGHT: about 8 pm, all lamps on, white balance about 4000 K, clean and natural, no yellow or orange cast, no blue cast. The ceiling reads as warm white, not grey. Balanced exposure, lamps not blown out.
+
+STYLE: realistic architectural interior photography, real proportions, calm Japandi mood, no people, no text, no watermark.</pre></details></article></div></section><section id="km-bersama"><h3>KM bersama</h3><p>1 kop 5 inci di area kering dan 1 LED tertutup di atas shower. Plafon 2,40 m.</p><div class="two"><article><h4>Samping bawah</h4><img src="img/km-bersama-samping-bawah.jpg" alt="Plafon KM bersama, samping bawah" width="1200" height="900" loading="lazy">
+<div class="act"><button type="button" class="dl" data-f="img/km-bersama-samping-bawah.jpg">Simpan gambar</button><button type="button" class="cp" data-p="p-km-bersama-samping">Salin prompt</button></div>
+<details><summary>Lihat prompt</summary><pre id="p-km-bersama-samping">Attached: (1) a 3D model screenshot — use it ONLY for the room layout, the exact camera angle and the exact position and size of every lamp; ignore its colours, textures, dark grey ceiling and low detail. (2) A drawing of the 5-inch recessed downlight — match this shape and these proportions; do not copy its text or dimension lines.
+
+Create a photorealistic night-time interior photograph of the bathroom of a Japandi-tropical house in Depok, Indonesia, looking up at the ceiling from below and from the side. The CEILING and its lamp layout are the subject. 4:3 landscape.
+
+CAMERA — exactly as in the screenshot: low, about 1 m above the floor at the edge of the room, tilted steeply up toward the ceiling, very wide lens. The ceiling fills most of the image. Keep the same converging lines; do not straighten or level the view.
+
+CEILING: height 2.40 m, smooth matt, Jotun Century White, a warm golden white (#F1EDE2), no visible joints. Completely flat, smooth moisture-proof board, with one thin continuous recessed LED line running wall to wall exactly above the glass shower screen.
+
+LAMPS — the most important part:
+- Exactly two recessed downlights visible, in the same positions as in the screenshot: the small sealed one above the shower, on the left of the light line; the 5-inch can in the dry area, on the right. Do not add, remove or move any.
+- The lamp in the dry area is a 5-inch recessed can: 12.5 cm hole, 14.5 cm matt white trim ring flush with the ceiling, satin silver reflector, and an ordinary frosted round E27 LED bulb 6 cm wide clearly visible inside, recessed about 4 cm. Do not turn it into a flat LED panel.
+- The lamp above the shower is different and smaller: a sealed LED downlight, 7.5 cm hole, 9 cm slim matt white trim ring, frosted cover, no bulb visible.
+- Both switched on, 4000 K, soft wide light.
+
+ROOM: walls in large warm off-white matt porcelain tiles 60 × 60 cm below, light-wood fluted wall panels above the tiles in the dry area, thin matt-black trim between them, full-height tiles in the shower. A clear glass shower screen, a white wall-mounted water heater, a dark window, a mirror.
+
+LIGHT: about 8 pm, all lamps on, white balance about 4000 K, clean and natural, no yellow or orange cast, no blue cast. The ceiling reads as warm white, not grey. Balanced exposure, lamps not blown out.
+
+STYLE: realistic architectural interior photography, real proportions, calm Japandi mood, no people, no text, no watermark.</pre></details></article><article><h4>Tepat dari bawah</h4><img src="img/km-bersama-tepat-bawah.jpg" alt="Plafon KM bersama, tepat dari bawah" width="1200" height="900" loading="lazy">
+<div class="act"><button type="button" class="dl" data-f="img/km-bersama-tepat-bawah.jpg">Simpan gambar</button><button type="button" class="cp" data-p="p-km-bersama-tepat">Salin prompt</button></div>
+<details><summary>Lihat prompt</summary><pre id="p-km-bersama-tepat">Attached: (1) a 3D model screenshot — use it ONLY for the room layout, the exact camera angle and the exact position and size of every lamp; ignore its colours, textures, dark grey ceiling and low detail. (2) A drawing of the 5-inch recessed downlight — match this shape and these proportions; do not copy its text or dimension lines.
+
+Create a photorealistic night-time interior photograph of the bathroom of a Japandi-tropical house in Depok, Indonesia, looking straight up at the ceiling from directly below. The CEILING and its lamp layout are the subject. 4:3 landscape.
+
+CAMERA — exactly as in the screenshot: lying on the floor in the middle of the room, looking straight up at 90 degrees. The ceiling is flat and parallel to the image; the walls appear only as narrow strips converging at the four edges. No floor and no horizon visible. Do not tilt, rotate or mirror the view.
+
+CEILING: height 2.40 m, smooth matt, Jotun Century White, a warm golden white (#F1EDE2), no visible joints. Completely flat, smooth moisture-proof board, with one thin continuous recessed LED line running wall to wall exactly above the glass shower screen.
+
+LAMPS — the most important part:
+- Exactly two recessed downlights visible, in the same positions as in the screenshot: the 5-inch can in the dry area on the left, the small sealed one above the shower on the right, on the same horizontal line. Do not add, remove or move any.
+- The lamp in the dry area is a 5-inch recessed can: 12.5 cm hole, 14.5 cm matt white trim ring flush with the ceiling, satin silver reflector, and an ordinary frosted round E27 LED bulb 6 cm wide clearly visible inside, recessed about 4 cm. Do not turn it into a flat LED panel.
+- The lamp above the shower is different and smaller: a sealed LED downlight, 7.5 cm hole, 9 cm slim matt white trim ring, frosted cover, no bulb visible.
+- Both switched on, 4000 K, soft wide light.
+
+ROOM (for materials only; show only the parts that are visible in the screenshot): walls in large warm off-white matt porcelain tiles 60 × 60 cm below, light-wood fluted wall panels above the tiles in the dry area, thin matt-black trim between them, full-height tiles in the shower. A clear glass shower screen, a white wall-mounted water heater, a dark window, a mirror.
+
+LIGHT: about 8 pm, all lamps on, white balance about 4000 K, clean and natural, no yellow or orange cast, no blue cast. The ceiling reads as warm white, not grey. Balanced exposure, lamps not blown out.
+
+STYLE: realistic architectural interior photography, real proportions, calm Japandi mood, no people, no text, no watermark.</pre></details></article></div></section><section id="km-dalam"><h3>KM dalam</h3><p>1 kop 5 inci di area kering dan 1 LED tertutup di atas shower. Plafon 2,40 m.</p><div class="two"><article><h4>Samping bawah</h4><img src="img/km-dalam-samping-bawah.jpg" alt="Plafon KM dalam, samping bawah" width="1200" height="900" loading="lazy">
+<div class="act"><button type="button" class="dl" data-f="img/km-dalam-samping-bawah.jpg">Simpan gambar</button><button type="button" class="cp" data-p="p-km-dalam-samping">Salin prompt</button></div>
+<details><summary>Lihat prompt</summary><pre id="p-km-dalam-samping">Attached: (1) a 3D model screenshot — use it ONLY for the room layout, the exact camera angle and the exact position and size of every lamp; ignore its colours, textures, dark grey ceiling and low detail. (2) A drawing of the 5-inch recessed downlight — match this shape and these proportions; do not copy its text or dimension lines.
+
+Create a photorealistic night-time interior photograph of the ensuite bathroom of a Japandi-tropical house in Depok, Indonesia, looking up at the ceiling from below and from the side. The CEILING and its lamp layout are the subject. 4:3 landscape.
+
+CAMERA — exactly as in the screenshot: low, about 1 m above the floor at the edge of the room, tilted steeply up toward the ceiling, very wide lens. The ceiling fills most of the image. Keep the same converging lines; do not straighten or level the view.
+
+CEILING: height 2.40 m, smooth matt, Jotun Century White, a warm golden white (#F1EDE2), no visible joints. Completely flat, smooth moisture-proof board, with one thin continuous recessed LED line running wall to wall exactly above the glass shower screen.
+
+LAMPS — the most important part:
+- Exactly two recessed downlights visible, in the same positions as in the screenshot: the small sealed one above the shower, on the left of the light line; the 5-inch can in the dry area, on the right. Do not add, remove or move any.
+- The lamp in the dry area is a 5-inch recessed can: 12.5 cm hole, 14.5 cm matt white trim ring flush with the ceiling, satin silver reflector, and an ordinary frosted round E27 LED bulb 6 cm wide clearly visible inside, recessed about 4 cm. Do not turn it into a flat LED panel.
+- The lamp above the shower is different and smaller: a sealed LED downlight, 7.5 cm hole, 9 cm slim matt white trim ring, frosted cover, no bulb visible.
+- Both switched on, 4000 K, soft wide light.
+
+ROOM: walls in large warm off-white matt porcelain tiles 60 × 60 cm below, light-wood fluted wall panels above the tiles in the dry area, thin matt-black trim between them, full-height tiles in the shower. A clear glass shower screen, a small louvred window.
+
+LIGHT: about 8 pm, all lamps on, white balance about 4000 K, clean and natural, no yellow or orange cast, no blue cast. The ceiling reads as warm white, not grey. Balanced exposure, lamps not blown out.
+
+STYLE: realistic architectural interior photography, real proportions, calm Japandi mood, no people, no text, no watermark.</pre></details></article><article><h4>Tepat dari bawah</h4><img src="img/km-dalam-tepat-bawah.jpg" alt="Plafon KM dalam, tepat dari bawah" width="1200" height="900" loading="lazy">
+<div class="act"><button type="button" class="dl" data-f="img/km-dalam-tepat-bawah.jpg">Simpan gambar</button><button type="button" class="cp" data-p="p-km-dalam-tepat">Salin prompt</button></div>
+<details><summary>Lihat prompt</summary><pre id="p-km-dalam-tepat">Attached: (1) a 3D model screenshot — use it ONLY for the room layout, the exact camera angle and the exact position and size of every lamp; ignore its colours, textures, dark grey ceiling and low detail. (2) A drawing of the 5-inch recessed downlight — match this shape and these proportions; do not copy its text or dimension lines.
+
+Create a photorealistic night-time interior photograph of the ensuite bathroom of a Japandi-tropical house in Depok, Indonesia, looking straight up at the ceiling from directly below. The CEILING and its lamp layout are the subject. 4:3 landscape.
+
+CAMERA — exactly as in the screenshot: lying on the floor in the middle of the room, looking straight up at 90 degrees. The ceiling is flat and parallel to the image; the walls appear only as narrow strips converging at the four edges. No floor and no horizon visible. Do not tilt, rotate or mirror the view.
+
+CEILING: height 2.40 m, smooth matt, Jotun Century White, a warm golden white (#F1EDE2), no visible joints. Completely flat, smooth moisture-proof board, with one thin continuous recessed LED line running wall to wall exactly above the glass shower screen.
+
+LAMPS — the most important part:
+- Exactly two recessed downlights visible, in the same positions as in the screenshot: the small sealed one above the shower on the left, the 5-inch can in the dry area on the right, on the same horizontal line. Do not add, remove or move any.
+- The lamp in the dry area is a 5-inch recessed can: 12.5 cm hole, 14.5 cm matt white trim ring flush with the ceiling, satin silver reflector, and an ordinary frosted round E27 LED bulb 6 cm wide clearly visible inside, recessed about 4 cm. Do not turn it into a flat LED panel.
+- The lamp above the shower is different and smaller: a sealed LED downlight, 7.5 cm hole, 9 cm slim matt white trim ring, frosted cover, no bulb visible.
+- Both switched on, 4000 K, soft wide light.
+
+ROOM (for materials only; show only the parts that are visible in the screenshot): walls in large warm off-white matt porcelain tiles 60 × 60 cm below, light-wood fluted wall panels above the tiles in the dry area, thin matt-black trim between them, full-height tiles in the shower. A clear glass shower screen, a small louvred window.
+
+LIGHT: about 8 pm, all lamps on, white balance about 4000 K, clean and natural, no yellow or orange cast, no blue cast. The ceiling reads as warm white, not grey. Balanced exposure, lamps not blown out.
+
+STYLE: realistic architectural interior photography, real proportions, calm Japandi mood, no people, no text, no watermark.</pre></details></article></div></section></div>
+<div class="fl"><div class="w"><section id="koreksi"><h2>Kalau hasilnya meleset</h2><p>Balas di chat Gemini yang sama:</p><pre id="p-fix">Keep everything else identical. Correct only the lamps: exact same number and positions as in the screenshot, each trim ring 14.5 cm wide with a round frosted bulb visible inside. Keep the camera angle exactly as in the screenshot.</pre><div class="act" style="max-width:320px"><button type="button" class="cp" data-p="p-fix">Salin koreksi</button></div></section></div></div></main>
+<script>{
+const say=(b,t)=>{const o=b.dataset.t||(b.dataset.t=b.textContent);b.textContent=t;setTimeout(()=>b.textContent=o,2200)};
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.p){const p=document.getElementById(b.dataset.p);try{await navigator.clipboard.writeText(p.textContent);say(b,'Tersalin')}catch{const d=p.closest('details');if(d)d.open=true;getSelection().selectAllChildren(p);say(b,'Salin dari teks')}}
+if(b.dataset.f){const a=document.createElement('a');a.href=b.dataset.f;a.download=b.dataset.f.split('/').pop();document.body.append(a);a.click();a.remove();say(b,'Tersimpan')}
+})}</script></body></html>
