@@ -328,7 +328,12 @@ export function buildHouse(data, state) {
     }
     else if (r.type === 'flat') {
       const sky = r.skylight;                                   // one strip [x0,y0,x1,y1] cut out of the slab
-      if (!sky) box(r.rect, r.z, r.t, M(r.mat));
+      if (!sky && r.fall) {                                     // slopes down to the front by `fall` m; r.z = underside at the back edge
+        const [x0, y0, x1, y1] = norm(r.rect), run = y1 - y0, len = Math.hypot(run, r.fall);
+        const geo = new THREE.BoxGeometry(x1 - x0, r.t, len), m = new THREE.Mesh(geo, M(r.mat));
+        m.position.set((x0 + x1) / 2, r.z + r.t / 2 - r.fall / 2, (y0 + y1) / 2); if (m.material.map) meterUV(geo, m.position);
+        m.rotation.x = Math.atan2(r.fall, run); add(m);
+      } else if (!sky) box(r.rect, r.z, r.t, M(r.mat));
       else {
         const [x0, y0, x1, y1] = norm(r.rect), [s0, t0, s1, t1] = norm(sky);
         for (const piece of [[x0, y0, s0, y1], [s1, y0, x1, y1], [s0, y0, s1, t0], [s0, t1, s1, y1]])
@@ -338,12 +343,17 @@ export function buildHouse(data, state) {
           box(e, r.z + r.t, 0.12, M('charcoal'));
         box([s0, t0, s1, t1], r.z + r.t + 0.1, 0.02, M('glass'));
       }
-      for (const p of r.posts || []) box([p[0] - 0.05, p[1] - 0.05, p[0] + 0.05, p[1] + 0.05], 0, r.z, M('charcoal'));
+      for (const p of r.posts || []) box([p[0] - 0.05, p[1] - 0.05, p[0] + 0.05, p[1] + 0.05], 0, r.z - (r.fall ? r.fall * (p[1] - r.rect[1]) / (r.rect[3] - r.rect[1]) : 0), M('charcoal'));
     } else if (r.type === 'glass') glassCanopy(r, M, box);
     else if (r.type === 'yard') yardCanopy(r, M, box, add);
   }
 
   if (data.drains) drainage(data.drains, state.pipes, show.cutLevel === 'lt1' ? CUT_HEIGHT : 9, M, box, add);
+
+  if (data.rainwater) {
+    const top = show.cutLevel ? lz(show.cutLevel) + CUT_HEIGHT : state.view === 'lt1' ? 2.8 : 99;
+    rainwater(data.rainwater, state.pipes, top, (id) => { const r = data.roofs.find((q) => q.id === id); return !r || show.roof(r); }, M, box, add);
+  }
 
   // ---------- cars, plants, context ----------
   for (const c of data.cars || []) root.add(buildCar(c, M));
@@ -751,7 +761,8 @@ function gable(r, roofMat, slatMat, backMat, root, add, box) {
   }
   // gable end triangles
   const tri = new THREE.Shape();
-  tri.moveTo(x0, r.eave); tri.lineTo(x1, r.eave); tri.lineTo(xm, ridge); tri.closePath();
+  const xe = x1 + ((r.over?.east ?? 0) < 0 ? r.over.east - 0.03 : 0);               // roof stops short of a boundary wall: the gable stops there too, the gutter runs past
+  tri.moveTo(x0, r.eave); tri.lineTo(xe, r.eave); if (xe < x1) tri.lineTo(xe, ridge - (xe - xm) * tan); tri.lineTo(xm, ridge); tri.closePath();
   for (const [yy, isFront] of [[y0, false], [y1, true]]) {
     if (isFront && r.gableFront === 'grooves') continue;       // plastered gable wall: groovedGable()
     const g = new THREE.ShapeGeometry(tri);
@@ -810,7 +821,8 @@ function groovedGable(r, data, M, add) {
   const g = data.facade.grooves, L = roofLine(r), mat = M(g.mat), half = (z) => (L.ridge - z) / L.tan;
   const prism = (z0, z1, y, d, m, shadow) => {
     const s = new THREE.Shape(), a = half(z0), b = Math.max(half(z1), 0);
-    s.moveTo(L.xm - a, z0); s.lineTo(L.xm + a, z0); s.lineTo(L.xm + b, z1); if (b > 0.001) s.lineTo(L.xm - b, z1); s.closePath();
+    const cut = L.xm + L.W + ((r.over?.east ?? 0) < 0 ? r.over.east - 0.03 : 0), hi = L.ridge - (cut - L.xm) * L.tan;   // see gable(): stop at the gutter
+    s.moveTo(L.xm - a, z0); s.lineTo(Math.min(L.xm + a, cut), z0); if (L.xm + a > cut && hi < z1) s.lineTo(cut, hi); s.lineTo(Math.min(L.xm + b, cut), z1); if (b > 0.001) s.lineTo(L.xm - b, z1); s.closePath();
     const geo = new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: false }), mesh = new THREE.Mesh(geo, m);
     mesh.position.z = y; if (m.map) meterUV(geo, mesh.position);
     add(mesh, { shadow });
@@ -880,8 +892,42 @@ function drainage(dr, xray, top, M, box, add) {
     }
   }
 }
+// Roof gutters, downpipes and the soakaway. With "Pipa buangan" on they turn blue and the buried runs show through the floor.
+function rainwater(rw, xray, top, roofShown, M, box, add) {
+  const t = 0.012, blue = drainMat('hujanAtas');
+  for (const g of rw.gutters) {                                                    // open trough: bottom + four sides
+    if (!roofShown(g.roof)) continue;
+    const [x0, y0, x1, y1] = g.rect, m = xray ? blue : M('black');
+    box(g.rect, g.z, t, m);
+    for (const e of [[x0, y0, x0 + t, y1], [x1 - t, y0, x1, y1], [x0, y0, x1, y0 + t], [x0, y1 - t, x1, y1]]) box(e, g.z, g.h, m);
+    if (g.back) box([x0 - 0.02, y0, x0, y1], g.z, g.back, M('charcoal'));               // fascia between the trough and the tiles
+  }
+  const run = (l, mat, buried) => {
+    const rad = l.d * 0.0127, pts = l.pts.map(([x, y, z]) => new THREE.Vector3(x, buried ? z + rad : z, y));
+    for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1].clone(), b = pts[i].clone();
+      if (Math.min(a.y, b.y) >= top) continue;
+      if (Math.abs(a.x - b.x) + Math.abs(a.z - b.z) < 1e-6) { a.y = Math.min(a.y, top); b.y = Math.min(b.y, top); } else if (Math.max(a.y, b.y) > top) continue;
+      const m = new THREE.Mesh(new THREE.CylinderGeometry(rad, rad, a.distanceTo(b), 18), mat);
+      m.position.copy(a).add(b).multiplyScalar(0.5);
+      m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize());
+      const elbow = i < pts.length - 1 ? new THREE.Mesh(new THREE.SphereGeometry(rad, 16, 10), mat) : null;
+      if (elbow) elbow.position.copy(pts[i]);
+      for (const q of [m, elbow]) if (q) { if (buried) { q.renderOrder = 20; q.userData.overlay = true; } add(q, { shadow: !buried }); }
+    }
+  };
+  for (const l of rw.pipes) run(l, xray ? blue : M(l.mat || 'white'), false);
+  const w = rw.well, disc = (r, z, h, m) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 40), m); c.position.set(w.at[0], z, w.at[1]); return c; };
+  add(disc(w.lid / 2, 0.022, 0.006, M('steelDark')), { shadow: false });           // manhole cover on the terrace
+  add(disc(w.lid / 2 - 0.02, 0.024, 0.006, M('concrete')), { shadow: false });
+  if (!xray) return;
+  for (const l of rw.ground) run(l, drainMat('hujan'), true);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(w.d / 2, 0.035, 10, 48), drainMat('hujan'));
+  ring.rotation.x = Math.PI / 2; ring.position.set(w.at[0], 0.03, w.at[1]); ring.renderOrder = 20; ring.userData.overlay = true; add(ring, { shadow: false });
+}
 const drainMats = {};
 function drainMat(kind) {
+  if (kind === 'hujanAtas') return drainMats[kind] ||= new THREE.MeshStandardMaterial({ color: DRAIN_COLOR.hujan, roughness: 0.5, emissive: '#0d4f96', emissiveIntensity: 0.3 });
   return drainMats[kind] ||= new THREE.MeshBasicMaterial({ color: DRAIN_COLOR[kind], transparent: true, opacity: 0.92, depthTest: false });
 }
 

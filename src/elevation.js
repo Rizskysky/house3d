@@ -52,8 +52,9 @@ export function facadeElevation(data, { scale = 75 } = {}) {
   }
   if (can) {
     const [cx0, , cx1] = can.rect;
-    rect(cx0, can.z, cx1, can.z + can.t, `fill="#E4E0D8" ${thin(SOFT)}`);
-    for (const q of can.posts || []) rect(q[0] - 0.05, 0, q[0] + 0.05, can.z, `fill="#F0EDE6" ${thin(SOFT)}`);
+    const cz = can.z - (can.fall || 0);                                                                  // front edge
+    rect(cx0, cz, cx1, cz + can.t, `fill="#E4E0D8" ${thin(SOFT)}`);
+    for (const q of can.posts || []) rect(q[0] - 0.05, 0, q[0] + 0.05, cz, `fill="#F0EDE6" ${thin(SOFT)}`);
     text(4.4, 1.25, 'lantai 1 + carport', { fs: 2.1, col: MID, anchor: 'middle' });
   }
   // lantai 2 wall, gable, grooves
@@ -72,6 +73,11 @@ export function facadeElevation(data, { scale = 75 } = {}) {
   const v = 0.12 / Math.cos(Math.atan(L.tan)), ow = rf.over.west ?? rf.over.side ?? 0, oe = rf.over.east ?? rf.over.side ?? 0;
   const xa = wx0 - ow, xb = wx1 + oe;
   poly([[xa, L.z(xa)], [L.xm, L.ridge], [xb, L.z(xb)], [xb, L.z(xb) + v], [L.xm, L.ridge + v], [xa, L.z(xa) + v]], `fill="#8B877F" ${thin(INK, 0.2)}`);
+  // roof gutters (cut) and the east downpipe, drawn above the canopy
+  const rw = data.rainwater, roofG = rw ? rw.gutters.filter((q) => q.roof === rf.id) : [];
+  for (const q of roofG) rect(q.rect[0], q.z, q.rect[2], q.z + q.h, `fill="${STEEL}"`);
+  const dp = rw && rw.pipes[0];
+  if (dp) { const r = dp.d * 0.0127, x = dp.pts[0][0]; rect(x - r, can.z + can.t, x + r, dp.pts[0][2], `fill="#FFFFFF" ${thin(MID, 0.2)}`); }
   // balcony slab and steel screen
   const bx = F.balcony.x, rh = F.balcony.railing;
   rect(bx[0], lz - 0.15, bx[1], lz, `fill="#FFFFFF" ${thin(INK, 0.3)}`);
@@ -85,7 +91,11 @@ export function facadeElevation(data, { scale = 75 } = {}) {
   for (const z of [0, lz, L.eave, L.ridge]) K.text(-2.2, z + 0.04, `${z ? '+' : '±'}${num(z)}`, { fs: 2.2 });
   const rx = wx1 + 0.35;
   if (F.band) K.lead(8.4, lz + F.band.z + 0.1, rx, 6.75, ['Pita besi hitam', `tinggi ${num(F.band.h * 100, 0)} cm, di muka`, 'ring balok', ...(F.pending ? [F.pending] : [])]);
-  K.lead(8.7, lz + 1.0, rx, 4.75, g.plain ? ['Dinding polos', 'plester + acian halus', 'tanpa tali air'] : ['Tali air mendatar', `${num(g.w * 100, 1)} × ${num(g.d * 100, 0)} cm, tiap ${num(g.pitch * 100, 0)} cm`, 'warna = cat dinding']);
+  if (dp) {
+    K.lead(roofG[0].rect[2], roofG[0].z + 0.08, rx, 7.0, ['Talang timur', `${num((roofG[0].rect[2] - roofG[0].rect[0]) * 100, 0)} × ${num(roofG[0].h * 100, 0)} cm, di atas`, 'dinding sendiri']);
+    K.lead(dp.pts[0][0], 5.35, rx, 5.85, [`Pipa turun PVC Ø${dp.d}"`, 'cat warna dinding']);
+  }
+  K.lead(8.4, lz + 1.0, rx, 4.75, g.plain ? ['Dinding polos', 'plester + acian halus', 'tanpa tali air'] : ['Tali air mendatar', `${num(g.w * 100, 1)} × ${num(g.d * 100, 0)} cm, tiap ${num(g.pitch * 100, 0)} cm`, 'warna = cat dinding']);
   K.lead(6.4, L.eave + 1.4, rx - 1.2, 8.75, [g.plain ? 'Segitiga atap: dinding plester polos' : 'Segitiga atap: dinding plester + tali air', 'rata dengan dinding di bawahnya']);
   if (sc.x[1] < bx[1] - 0.05) K.lead(bx[1] - 0.25, lz + 0.55, rx, 3.55, ['Railing kaca', `tinggi min. ${num(rh)} m`, 'depan + kedua sisi']);
   K.lead(p.fins[8].x0 + 0.02, 6.6, 1.55, 8.75, ['Kisi besi hollow hitam', `${sc.n} batang, as ${num(p.pitch * 100, 1)} cm`, `celah bersih ${num(p.gap * 100, 1)} cm`, ...(F.pending ? [F.pending] : [])], 'end');
