@@ -54,7 +54,7 @@ export function facadeElevation(data, { scale = 75 } = {}) {
     const [cx0, , cx1] = can.rect;
     rect(cx0, can.z, cx1, can.z + can.t, `fill="#E4E0D8" ${thin(SOFT)}`);
     for (const q of can.posts || []) rect(q[0] - 0.05, 0, q[0] + 0.05, can.z, `fill="#F0EDE6" ${thin(SOFT)}`);
-    text(4.4, 1.25, 'lantai 1 + carport: tidak berubah', { fs: 2.1, col: MID, anchor: 'middle' });
+    text(4.4, 1.25, 'lantai 1 + carport', { fs: 2.1, col: MID, anchor: 'middle' });
   }
   // lantai 2 wall, gable, grooves
   rect(g.x[0], lz - 0.15, wx1 + 0.075, lz + h, `fill="${WALL}" ${g.plain ? 'stroke="none"' : thin(INK, 0.2)}`);
