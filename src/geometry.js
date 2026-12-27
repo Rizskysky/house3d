@@ -327,8 +327,10 @@ export function buildHouse(data, state) {
         continue;
       }
     } else {                                                  // ceiling downlight
-      const m = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.015, 16), glow);
-      m.position.set(x, z, y); m.userData.lamp = true; add(m, { shadow: false });
+      for (const [fx, fy] of l.fixtures || [l.at]) {          // several fittings can share one light in the middle of the room
+        const m = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.015, 16), glow);
+        m.position.set(fx, z, fy); m.userData.lamp = true; add(m, { shadow: false });
+      }
     }
     const light = new THREE.PointLight(l.color || '#FFE9D0', l.power || 12, l.range || 7, 2);
     light.position.set(x, l.kind === 'up' ? z + 0.3 : l.kind === 'strip' ? z : z - 0.12, y);

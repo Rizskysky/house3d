@@ -67,7 +67,7 @@ A `rect` is always `[x0, y0, x1, y1]`. In three.js, `x → X`, `z → Y` (up), `
 | `boxes` | furniture and small objects: `rect`, `z` (above the level), `h`, `mat`; with `type` (and `face`: `+y`/`-y`/`+x`/`-x`, the side its front points to) it is modeled by `src/furniture.js`, otherwise drawn as a plain box | move furniture |
 | `prayerMats` | center, size, rotation toward qibla (degrees) | |
 | `roofs` | `gable` (`over.side` / `over.end`, or per side `over.west` / `over.east`), `flat` (with optional `posts` and one `skylight` strip), `glass` canopy | change roof pitch or overhang |
-| `lights` | `level`, `at` [x, y], `z`, `kind` (`down`, `pendant`, `up`), `power`, optional `color`; on in **Malam** | add a lamp |
+| `lights` | `level`, `at` [x, y], `z`, `kind` (`down`, `pendant`, `up`), `power`, optional `color`, optional `fixtures` [[x, y], …] (several ceiling fittings drawn for one light); on in **Malam** | add a lamp |
 | `facadeBands` | thin panels on wall faces; `circle: {y, z, d}` cuts a lit round recess | |
 | `cars`, `plants` | position and size; plant `type`: `tree`, `shrub`, `bamboo`, `rhapis` (lady palm), `liriope`, `mondo` (`strip` = planted rect), `rock`, `fern`, `niwaki` (artificial pine, `base` = foot size), `pebbles` (`strip` + `keep` circles left open), `raked` (dry-garden gravel over `areas`, rings around `islands` `[x, y, rx, ry, ring width]`); `mound` on a `mondo` strip makes an oval mound; `wallX` keeps leaves off a wall | |
 | `context` | `houses` (simple neighbor blocks), `ground` and `trees` outside the lot (toggle "Tetangga"; trees are left out of the cutaways). `clear` on a tree keeps its crown off the garden roof and house wall | |

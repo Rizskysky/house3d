@@ -303,8 +303,9 @@ function mepBase(data, level, out, { bands = false } = {}) {
     r(x0, y0, x1 - x0, y1 - y0, `fill="${fl.level === 'site' ? (fl.mat === 'grass' ? '#EEF2E8' : '#F3F2EE') : '#FBFAF6'}" stroke="none"`);
   }
   if (bands) for (const c of data.ceilings || []) if (c.level === level && c.cove) {
-    const [x0, y0, x1, y1] = norm(c.rect), b = typeof c.cove.band === 'number' ? c.cove.band : 0.5;
-    out.push(`<path d="M${f(x0)},${f(y0)}h${f(x1 - x0)}v${f(y1 - y0)}h${f(x0 - x1)}z M${f(x0 + b)},${f(y0 + b)}v${f(y1 - y0 - 2 * b)}h${f(x1 - x0 - 2 * b)}v${f(y0 - y1 + 2 * b)}z" fill="url(#bandE)" fill-rule="evenodd" stroke="#CFC8BB" stroke-width="0.008"/>`);
+    const [x0, y0, x1, y1] = norm(c.rect), bv = c.cove.band, bw = (sd) => typeof bv === 'number' ? bv : bv[sd] ?? bv.all ?? 0.5;
+    const ix0 = x0 + bw('-x'), iy0 = y0 + bw('-y'), ix1 = x1 - bw('+x'), iy1 = y1 - bw('+y');
+    out.push(`<path d="M${f(x0)},${f(y0)}h${f(x1 - x0)}v${f(y1 - y0)}h${f(x0 - x1)}z M${f(ix0)},${f(iy0)}v${f(iy1 - iy0)}h${f(ix1 - ix0)}v${f(iy0 - iy1)}z" fill="url(#bandE)" fill-rule="evenodd" stroke="#CFC8BB" stroke-width="0.008"/>`);
   }
   for (const b of data.boxes) {
     if (!lv.includes(b.level) || b.slatsTop || ['acOutdoor', 'steppingStone'].includes(b.type)) continue;
