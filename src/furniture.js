@@ -876,8 +876,10 @@ export function buildPlant(p, M) {
     const [x0, y0, x1, y1] = norm(p.strip), nx = Math.max(1, Math.round((x1 - x0) / 0.05)), ny = Math.round((y1 - y0) / 0.055), l = [[], []];
     for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
       const x = x0 + (i + 0.5) * (x1 - x0) / nx + (rnd() - 0.5) * 0.02 - p.c[0], z = y0 + (j + 0.5) * (y1 - y0) / ny + (rnd() - 0.5) * 0.02 - p.c[1];
-      for (let k = 0; k < 9; k++) l[(i + j + k) % 2].push({ at: [x, 0, z], az: rnd() * 6.28, len: p.h * (0.85 + rnd() * 0.5), from: 0.15 + rnd() * 0.4, to: 1.3 + rnd() * 0.6, w: 0.008 });
+      let up = 0; if (p.mound) { const e = Math.hypot(x / ((x1 - x0) / 2), z / ((y1 - y0) / 2)); if (e > 1 || Math.hypot(x, z) < (p.clear || 0)) continue; up = p.mound * (1 - e * e); }   // low oval mound
+      for (let k = 0; k < 9; k++) l[(i + j + k) % 2].push({ at: [x, up, z], az: rnd() * 6.28, len: p.h * (0.85 + rnd() * 0.5), from: 0.15 + rnd() * 0.4, to: 1.3 + rnd() * 0.6, w: 0.008 });
     }
+    if (p.mound) { const m = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 10, 0, Math.PI * 2, 0, Math.PI / 2), M('soil')); m.scale.set((x1 - x0) / 2, p.mound, (y1 - y0) / 2); g.add(m); }
     l.forEach((f, i) => g.add(new THREE.Mesh(bladeGeo(f, 2), M(i ? 'leaf' : 'leafDark'))));
   } else if (p.type === 'rock') {
     const geo = new THREE.IcosahedronGeometry(p.r, 2), pos = geo.attributes.position, k = [rnd() * 6, rnd() * 6, rnd() * 6];
@@ -887,6 +889,40 @@ export function buildPlant(p, M) {
     }
     geo.computeVertexNormals();
     const m = new THREE.Mesh(geo, M('rock')); m.position.y = p.r * 0.35; g.add(m);
+  } else if (p.type === 'niwaki') {                                                    // artificial cloud-pruned pine: S-shaped trunk, flat needle pads, wide side along the wall
+    const k = p.r / 0.9, hk = p.h / 1.5, V = (x, y, z) => new THREE.Vector3(x, y * hk, -z * k);          // z: + = right when seen from the house
+    const tube = (pts, r0, r1, n = 26) => { const c = new THREE.CatmullRomCurve3(pts), q = c.getPoints(n); for (let i = 0; i < n; i++) { const a = q[i], b = q[i + 1], w = 1 + 0.16 * Math.sin(i * 1.9) * (1 - i / n); g.add(limb(a.toArray(), b.toArray(), (r0 + (r1 - r0) * i / n) * w, (r0 + (r1 - r0) * (i + 1) / n) * w, M('pineBark'), 9)); } };
+    tube([V(0, 0, 0), V(0.02, 0.16, 0.05), V(0, 0.34, 0.07), V(-0.02, 0.49, -0.05), V(0, 0.64, -0.21), V(0.01, 0.8, -0.25), V(0, 0.95, -0.15), V(-0.01, 1.08, 0.03), V(0, 1.27, 0.05)], 0.062, 0.024, 40);
+    tube([V(-0.01, 1.07, 0.02), V(0, 1.12, 0.17), V(0.01, 1.03, 0.36), V(0, 0.95, 0.6), V(0, 0.89, 0.86)], 0.03, 0.01);
+    tube([V(0, 0.98, -0.12), V(-0.01, 1.08, -0.24), V(0, 1.16, -0.36)], 0.02, 0.01, 12); tube([V(0, 0.84, -0.24), V(0.01, 0.86, -0.36), V(0, 0.87, -0.5)], 0.02, 0.01, 12);
+    const pads = [[0.05, 1.36, 0.27, 0.13, 0.2], [0.03, 1.26, 0.3, 0.06, 0.19], [-0.36, 1.19, 0.26, 0.06, 0.18], [-0.27, 1.1, 0.19, 0.05, 0.16], [-0.46, 0.96, 0.27, 0.06, 0.19], [-0.4, 0.86, 0.29, 0.06, 0.2], [0.42, 1.14, 0.24, 0.05, 0.18], [0.5, 1.02, 0.29, 0.06, 0.2], [0.82, 0.92, 0.21, 0.05, 0.16]];
+    const tufts = [[], [], []];
+    for (const [cz, cy, a, t, d] of pads) {
+      const blob = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 2), M('needleDark')); blob.scale.set(d * 0.84, t * 0.6 * hk, a * 0.86 * k); blob.position.copy(V(0, cy - 0.006, cz)); g.add(blob);
+      const n = Math.round(a * d * 4300);
+      for (let i = 0; i < n; i++) {
+        const an = i * 2.39996, rr = Math.pow((i + 0.5) / n, 0.42), wob = 0.9 + 0.12 * Math.sin(an * 3 + cz * 9), c = V(0, cy, cz);
+        const px = Math.cos(an) * rr * d * wob, pz = Math.sin(an) * rr * a * k * wob, py = t * hk * (0.72 * Math.sqrt(Math.max(0, 1 - rr * rr)) - (rr > 0.9 ? 0.3 * rnd() : 0) + rnd() * 0.08);
+        for (let q = 0; q < 9; q++) tufts[(i + (q > 6 ? 1 : 0)) % 3].push({ at: [c.x + px, c.y + py, c.z + pz], az: rr > 0.55 && q < 6 ? an + (rnd() - 0.5) * 1.7 : q * 0.7 + rnd(), len: 0.036 + rnd() * 0.022, from: 0.1 + rr * rr * 0.95 + rnd() * 0.45, to: 0.4 + rr * rr * 1.1 + rnd() * 0.5, w: 0.009 });
+      }
+    }
+    tufts.forEach((f, i) => g.add(new THREE.Mesh(bladeGeo(f, 1), M(['needle', 'needleDark', 'needle'][i]))));
+  } else if (p.type === 'fern') {                                                      // bird's nest fern: broad glossy fronds in a rosette
+    const f = [[], []], n = 19; for (let i = 0; i < n; i++) f[i % 2].push({ at: [0, 0.01, 0], az: i * 2.4 + rnd() * 0.3, len: p.h * (0.95 + rnd() * 0.35), from: 0.25 + (i / n) * 0.55, to: 0.8 + (i / n) * 0.8, w: 0.085 });
+    f.forEach((l, i) => g.add(new THREE.Mesh(bladeGeo(l, 5, p.wallX != null ? p.wallX - p.c[0] : -9), M(i ? 'leaf' : 'leafLight'))));
+  } else if (p.type === 'pebbles') {                                                   // rounded river pebbles over a rect, left out inside `keep` circles [x, y, r]
+    const [x0, y0, x1, y1] = norm(p.strip), parts = [[], [], []], st = p.size || 0.042, nx = Math.ceil((x1 - x0) / st), ny = Math.ceil((y1 - y0) / st), src = new THREE.IcosahedronGeometry(1, 1);
+    const P = src.attributes.position;
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+      const x = x0 + (i + 0.5 + (j % 2 ? 0.25 : -0.25) + (rnd() - 0.5) * 0.5) * (x1 - x0) / nx, y = y0 + (j + 0.5 + (rnd() - 0.5) * 0.5) * (y1 - y0) / ny;
+      if (x < x0 + 0.012 || x > x1 - 0.012 || (p.keep || []).some(([a, b, r]) => Math.hypot(x - a, y - b) < r)) continue;
+      const a = rnd() * 3.14, L = st * (0.5 + rnd() * 0.2), W = L * (0.65 + rnd() * 0.2), T = L * (0.45 + rnd() * 0.15), dst = parts[Math.floor(rnd() * 3)], h = rnd() * 0.012;
+      for (let v = 0; v < P.count; v++) { const u = P.getX(v), q = P.getY(v), w = P.getZ(v), ca = Math.cos(a), sa = Math.sin(a); dst.push([x - p.c[0] + u * L * ca - w * W * sa, h + q * T, y - p.c[1] + u * L * sa + w * W * ca, u * ca - w * sa, q * 1.4, u * sa + w * ca]); }
+    }
+    parts.forEach((l, i) => {
+      const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(l.flatMap((q) => q.slice(0, 3)), 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(l.flatMap((q) => q.slice(3)), 3)); geo.normalizeNormals();
+      g.add(new THREE.Mesh(geo, M(['pebbleA', 'pebbleB', 'pebbleC'][i])));
+    });
   } else if (p.type === 'streetTree') {                                                // broad multi-stemmed shade tree with leaf whorls at the branch tips
     const R = p.r, H = p.h, off = p.lean || 0, nodes = [], leaves = [[], [], []];
     const tips = []; for (let i = 0; tips.length < 360 && i < 6000; i++) {

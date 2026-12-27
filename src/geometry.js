@@ -172,8 +172,22 @@ export function buildHouse(data, state) {
   function wallMat(kind) {
     return M(kind === 'boundary' ? 'boundary' : kind === 'low' ? 'plasterExt' : kind === 'ext' ? 'plasterExt' : 'plaster');
   }
-  if (show.level('lt1')) for (const b of data.facadeBands || []) box(b.rect, b.z, b.h, M(b.mat));
+  if (show.level('lt1')) for (const b of data.facadeBands || []) b.circle ? moonPanel(b) : box(b.rect, b.z, b.h, M(b.mat));
   if (data.facade && show.level(data.facade.grooves.level)) facade();
+  // plaster panel on the +x face of a wall with a shallow round recess: smooth disc, LED strip hidden in the rim (glows at night)
+  function moonPanel(b) {
+    const [x0, y0, x1, y1] = b.rect, c = b.circle, R = c.d / 2, z = lz('site') + b.z, cut = show.cutLevel ? CUT_HEIGHT : b.h, H = Math.min(b.h, cut);
+    if (H < c.z + R) { box(b.rect, b.z, H, M(b.mat)); return; }
+    const sh = new THREE.Shape([[y0, 0], [y1, 0], [y1, H], [y0, H]].map(([u, v]) => new THREE.Vector2(-u, v)));
+    const hole = new THREE.Path(); hole.absarc(-c.y, c.z, R, 0, Math.PI * 2, true); sh.holes.push(hole);
+    const place = (m, x) => { m.rotation.y = Math.PI / 2; m.position.set(x, z, 0); return m; };
+    const geo = new THREE.ExtrudeGeometry(sh, { depth: x1 - x0, bevelEnabled: false, curveSegments: 72 });
+    const k = (data.materials[b.mat] || {}).scale || 1, uv = geo.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) / k, uv.getY(i) / k);
+    add(place(new THREE.Mesh(geo, M(b.mat)), x0));
+    const disc = new THREE.Mesh(new THREE.CircleGeometry(R + 0.004, 72), moonMaterial()); disc.userData.lamp = true;
+    const rim = new THREE.Mesh(new THREE.RingGeometry(R - 0.007, R + 0.003, 96), lampMaterial()); rim.userData.lamp = true;
+    for (const [m, dx] of [[disc, 0.002], [rim, 0.005]]) { m.rotation.y = Math.PI / 2; m.position.set(x0 + dx, z + c.z, c.y); add(m, { shadow: false }); }
+  }
   // front facade (src/facade.js): plaster rows with grooves between them, black steel band, steel balcony screen
   function facade() {
     const { grooves: g, band, screen: sc } = data.facade, z = lz(g.level), cut = show.cutLevel === g.level;
@@ -299,8 +313,15 @@ export function buildHouse(data, state) {
       }
       continue;
     } else if (l.kind === 'up') {
-      const m = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.08, 12), glow);
-      m.position.set(x, z, y); m.userData.lamp = true; add(m, { shadow: false });
+      const spike = !!l.aim, m = new THREE.Mesh(new THREE.CylinderGeometry(spike ? 0.022 : 0.05, spike ? 0.022 : 0.05, spike ? 0.004 : 0.08, 12), glow);
+      m.position.set(x, spike ? z + 0.052 : z, y); m.userData.lamp = true; add(m, { shadow: false });
+      if (spike) { const body = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.024, 0.09, 14), M('black')); body.position.set(x, z + 0.005, y); add(body, { shadow: false }); }
+      if (l.aim) {                                            // spike spot: narrow beam to a point [x, y, z]
+        const sp = new THREE.SpotLight(l.color || '#FFE3B8', l.power || 4, l.range || 3.5, l.beam || 0.42, 0.7, 2);
+        sp.position.set(x, z + 0.06, y); sp.target.position.set(l.aim[0], lz(l.level) + l.aim[2], l.aim[1]);
+        sp.userData.nightOnly = true; sp.visible = false; root.add(sp); root.add(sp.target);
+        continue;
+      }
     } else {                                                  // ceiling downlight
       const m = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.015, 16), glow);
       m.position.set(x, z, y); m.userData.lamp = true; add(m, { shadow: false });
@@ -422,6 +443,18 @@ function mergeStatic(root) {
     mesh.castShadow = b.cast; mesh.receiveShadow = b.recv;
     root.add(mesh);
   }
+}
+
+// smooth plaster disc of the round wall recess: lit from its rim, fading to the centre
+let moonMat = null;
+function moonMaterial() {
+  if (moonMat) return moonMat;
+  const n = 256, cv = document.createElement('canvas'); cv.width = cv.height = n;
+  const g = cv.getContext('2d'), gr = g.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2);
+  gr.addColorStop(0, '#5a5142'); gr.addColorStop(0.5, '#6d6250'); gr.addColorStop(0.82, '#a8977a'); gr.addColorStop(1, '#fff0d2');
+  g.fillStyle = gr; g.fillRect(0, 0, n, n);
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace;
+  return moonMat = new THREE.MeshStandardMaterial({ color: '#EDE7DB', roughness: 0.95, emissive: new THREE.Color('#5a5146'), emissiveMap: t, emissiveIntensity: 0 });
 }
 
 // one shared glowing material for light fixtures (interior 4000K); the viewer turns its glow on at night
