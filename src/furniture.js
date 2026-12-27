@@ -873,7 +873,7 @@ export function buildPlant(p, M) {
     l.forEach((f, i) => g.add(new THREE.Mesh(bladeGeo(f, 4, p.wallX != null ? p.wallX - p.c[0] : -9), M(i ? 'leaf' : 'leafDark'))));
     for (let i = 0; i < 3; i++) { const a = rnd() * 6.28; g.add(limb([0, 0, 0], [Math.cos(a) * 0.05, p.h * 0.95, Math.sin(a) * 0.05], 0.003, 0.003, M('leaf'))); g.add(limb([Math.cos(a) * 0.04, p.h * 0.75, Math.sin(a) * 0.04], [Math.cos(a) * 0.055, p.h * 1.08, Math.sin(a) * 0.055], 0.009, 0.005, M('lilac'))); }
   } else if (p.type === 'mondo') {                                                     // dwarf mondo strip: rows of small dense tufts
-    const [x0, y0, x1, y1] = norm(p.strip), nx = Math.max(1, Math.round((x1 - x0) / 0.05)), ny = Math.round((y1 - y0) / 0.055), l = [[], []];
+    const [x0, y0, x1, y1] = norm(p.strip), gap = p.mound ? 0.03 : 0.05, nx = Math.max(1, Math.round((x1 - x0) / gap)), ny = Math.round((y1 - y0) / (gap * 1.1)), l = [[], []];
     for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
       const x = x0 + (i + 0.5) * (x1 - x0) / nx + (rnd() - 0.5) * 0.02 - p.c[0], z = y0 + (j + 0.5) * (y1 - y0) / ny + (rnd() - 0.5) * 0.02 - p.c[1];
       let up = 0; if (p.mound) { const e = Math.hypot(x / ((x1 - x0) / 2), z / ((y1 - y0) / 2)); if (e > 1 || Math.hypot(x, z) < (p.clear || 0)) continue; up = p.mound * (1 - e * e); }   // low oval mound
@@ -885,7 +885,7 @@ export function buildPlant(p, M) {
     const geo = new THREE.IcosahedronGeometry(p.r, 2), pos = geo.attributes.position, k = [rnd() * 6, rnd() * 6, rnd() * 6];
     for (let i = 0; i < pos.count; i++) {
       const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i), s = 1 + 0.13 * Math.sin(x * 21 + k[0]) * Math.cos(z * 17 + k[1]) + 0.08 * Math.sin(y * 25 + k[2]);
-      pos.setXYZ(i, x * s, y * s * 0.72, z * s * 1.2);
+      const [sx, sy, sz] = p.shape || [1, 0.72, 1.2]; pos.setXYZ(i, x * s * sx, y * s * sy, z * s * sz);
     }
     geo.computeVertexNormals();
     const m = new THREE.Mesh(geo, M('rock')); m.position.y = p.r * 0.35; g.add(m);
@@ -923,6 +923,22 @@ export function buildPlant(p, M) {
       const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(l.flatMap((q) => q.slice(0, 3)), 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(l.flatMap((q) => q.slice(3)), 3)); geo.normalizeNormals();
       g.add(new THREE.Mesh(geo, M(['pebbleA', 'pebbleB', 'pebbleC'][i])));
     });
+  } else if (p.type === 'raked') {                                                     // raked dry-garden gravel over the union of `areas`: rings around `islands` [x, y, rx, ry, ringWidth], straight lines elsewhere
+    const st = p.step || 0.0085, wl = p.wave || 0.052, amp = p.amp || 0.0125, isl = p.islands || [], A = p.areas.map(norm);
+    const X0 = Math.min(...A.map((a) => a[0])), Y0 = Math.min(...A.map((a) => a[1])), X1 = Math.max(...A.map((a) => a[2])), Y1 = Math.max(...A.map((a) => a[3]));
+    const nx = Math.round((X1 - X0) / st), ny = Math.round((Y1 - Y0) / (st * 1.5)), dx = (X1 - X0) / nx, dy = (Y1 - Y0) / ny;
+    const inside = (x, y) => A.some((a) => x >= a[0] - 1e-6 && x <= a[2] + 1e-6 && y >= a[1] - 1e-6 && y <= a[3] + 1e-6);
+    const H = (x, y) => {
+      let d = 9, w = 0; for (const [a, b, rx, ry, rw] of isl) { const q = Math.hypot((x - a) / rx, (y - b) / ry), e = (q - 1) * Math.min(rx, ry) * (0.5 + 0.5 * Math.max(rx, ry) / Math.min(rx, ry)); if (e - rw < d - w) { d = e; w = rw; } }
+      const v = d < w ? d : x - X0, r = Math.abs(((v / wl) % 1 + 1) % 1 - 0.5) * 2;                              // sharp furrow, round ridge
+      return amp * (Math.pow(r, 0.7) * 2 - 1) + (rnd() - 0.5) * 0.0022;
+    };
+    const P = [], hs = new Float32Array((nx + 1) * (ny + 1)); for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) hs[j * (nx + 1) + i] = H(X0 + i * dx, Y0 + j * dy);
+    const idx = [], C = [];
+    for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) { P.push(X0 + i * dx - p.c[0], hs[j * (nx + 1) + i], Y0 + j * dy - p.c[1]); C.push((X0 + i * dx) / 0.4, (Y0 + j * dy) / 0.4); }
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) if (inside(X0 + (i + 0.5) * dx, Y0 + (j + 0.5) * dy)) { const a = j * (nx + 1) + i, b = a + 1, c = a + nx + 1, d = c + 1; idx.push(a, c, b, b, c, d); }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(C, 2)); geo.setIndex(idx); geo.computeVertexNormals();
+    g.add(new THREE.Mesh(geo, M(p.mat || 'zenGravel')));
   } else if (p.type === 'streetTree') {                                                // broad multi-stemmed shade tree with leaf whorls at the branch tips
     const R = p.r, H = p.h, off = p.lean || 0, nodes = [], leaves = [[], [], []];
     const tips = []; for (let i = 0; tips.length < 360 && i < 6000; i++) {

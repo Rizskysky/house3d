@@ -165,7 +165,7 @@ function buildBlockers(data) {
     out.push({ r: [c.c[0] - W, c.c[1] - Lh, c.c[0] + W, c.c[1] + Lh], zb: 0, zt: 1.8 });
   }
   for (const p of [...(data.plants || []), ...(data.context?.trees || [])]) {
-    if (['mondo', 'liriope', 'pebbles', 'fern'].includes(p.type)) continue;    // low planting, no obstacle
+    if (['mondo', 'liriope', 'pebbles', 'raked', 'fern'].includes(p.type)) continue;    // low planting, no obstacle
     const r = ['tree', 'streetTree', 'niwaki'].includes(p.type) ? 0.15 : p.type === 'bamboo' ? 0.12 : (p.r || 0.3) * 0.8;
     out.push({ r: [p.c[0] - r, p.c[1] - r, p.c[0] + r, p.c[1] + r], zb: 0, zt: 2 });
   }

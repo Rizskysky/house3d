@@ -57,7 +57,8 @@ export function planSVG(data, level, { scale = 100 } = {}) {
   }
   if (lv.includes('site')) for (const p of data.plants || []) {
     if (p.type === 'pebbles') continue;
-    if (p.type === 'niwaki') { const [w, d] = p.base; r(p.c[0] - w / 2, p.c[1] - d / 2, w, d, 'fill="none" stroke="#5b4636" stroke-width="0.015"'); out.push(`<ellipse cx="${f(p.c[0])}" cy="${f(p.c[1] - 0.12)}" rx="0.2" ry="${f(p.r)}" fill="#8DB06A" fill-opacity="0.35" stroke="#5E7F45" stroke-width="0.012" stroke-dasharray="0.05 0.03"/>`); continue; }
+    if (p.type === 'raked') { for (const [a, b, rx, ry, rw] of p.islands || []) if (rw > 0.05) for (const e of [0.06, 0.12]) if (e <= rw) out.push(`<ellipse cx="${f(a)}" cy="${f(b)}" rx="${f(rx + e)}" ry="${f(ry + e)}" fill="none" stroke="#A9A79F" stroke-width="0.008"/>`); continue; }
+    if (p.type === 'niwaki') { const [w, d] = p.base; r(p.c[0] - w / 2, p.c[1] - d / 2, w, d, 'fill="none" stroke="#5b4636" stroke-width="0.015"'); out.push(`<ellipse cx="${f(p.c[0])}" cy="${f(p.c[1] - 0.14)}" rx="0.2" ry="${f(p.r)}" fill="#8DB06A" fill-opacity="0.35" stroke="#5E7F45" stroke-width="0.012" stroke-dasharray="0.05 0.03"/>`); continue; }
     if (p.strip) { const [x0, y0, x1, y1] = norm(p.strip); r(x0, y0, x1 - x0, y1 - y0, 'fill="#A9C795" stroke="#8FB077" stroke-width="0.01"'); continue; }
     const rock = p.type === 'rock';
     out.push(`<circle cx="${f(p.c[0])}" cy="${f(p.c[1])}" r="${f(p.type === 'bamboo' ? 0.15 : p.r || 0.3)}" fill="${rock ? '#B4B3AD' : '#C9DDB6'}" fill-opacity="0.8" stroke="${rock ? '#7E7D77' : '#8FB077'}" stroke-width="0.01"/>`);
