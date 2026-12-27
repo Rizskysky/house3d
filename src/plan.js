@@ -5,7 +5,7 @@ const { screenParts } = await import(`./facade.js${new URL(import.meta.url).sear
 const THICK = { ext: 0.15, int: 0.1, boundary: 0.15, low: 0.12, roster: 0.12 };
 const FILL = {
   tile: '#F2EFE9', oakFloor: '#EEDFC4', terrazzo: '#E7E7E3', stone: '#DEDDD7', grass: '#E1EBD4',
-  gravel: '#F1EFEA', concrete: '#E9E7E2',
+  gravel: '#F1EFEA', gravelDark: '#D6D5CF', concrete: '#E9E7E2',
   crenata: '#EFE0C6', saumlaki: '#ECE3CF', lumber: '#E5D5C4', calavera: '#D9D1C7', ajax: '#DCD9D2',
 };
 const LEVELS = { lt1: ['site', 'lt1'], lt2: ['lt2'] };
@@ -55,7 +55,11 @@ export function planSVG(data, level, { scale = 100 } = {}) {
     r(x0, y0, x1 - x0, y1 - y0, `fill="#FFFFFF" fill-opacity="0.75" stroke="#A9A398" stroke-width="0.012" ${dash}`);
     if (b.type === 'bed') bedMarks(b, line);
   }
-  for (const p of data.plants || []) if (lv.includes('site')) out.push(`<circle cx="${f(p.c[0])}" cy="${f(p.c[1])}" r="${f(p.type === 'tree' ? p.r : p.type === 'bamboo' ? 0.15 : p.r || 0.3)}" fill="#C9DDB6" fill-opacity="0.8" stroke="#8FB077" stroke-width="0.01"/>`);
+  if (lv.includes('site')) for (const p of data.plants || []) {
+    if (p.strip) { const [x0, y0, x1, y1] = norm(p.strip); r(x0, y0, x1 - x0, y1 - y0, 'fill="#A9C795" stroke="#8FB077" stroke-width="0.01"'); continue; }
+    const rock = p.type === 'rock';
+    out.push(`<circle cx="${f(p.c[0])}" cy="${f(p.c[1])}" r="${f(p.type === 'bamboo' ? 0.15 : p.r || 0.3)}" fill="${rock ? '#B4B3AD' : '#C9DDB6'}" fill-opacity="0.8" stroke="${rock ? '#7E7D77' : '#8FB077'}" stroke-width="0.01"/>`);
+  }
   if (lv.includes('site')) for (const c of data.cars || []) {
     const w = (c.width || 1.85) / 2, l = (c.length || 4.75) / 2;
     r(c.c[0] - w, c.c[1] - l, w * 2, l * 2, 'fill="none" stroke="#B0AAA0" stroke-width="0.012" stroke-dasharray="0.08 0.05" rx="0.25"');

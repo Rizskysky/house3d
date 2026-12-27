@@ -68,8 +68,8 @@ A `rect` is always `[x0, y0, x1, y1]`. In three.js, `x → X`, `z → Y` (up), `
 | `prayerMats` | center, size, rotation toward qibla (degrees) | |
 | `roofs` | `gable` (`over.side` / `over.end`, or per side `over.west` / `over.east`), `flat` (with optional `posts` and one `skylight` strip), `glass` canopy | change roof pitch or overhang |
 | `lights` | `level`, `at` [x, y], `z`, `kind` (`down`, `pendant`, `up`), `power`, optional `color`; on in **Malam** | add a lamp |
-| `cars`, `plants` | position and size | |
-| `context.houses` | simple neighbor blocks (toggle "Tetangga") | |
+| `cars`, `plants` | position and size; plant `type`: `tree`, `shrub`, `bamboo`, `rhapis` (lady palm), `liriope`, `mondo` (`strip` = planted rect), `rock`; `wallX` keeps leaves off a wall | |
+| `context` | `houses` (simple neighbor blocks), `ground` and `trees` outside the lot (toggle "Tetangga"; trees are left out of the cutaways). `clear` on a tree keeps its crown off the garden roof and house wall | |
 | `notes` | technical notes for the contractor, grouped by `topic`, shown in docs.html | add a note |
 | `electrical` | electrical design for docs.html: `circuits` (panel groups; `ess` = on the backup busbar), `points` (sockets, data, AC/WH points: `lv`, `at` on the wall centerline, `dir` facing the room, `h` box height, `t` type, `c` circuit), `switches` (`g` gangs, `two` = two-way partner), `lights` (`t` fixture type, `sw` switch+gang, `path` for LED strips), `scenes`, `notes`. Not used by the 3D viewer (night lamps stay in `lights`) | move a socket or a lamp |
 | `cameras` | camera presets (`pos`, `target`, optional `fov`) shown as buttons | add a viewpoint |
@@ -83,7 +83,7 @@ Opening `type` values: `door` (gap; with `hinge` `start`/`end`, `side` ±1 and o
 
 Kitchen runs (`type: "kitchen"`): `flush: true` makes the worktop flush with the doors (the rect depth is then the worktop depth); `sinkAt` (m from the left end to the sink centre) with `sinkCut` [w, d] cuts the sink hole in the worktop. `backsplashH` sets the tile height (default 0.55 m) and `backsplashExt` runs it on past the right end into a corner. A `sink` with `bowl` [w, d, depth] and optional `notch` [w, d] (tap ledge) is drawn dropped into that hole, with the tap on the ledge.
 
-Roster walls (`kind: "roster"`) accept `open` like other walls; a `gate` opening draws a closed slatted leaf, or a roster-pattern leaf with `"leaf": "roster"`. `"block": "nako"` builds the wall from nako blocks (20 × 20 cm, one turned fin each) on the grid `"grid": [start, columns]`; `nakoBands` holds the ventilation bands under the garden roof (`rows`, blocks per bay in `bays`). A gable roof with `"tile": {"w", "l"}` is laid tile by tile (visible width × batten spacing). Furniture type `pot` is a tall round garden pot (put the tree in `plants`).
+Roster walls (`kind: "roster"`) accept `open` like other walls; a `gate` opening draws a closed slatted leaf, or a roster-pattern leaf with `"leaf": "roster"`. `"block": "nako"` builds the wall from nako blocks (20 × 20 cm, one turned fin each) on the grid `"grid": [start, columns]`; `plinth` is the solid base height (0 = blocks from the floor up, gate slats full height); `nakoBands` holds the ventilation bands under the garden roof (`rows`, blocks per bay in `bays`). A gable roof with `"tile": {"w", "l"}` is laid tile by tile (visible width × batten spacing). Furniture type `pot` is a tall round garden pot (put the tree in `plants`).
 
 ## Viewer controls
 

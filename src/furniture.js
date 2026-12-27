@@ -854,6 +854,62 @@ export function buildPlant(p, M) {
         lf.position.set(dx + (rnd() - 0.5) * 0.25, hh - 0.15 - k * 0.45, dz + (rnd() - 0.5) * 0.25); lf.scale.set(1, 1.7, 0.6); lf.rotation.y = rnd() * 3; g.add(lf);
       }
     }
+  } else if (p.type === 'rhapis') {                                                    // lady palm: thin canes, fan leaves
+    const fans = [[], [], []], xmin = p.wallX != null ? p.wallX - p.c[0] : -9, n = 11;
+    for (let i = 0; i < n; i++) {
+      const hh = p.h * (0.5 + 0.5 * ((i * 7) % n) / (n - 1)), a = rnd() * 6.28, rr = 0.03 + rnd() * 0.09;
+      const bx = Math.cos(a) * rr, bz = Math.sin(a) * rr * 1.5, tx = bx + 0.05 + (rnd() - 0.4) * 0.12, tz = bz + (rnd() - 0.5) * 0.3;
+      g.add(limb([bx, 0, bz], [tx, hh * 0.86, tz], 0.011, 0.009, M('leafDark')));
+      for (let k = 0; k < 4; k++) {
+        const t = 0.86 - k * 0.16, y = hh * t, az = a + k * 2.4 + rnd(), len = 0.2 + rnd() * 0.07;
+        const px = bx + (tx - bx) * t / 0.86, pz = bz + (tz - bz) * t / 0.86, sx = px + Math.cos(az) * 0.13, sz = pz + Math.sin(az) * 0.13;
+        for (let q = -3; q <= 3; q++) fans[(i + k) % 3].push({ at: [sx, y + 0.09, sz], az: az + q * 0.36, len: len * (1 - Math.abs(q) * 0.05), from: 0.95, to: 1.95, w: 0.034 });
+      }
+    }
+    fans.forEach((f, i) => g.add(new THREE.Mesh(bladeGeo(f, 3, xmin), [M('leafDark'), M('leaf'), M('leafDark')][i])));
+  } else if (p.type === 'liriope') {                                                   // lilyturf clump: arching grass-like leaves, a few flower spikes
+    const l = [[], []];
+    for (let i = 0; i < 64; i++) l[i % 2].push({ at: [(rnd() - 0.5) * 0.06, 0, (rnd() - 0.5) * 0.06], az: rnd() * 6.28, len: p.h * (0.95 + rnd() * 0.45), from: 0.1 + rnd() * 0.35, to: 1.5 + rnd() * 0.7, w: 0.013 });
+    l.forEach((f, i) => g.add(new THREE.Mesh(bladeGeo(f, 4, p.wallX != null ? p.wallX - p.c[0] : -9), M(i ? 'leaf' : 'leafDark'))));
+    for (let i = 0; i < 3; i++) { const a = rnd() * 6.28; g.add(limb([0, 0, 0], [Math.cos(a) * 0.05, p.h * 0.95, Math.sin(a) * 0.05], 0.003, 0.003, M('leaf'))); g.add(limb([Math.cos(a) * 0.04, p.h * 0.75, Math.sin(a) * 0.04], [Math.cos(a) * 0.055, p.h * 1.08, Math.sin(a) * 0.055], 0.009, 0.005, M('lilac'))); }
+  } else if (p.type === 'mondo') {                                                     // dwarf mondo strip: rows of small dense tufts
+    const [x0, y0, x1, y1] = norm(p.strip), nx = Math.max(1, Math.round((x1 - x0) / 0.05)), ny = Math.round((y1 - y0) / 0.055), l = [[], []];
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+      const x = x0 + (i + 0.5) * (x1 - x0) / nx + (rnd() - 0.5) * 0.02 - p.c[0], z = y0 + (j + 0.5) * (y1 - y0) / ny + (rnd() - 0.5) * 0.02 - p.c[1];
+      for (let k = 0; k < 9; k++) l[(i + j + k) % 2].push({ at: [x, 0, z], az: rnd() * 6.28, len: p.h * (0.85 + rnd() * 0.5), from: 0.15 + rnd() * 0.4, to: 1.3 + rnd() * 0.6, w: 0.008 });
+    }
+    l.forEach((f, i) => g.add(new THREE.Mesh(bladeGeo(f, 2), M(i ? 'leaf' : 'leafDark'))));
+  } else if (p.type === 'rock') {
+    const geo = new THREE.IcosahedronGeometry(p.r, 2), pos = geo.attributes.position, k = [rnd() * 6, rnd() * 6, rnd() * 6];
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i), s = 1 + 0.13 * Math.sin(x * 21 + k[0]) * Math.cos(z * 17 + k[1]) + 0.08 * Math.sin(y * 25 + k[2]);
+      pos.setXYZ(i, x * s, y * s * 0.72, z * s * 1.2);
+    }
+    geo.computeVertexNormals();
+    const m = new THREE.Mesh(geo, M('rock')); m.position.y = p.r * 0.35; g.add(m);
+  } else if (p.type === 'streetTree') {                                                // broad multi-stemmed shade tree with leaf whorls at the branch tips
+    const R = p.r, H = p.h, off = p.lean || 0, nodes = [], leaves = [[], [], []];
+    const tips = []; for (let i = 0; tips.length < 360 && i < 6000; i++) {
+      const u = [rnd() * 2 - 1, rnd() * 2 - 1, rnd() * 2 - 1], d = Math.hypot(...u);
+      if (d > 1 || d < 0.35) continue;
+      const t = [off + u[0] * R, H - 0.35 - R * 0.95 + u[1] * R * 0.95, u[2] * R];
+      const wx = t[0] + p.c[0];                                                        // kept clear of the garden roof and the house wall
+      if (p.clear && ((wx > p.clear.x - 0.35 && t[1] < p.clear.z + 0.35) || wx > p.clear.max)) continue;
+      tips.push(t);
+    }
+    for (let i = 0; i < 5; i++) {
+      const a = i * 1.257 + rnd() * 0.5, r0 = 0.06, r1 = R * (0.3 + rnd() * 0.12), kn = [off * 0.4 + Math.cos(a) * r1 * 0.45, H * 0.27 + rnd() * 0.15, Math.sin(a) * r1 * 0.45], tp = [off * 0.8 + Math.cos(a) * r1, H * (0.5 + rnd() * 0.08), Math.sin(a) * r1];
+      if (p.clear && tp[0] + p.c[0] > p.clear.x - 0.2) tp[0] = p.clear.x - 0.2 - p.c[0];
+      g.add(limb([Math.cos(a) * r0, 0, Math.sin(a) * r0], kn, 0.085, 0.06, M('bark'))); g.add(limb(kn, tp, 0.06, 0.035, M('bark')));
+      nodes.push(kn, tp);
+    }
+    for (const t of tips) {
+      let best = nodes[1], bd = 1e9; for (const q of nodes) { const d = Math.hypot(q[0] - t[0], (q[1] - t[1]) * 0.8, q[2] - t[2]) + (q[1] > t[1] ? 0.8 : 0); if (d < bd) { bd = d; best = q; } }
+      g.add(limb(best, t, 0.02, 0.008, M('bark'), 5));
+      const s = rnd() * 6.28, k = Math.floor(rnd() * 3);
+      for (let i = 0; i < 12; i++) leaves[(k + (i > 8 ? 1 : 0)) % 3].push({ at: t, az: s + i * 2.4, len: 0.3 + rnd() * 0.13, from: 0.35 + (12 - i) * 0.07, to: 1.2 + (12 - i) * 0.09, w: 0.1 });
+    }
+    leaves.forEach((f, i) => g.add(new THREE.Mesh(bladeGeo(f, 3), leafMats[i])));
   } else {
     const r = p.r || 0.3;
     for (let i = 0; i < 5; i++) {
@@ -862,9 +918,36 @@ export function buildPlant(p, M) {
       m.position.set(Math.cos(a) * rr, r * (i === 0 ? 0.75 : 0.5), Math.sin(a) * rr); m.scale.y = 0.8; g.add(m);
     }
   }
-  g.position.set(p.c[0], 0, p.c[1]);
+  g.position.set(p.c[0], p.z || 0, p.c[1]);
   g.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
   return g;
+}
+
+// Many arching leaf blades in one geometry. Each: at [x, y, z], az (heading), len, from/to (angle off vertical at base/tip), w (width).
+function bladeGeo(list, seg = 3, xmin = -99) {
+  const P = [], N = [];
+  for (const b of list) {
+    const ca = Math.cos(b.az), sa = Math.sin(b.az), L = [], Rr = [], nn = [];
+    let [x, y, z] = b.at;
+    for (let i = 0; i <= seg; i++) {
+      const t = i / seg, th = b.from + (b.to - b.from) * t, hw = b.w / 2 * (i === seg ? 0.04 : Math.sin(Math.PI * (0.22 + 0.6 * t)));
+      L.push([Math.max(xmin, x - sa * hw), y, z + ca * hw]); Rr.push([Math.max(xmin, x + sa * hw), y, z - ca * hw]);
+      nn.push([-Math.cos(th) * ca * 0.6, 0.45 + Math.sin(th) * 0.6, -Math.cos(th) * sa * 0.6]);
+      x += Math.sin(th) * ca * b.len / seg; y += Math.cos(th) * b.len / seg; z += Math.sin(th) * sa * b.len / seg;
+    }
+    for (let i = 0; i < seg; i++) for (const [q, m] of [[[L[i], Rr[i], L[i + 1]], [i, i, i + 1]], [[Rr[i], Rr[i + 1], L[i + 1]], [i, i + 1, i + 1]]])
+      for (const o of [[0, 1, 2], [0, 2, 1]]) for (const v of o) { P.push(...q[v]); N.push(...nn[m[v]]); }     // both faces, same normal
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); geo.normalizeNormals();
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(P.length / 3 * 2), 2));
+  return geo;
+}
+// tapered round limb between two points
+function limb(a, b, r0, r1, mat, n = 7) {
+  const A = new THREE.Vector3(...a), d = new THREE.Vector3(...b).sub(A), m = new THREE.Mesh(new THREE.CylinderGeometry(r1, r0, d.length(), n), mat);
+  m.position.copy(A).addScaledVector(d, 0.5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
+  return m;
 }
 
 function norm([a, b, c, d]) { return [Math.min(a, c), Math.min(b, d), Math.max(a, c), Math.max(b, d)]; }

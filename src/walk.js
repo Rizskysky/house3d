@@ -164,8 +164,9 @@ function buildBlockers(data) {
     const W = (c.width || 1.85) / 2, Lh = (c.length || 4.75) / 2;
     out.push({ r: [c.c[0] - W, c.c[1] - Lh, c.c[0] + W, c.c[1] + Lh], zb: 0, zt: 1.8 });
   }
-  for (const p of data.plants || []) {
-    const r = p.type === 'tree' ? 0.15 : p.type === 'bamboo' ? 0.12 : (p.r || 0.3) * 0.8;
+  for (const p of [...(data.plants || []), ...(data.context?.trees || [])]) {
+    if (['mondo', 'liriope'].includes(p.type)) continue;    // low planting, no obstacle
+    const r = ['tree', 'streetTree'].includes(p.type) ? 0.15 : p.type === 'bamboo' ? 0.12 : (p.r || 0.3) * 0.8;
     out.push({ r: [p.c[0] - r, p.c[1] - r, p.c[0] + r, p.c[1] + r], zb: 0, zt: 2 });
   }
   return out;

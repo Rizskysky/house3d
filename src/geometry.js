@@ -358,6 +358,10 @@ export function buildHouse(data, state) {
   // ---------- cars, plants, context ----------
   for (const c of data.cars || []) root.add(buildCar(c, M));
   for (const p of data.plants || []) root.add(buildPlant(p, M));
+  if (state.context && data.context) {                       // green strip and trees outside the lot
+    for (const g of data.context.ground || []) box(g.rect, g.z, g.h, M(g.mat), { noShadow: true });
+    if (state.view === 'all') for (const p of data.context.trees || []) root.add(buildPlant(p, M));   // not in the cutaways: the crown would hide the garden
+  }
   if (state.context) for (const h of (data.context && data.context.houses) || []) {
     box(h.rect, 0, h.eave, M('neighbor'));
     gable({ rect: h.rect, eave: h.eave, rise: h.rise, over: { side: 0.4, end: 0.5, ...(h.over || {}) } }, M('neighborRoof'), null, M('neighbor'), root, add, box);
@@ -692,20 +696,20 @@ function nakoWall(w, z, h, M, box, add) {
   const plinth = w.plinth, rows = Math.round((h - plinth) / NAKO), o = (w.open || [])[0];
   box(rect(0, g0), z, h, base); box(rect(g1, len), z, h, base);                          // end posts
   if (w.beam) box(rect(0, len, 0.16), z + h, w.beam, M('black'));                         // steel beam carrying the garden roof
-  if (!o) { box(rect(g0, g1), z, plinth, base); nakoField(ax, g0, g1, z + plinth, z + h, cols, rows, mat, box, add); return; }
+  if (!o) { if (plinth) box(rect(g0, g1), z, plinth, base); nakoField(ax, g0, g1, z + plinth, z + h, cols, rows, mat, box, add); return; }
   const p0 = o.at, p1 = o.at + o.w, head = o.head, lintel = plinth + Math.ceil((head - plinth) / NAKO - 1e-6) * NAKO;
   const k = Math.floor((p0 - 0.05 - g0) / NAKO + 1e-6), kr = Math.round((lintel - plinth) / NAKO);   // block columns beside the gate, rows up to the lintel top
-  box(rect(g0, g0 + k * NAKO), z, plinth, base);
+  if (plinth) box(rect(g0, g0 + k * NAKO), z, plinth, base);
   nakoField(ax, g0, g0 + k * NAKO, z + plinth, z + lintel, k, kr, mat, box, add);
   box(rect(g0 + k * NAKO, p0), z, lintel, base);                                          // gate post
   if (g1 - p1 > 0.005) box(rect(p1, g1), z, lintel, base);
   box(rect(p0, p1), z + head, lintel - head, base);                                       // lintel
   nakoField(ax, g0, g1, z + lintel, z + h, cols, rows - kr, mat, box, add);
-  // gate leaf: steel frame, solid lower panel, turned slats
-  const fr = 0.05, kick = plinth - 0.05, a = p0 + 0.01, b = p1 - 0.01;
+  // gate leaf: steel frame, turned slats; a solid lower panel only when the screen has a solid plinth
+  const fr = 0.05, kick = plinth ? plinth - 0.05 : 0.02, a = p0 + 0.01, b = p1 - 0.01;
   box(rect(a, a + fr, 0.05), z + 0.02, head - 0.04, mat); box(rect(b - fr, b, 0.05), z + 0.02, head - 0.04, mat);
-  for (const zz of [0.02, kick, head - 0.02 - fr]) box(rect(a, b, 0.05), z + zz, fr, mat);
-  box(rect(a + fr, b - fr, 0.03), z + 0.07, kick - 0.07, mat);
+  for (const zz of plinth ? [0.02, kick, head - 0.02 - fr] : [0.02, 1.0, head - 0.02 - fr]) box(rect(a, b, 0.05), z + zz, fr, mat);
+  if (plinth) box(rect(a + fr, b - fr, 0.03), z + 0.07, kick - 0.07, mat);
   const n = Math.round((b - a - 2 * fr) / 0.1), st = (b - a - 2 * fr) / n;
   for (let i = 0; i < n; i++) fin(ax, a + fr + (i + 0.5) * st, z + kick + fr, head - 0.02 - 2 * fr - kick, 0.095, 0.016, mat, add);
   box(rect(a + 0.015, a + 0.035, 0.13), z + 0.98, 0.16, M('black'));
