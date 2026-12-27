@@ -172,7 +172,11 @@ export function buildHouse(data, state) {
   function wallMat(kind) {
     return M(kind === 'boundary' ? 'boundary' : kind === 'low' ? 'plasterExt' : kind === 'ext' ? 'plasterExt' : 'plaster');
   }
-  if (show.level('lt1')) for (const b of data.facadeBands || []) b.circle ? moonPanel(b) : box(b.rect, b.z, b.h, M(b.mat));
+  if (show.level('lt1')) for (const b of data.facadeBands || []) {
+    if (b.circle) { moonPanel(b); continue; }
+    const h = b.level && show.cutLevel === b.level ? Math.min(b.h, CUT_HEIGHT - b.z) : b.h;   // finish on a house wall is cut with that wall
+    if (h > 0) box(b.rect, b.z, h, M(b.mat));
+  }
   if (data.facade && show.level(data.facade.grooves.level)) facade();
   // plaster panel on the +x face of a wall with a shallow round recess: smooth disc, LED strip hidden in the rim (glows at night)
   function moonPanel(b) {
@@ -218,10 +222,10 @@ export function buildHouse(data, state) {
     const bays = nb.bays, joint = 0.01, sill = nb.sill || 0;
     const post = (len - bays.reduce((n, k) => n + k * NAKO + joint * (k + 1), 0)) / (bays.length + 1);
     const rect = (p0, p1) => horiz ? [s0 + p0, c - t / 2, s0 + p1, c + t / 2] : [c - t / 2, s0 + p0, c + t / 2, s0 + p1];
-    if (sill) box(rect(0, len), nb.z, sill, M('plasterExt'));
+    if (sill) box(rect(0, len), nb.z, sill, M(nb.frameMat || 'plasterExt'));
     let p = 0;
     for (const k of [...bays, null]) {
-      box(rect(p, p + post), nb.z + sill, nb.h - sill, M('plasterExt')); p += post;
+      box(rect(p, p + post), nb.z + sill, nb.h - sill, M(nb.frameMat || 'plasterExt')); p += post;
       if (k === null) break;
       const w = k * NAKO + joint * (k + 1);
       nakoField({ horiz, s0, c }, p, p + w, nb.z + sill, nb.z + nb.h, k, nb.rows, M(nb.mat || 'nako'), box, add);
