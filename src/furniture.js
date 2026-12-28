@@ -761,6 +761,50 @@ const BUILDERS = {
     k.cyl('black', 0, D / 2 + 0.12, h * 0.6 - 0.05, h * 0.6, 0.014);
   },
 
+  wudhuTap(k, W, D, h) {                       // gunmetal wall spout, quarter-turn lever on the right
+    const g = 'gunmetal';
+    k.rodZ(g, 0, 0, -D / 2, -D / 2 + 0.008, 0.028, 28);
+    k.rodZ(g, 0, 0, -D / 2, D / 2, 0.011, 20);
+    k.cyl(g, 0, D / 2 - 0.011, -0.03, 0.011, 0.011);
+    k.rodZ(g, 0.085, 0, -D / 2, -D / 2 + 0.008, 0.028, 28);
+    k.rodZ(g, 0.085, 0, -D / 2, -D / 2 + 0.05, 0.014, 20);
+    k.box(g, [0.079, 0.091], [0, 0.065], [-D / 2 + 0.038, -D / 2 + 0.05], 0.004);
+  },
+  hoseTap(k, W, D, h) {
+    k.rodZ('gunmetal', 0, 0, -D / 2, -D / 2 + 0.006, 0.024, 24);
+    k.rodZ('gunmetal', 0, 0, -D / 2, D / 2, 0.01, 16);
+    k.cyl('gunmetal', 0, D / 2 - 0.01, -0.05, 0.01, 0.011);
+    k.box('gunmetal', [-0.005, 0.005], [0.01, 0.05], [-0.005, 0.005], 0.002);
+  },
+  wudhuStone(k, W, D, h) {                     // foot stone: top leans to the wall, two set-back legs
+    const m = 'andesitBakar', t = 0.07, dr = 0.04;
+    const top = k.box(m, [-W / 2, W / 2], [h - t - dr / 2, h - dr / 2], [-D / 2, D / 2], 0.006); top.rotation.x = -Math.atan(dr / D);
+    for (const x of [-W / 2 + 0.05, W / 2 - 0.11]) k.box(m, [x, x + 0.06], [0, h - t - 0.02], [-D / 2 + 0.05, D / 2 - 0.05], 0.003);
+  },
+  slotDrain(k, W, D, h) {
+    k.box('gunmetal', [-W / 2, W / 2], [0, h], [-D / 2, D / 2], 0.002);
+    for (let i = 0; i < 3; i++) k.box('black', [-W / 2 + 0.01, W / 2 - 0.01], [h, h + 0.001], [-D / 2 + 0.014 + i * 0.018, -D / 2 + 0.02 + i * 0.018]);
+  },
+  wudhuBench(k, W, D, h) {                     // tiled back upstand + end panel, slatted seat, open below
+    const g = 'granitAbu', m = 'wpcJati', n = 4;
+    k.box(g, [-W / 2, W / 2], [0, h - 0.03], [-D / 2, -D / 2 + 0.09], 0.003);
+    k.box(g, [-W / 2, -W / 2 + 0.07], [0, h - 0.03], [-D / 2, D / 2 - 0.02], 0.003);
+    k.box('black', [-W / 2 + 0.07, W / 2], [h - 0.06, h - 0.03], [D / 2 - 0.07, D / 2 - 0.04]);
+    for (let i = 0; i < n; i++) { const w = (D - 0.008 * (n - 1)) / n, z = -D / 2 + i * (w + 0.008); k.box(m, [-W / 2, W / 2], [h - 0.03, h], [z, z + w], 0.005); }
+  },
+  wudhuShelf(k, W, D, h) {                     // teak ledge, two pegs + towels, LED line under the back edge
+    k.box('wpcJati', [-W / 2, W / 2], [0, h], [-D / 2, D / 2], 0.005);
+    const led = k.box('led', [-W / 2 + 0.03, W / 2 - 0.03], [-0.008, 0], [-D / 2 + 0.012, -D / 2 + 0.022]); led.userData.lamp = true; led.castShadow = false;
+    for (const x of [-0.13, 0.13]) k.rodZ('wpcJati', x, -0.06, -D / 2, -D / 2 + 0.075, 0.009, 14);
+    k.box('linen', [-0.13 - 0.075, -0.13 + 0.075], [-0.42, -0.05], [-D / 2 + 0.03, -D / 2 + 0.05], 0.008);
+    k.box('sage', [0.13 - 0.075, 0.13 + 0.075], [-0.36, -0.05], [-D / 2 + 0.03, -D / 2 + 0.05], 0.008);
+    k.cyl('ceramic', 0.17, 0, h, h + 0.035, 0.045, 0.03);
+  },
+  sunoko(k, W, D, h) {                         // slatted duckboard at the door
+    const n = 6, w = (D - 0.012 * (n - 1)) / n;
+    for (const x of [-W / 2 + 0.08, 0, W / 2 - 0.08]) k.box('wpcJati', [x - 0.02, x + 0.02], [0, h - 0.022], [-D / 2 + 0.02, D / 2 - 0.02]);
+    for (let i = 0; i < n; i++) { const z = -D / 2 + i * (w + 0.012); k.box('wpcJati', [-W / 2, W / 2], [h - 0.022, h], [z, z + w], 0.004); }
+  },
   steppingStone(k, W, D, h, it) {
     const s = k.cyl(it.mat || 'stone', 0, 0, 0, h, 0.5, 0.5, 9);
     s.scale.set(W, 1, D); s.rotation.y = (it.rect[0] * 7.3) % 3;
