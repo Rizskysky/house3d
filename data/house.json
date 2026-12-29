@@ -1,5 +1,5 @@
 {
-  "meta": {"name": "House 3D", "version": "v4.57 · 2026-12-29 · Semua roster jadi nako: dinding timur musholla (6 × 11 blok) menggantikan motif kotak", "units": "meter", "coords": "x = barat→timur (0 = sisi jalan samping), y = belakang→depan (0 = batas belakang, 14 = jalan depan), z = tinggi. Semua rect = [x0, y0, x1, y1].", "lb": {"lt1": 56, "lt2": 49, "total": 105}, "dims": {"lt2": {"x": [2, 5.5, 9]}}},
+  "meta": {"name": "House 3D", "version": "v4.58 · 2026-12-29 · Menu dirapikan: bisa disembunyikan, kamera per kelompok, satu link Catatan kontraktor", "units": "meter", "coords": "x = barat→timur (0 = sisi jalan samping), y = belakang→depan (0 = batas belakang, 14 = jalan depan), z = tinggi. Semua rect = [x0, y0, x1, y1].", "lb": {"lt1": 56, "lt2": 49, "total": 105}, "dims": {"lt2": {"x": [2, 5.5, 9]}}},
   "lot": {"w": 9, "d": 14},
   "levels": {
     "site": {"z": 0, "name": "Tapak"},
