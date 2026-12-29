@@ -377,12 +377,14 @@ const BUILDERS = {
     }
   },
 
-  toilet(k, W, D, h) {
-    const c = 'ceramic', cz = 0.03;
-    const bowl = k.cyl(c, 0, cz + 0.02, 0, 0.36, 0.19, 0.13, 28); bowl.scale.z = 1.25;
-    const seat = k.cyl('white', 0, cz + 0.02, 0.36, 0.4, 0.2, 0.2, 28); seat.scale.z = 1.25;
-    k.box(c, [-0.19, 0.19], [0.36, 0.76], [-D / 2, -D / 2 + 0.17], 0.04);                         // cistern
-    k.box('steel', [-0.06, 0.06], [0.76, 0.775], [-D / 2 + 0.05, -D / 2 + 0.12], 0.004);
+  toilet(k, W, D, h, it) {                     // cistern fills W and `tank` deep; the 45 cm seat ends at the front of the rect
+    const c = 'ceramic', a = 0.225, r = 0.1875, cz = D / 2 - a, t = it.tank || 0.17;
+    const bowl = k.cyl(c, 0, cz, 0, 0.36, r - 0.01, 0.13, 28); bowl.scale.z = a / r;
+    k.box(c, [-0.13, 0.13], [0, 0.36], [-D / 2 + 0.06, cz], 0.03);                                // skirt back to the drain
+    k.box(c, [-r + 0.01, r - 0.01], [0.33, 0.385], [-D / 2 + 0.03, cz], 0.02);                    // deck under the cistern
+    const seat = k.cyl('white', 0, cz, 0.36, 0.4, r, r, 28); seat.scale.z = a / r;
+    k.box(c, [-W / 2, W / 2], [0.385, h - 0.015], [-D / 2, -D / 2 + t], 0.04);                    // cistern
+    k.box('steel', [-0.04, 0.04], [h - 0.015, h], [-D / 2 + t / 2 - 0.03, -D / 2 + t / 2 + 0.03], 0.004);
   },
 
   vanity(k, W, D, h, it) {
@@ -836,8 +838,8 @@ const BUILDERS = {
   bidetSeat(k, W, D, h, it) {                  // same rect as its toilet; washer bar + flat lever on the sitter's right hand
     const zs = -D / 2 + 0.24, m = it.mat || 'black';
     k.box('white', [-0.185, 0.185], [0.385, 0.435], [zs - 0.05, zs + 0.05], 0.012);
-    k.box('white', [-0.285, -0.195], [0.39, 0.425], [zs - 0.03, zs + 0.13], 0.01);
-    k.cyl(m, -0.245, zs + 0.06, 0.425, 0.445, 0.022, 0.02, 24); k.box(m, [-0.253, -0.237], [0.437, 0.449], [zs + 0.06, zs + 0.12], 0.003);
+    k.box('white', [-0.215, -0.18], [0.39, 0.425], [zs - 0.03, zs + 0.1], 0.008);
+    k.cyl(m, -0.2, zs + 0.04, 0.425, 0.44, 0.015, 0.014, 24); k.box(m, [-0.206, -0.194], [0.434, 0.444], [zs + 0.04, zs + 0.1], 0.003);
   },
   bathMat(k, W, D, h, it) { k.box(it.mat || 'linen', [-W / 2, W / 2], [0, h], [-D / 2, D / 2], 0.004); },
   showerStool(k, W, D, h, it) {
