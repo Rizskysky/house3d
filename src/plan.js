@@ -1,7 +1,7 @@
 // 2D floor plans as SVG, drawn from data/house.json (same source as the 3D model).
 // Units are meters; the SVG is sized in millimetres so it prints at 1:100 on A4.
 const { winderPolys } = await import(`./stair.js${new URL(import.meta.url).search}`);
-const { screenParts } = await import(`./facade.js${new URL(import.meta.url).search}`);
+const { screenParts, hungLeaf } = await import(`./facade.js${new URL(import.meta.url).search}`);
 const THICK = { ext: 0.15, int: 0.1, boundary: 0.15, low: 0.12, roster: 0.12 };
 const FILL = {
   tile: '#F2EFE9', oakFloor: '#EEDFC4', terrazzo: '#E7E7E3', stone: '#DEDDD7', grass: '#E1EBD4',
@@ -145,6 +145,10 @@ export function planSVG(data, level, { scale = 100 } = {}) {
         line(h0[0], h0[1], h1[0], h1[1], 'stroke="#232220" stroke-width="0.02"');
         const sweep = arcSweep(horiz, side, o.hinge === 'end');
         out.push(`<path d="M${f(h1[0])},${f(h1[1])} A${f(o.w)},${f(o.w)} 0 0 ${sweep} ${f(fr[0])},${f(fr[1])}" fill="none" stroke="#6B665E" stroke-width="0.008" stroke-dasharray="0.04 0.03"/>`);
+      } else if (o.type === 'slide' && o.leafW) {
+        const { a0, a1, r0, off } = hungLeaf(o, t), q0 = P(a0, off), q1 = P(a1, off), k0 = P(r0, off);
+        line(k0[0], k0[1], q1[0], q1[1], 'stroke="#232220" stroke-width="0.008" stroke-dasharray="0.04 0.03"');
+        line(q0[0], q0[1], q1[0], q1[1], 'stroke="#232220" stroke-width="0.03"');
       } else if (o.type === 'slide' || o.type === 'sliding') {
         const n = o.leaves ? o.leaves.length : 2, pw = o.w / n;
         for (let i = 0; i < n; i++) {
@@ -291,7 +295,7 @@ export function openingSchedule(data) {
   for (const w of data.walls) for (const o of w.open || []) {
     const code = codeOf(o);
     if (!code) continue;
-    const kind = o.kind || { window: 'Jendela', door: 'Pintu engsel', slide: 'Pintu geser', sliding: 'Pintu geser kaca', bifold: 'Pintu lipat', gate: 'Pintu pagar', opening: 'Bukaan' }[o.type] || o.type;
+    const kind = o.kind || (o.type === 'slide' && o.leafW ? 'Pintu geser kaca' : '') || { window: 'Jendela', door: 'Pintu engsel', slide: 'Pintu geser', sliding: 'Pintu geser kaca', bifold: 'Pintu lipat', gate: 'Pintu pagar', opening: 'Bukaan' }[o.type] || o.type;
     const head = o.head ?? 2.1, sill = o.type === 'window' ? (o.sill ?? 0.9) : 0;
     rows.push({ code, kind, level: data.levels[w.level === 'site' ? 'lt1' : w.level].name, w: o.w, h: head - sill, sill, note: (o.note || '').replace(/^[A-Z]+\d+\s*/, '') });
   }
@@ -370,6 +374,10 @@ function mepBase(data, level, out, { bands = false } = {}) {
         const h0 = P(hinge, side * t / 2), h1 = P(hinge, side * (t / 2 + o.w)), fr = P(free, side * t / 2);
         line(h0[0], h0[1], h1[0], h1[1], 'stroke="#8F8A80" stroke-width="0.012"');
         out.push(`<path d="M${f(h1[0])},${f(h1[1])} A${f(o.w)},${f(o.w)} 0 0 ${arcSweep(horiz, side, o.hinge === 'end')} ${f(fr[0])},${f(fr[1])}" fill="none" stroke="#C9C3B8" stroke-width="0.007" stroke-dasharray="0.04 0.03"/>`);
+      } else if (o.type === 'slide' && o.leafW) {
+        const { a0, a1, r0, off } = hungLeaf(o, t), q0 = P(a0, off), q1 = P(a1, off), k0 = P(r0, off);
+        line(k0[0], k0[1], q1[0], q1[1], 'stroke="#3A3833" stroke-width="0.008" stroke-dasharray="0.04 0.03"');
+        line(q0[0], q0[1], q1[0], q1[1], 'stroke="#3A3833" stroke-width="0.022"');
       } else if (o.type === 'slide' || o.type === 'sliding') {
         const n = o.leaves ? o.leaves.length : 2, pw = o.w / n;
         for (let i = 0; i < n; i++) { const off = (o.leaves ? (o.leaves[i] === 'fixed' ? 1 : -1) : (i % 2 ? 1 : -1)) * t * 0.22; const a1 = P(p0 + i * pw, off), a2 = P(p0 + (i + 1) * pw, off); line(a1[0], a1[1], a2[0], a2[1], 'stroke="#3A3833" stroke-width="0.016"'); }
