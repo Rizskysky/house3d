@@ -77,3 +77,11 @@ export function screenParts(data) {
   return { fins, back, arms, rails, top, pitch, gap: pitch - f, backGap: gap, zm, zb,
     qty: { fins: sum(fins) + sum(back), rails: sum(rails) + sum(arms) + top.len, longest: Math.max(...fins.map(len)) } };
 }
+
+// Leaf of a hung sliding door (`slide` with `leafW`): drawn position a0..a1, rail r0..r1, offset from the wall axis.
+export function hungLeaf(o, t) {
+  const over = (o.leafW - o.w) / 2, p0 = o.at, p1 = o.at + o.w, gap = o.gap ?? o.clear, end = o.park === 'end';
+  const at = (g) => (end ? p0 + g : p1 - g - o.leafW);            // leaf start when g m of the opening is free
+  const shut = p0 - over, open = at(o.clear), a0 = at(gap);
+  return { a0, a1: a0 + o.leafW, r0: Math.min(shut, open), r1: Math.max(shut, open) + o.leafW, off: (o.side || 1) * (t / 2 + 0.035) };
+}

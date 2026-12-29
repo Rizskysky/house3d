@@ -325,6 +325,8 @@
    "items": [
     {"rooms":["kamar2","kamar3"],"t":"J5, J7","v":"140 × 130 cm, ambang 90 cm. Jungkit atas, kaca mati laminated 6,38 mm di bawah."},
     {"rooms":["kamar2","kamar3","utama"],"t":"Kusen","v":"Aluminium hitam doff, sekat mendatar di 175 cm, bukaan maks. 10 cm."},
+    {"rooms":["musholla","wudhu"],"t":"P11","v":"Geser kaca 1 daun 94 × 212 cm, tempered 8 mm polos, rangka aluminium slim hitam doff. Rel gantung di sisi dalam musholla, parkir ke barat."},
+    {"rooms":["musholla"],"t":"Rel P11","v":"±165 cm, min. 80 kg, diangkur ke latei beton. Cek panjang latei sebelum plester.","check":true},
     {"rooms":["keluarga"],"t":"J13","v":"40 cm, setinggi pintu P1 (220 cm). Satu kaca mati laminated."},
     {"rooms":["keluarga"],"t":"Gorden","v":"Rel ganda S-fold 4,0 m lurus, vitrase + dimout, plafon sampai lantai."},
     {"rooms":["utama"],"t":"Gorden","v":"Rel ganda S-fold 6,1 m bentuk L (J10 + PG3), vitrase + blackout, plafon sampai lantai."},
@@ -338,6 +340,7 @@
    "notes": [
     {"topic":"Kamar","only":["J5 kamar 2","Jendela kamar lantai 2","Kenapa membuka","Spesifikasi daun","Kaca:"]},
     {"topic":"Pintu taman PL1"},
+    {"topic":"Pintu musholla P11"},
     {"topic":"Jendela depan J13","skip":["Unit luar AC","Carport direncanakan"]},
     {"topic":"Kamar mandi & pintu","only":["Semua pintu engsel"]}
    ]

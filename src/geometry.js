@@ -8,7 +8,7 @@ const bust = new URL(import.meta.url).search;
 const { patternTexture } = await import(`./textures.js${bust}`);
 const { buildItem, buildCar, buildPlant } = await import(`./furniture.js${bust}`);
 const { winderPolys } = await import(`./stair.js${bust}`);
-const { grooveRows, gableLines, screenParts, roofLine } = await import(`./facade.js${bust}`);
+const { grooveRows, gableLines, screenParts, roofLine, hungLeaf } = await import(`./facade.js${bust}`);
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const CUT_HEIGHT = 1.3;          // wall height when "Potong dinding" is on
@@ -588,6 +588,20 @@ function buildWall(w, z, h, t, mat, M, box) {
         const out = c < 0.5 || c > 6.5 ? (c < 0.5 ? -1 : 1) : -1;
         for (let zz = sill + 0.06; zz < top - 0.04; zz += 0.12) box(rect(p0 - 0.05, p1 + 0.05, 0.03, out * (t / 2 + 0.06)), z + zz, 0.05, M('teak'));
       }
+    } else if (o.type === 'slide' && o.leafW) {
+      // one framed glass leaf hanging on a rail on wall face `side`, wider than the opening; it parks toward
+      // `park` ('start'/'end') and is drawn with `gap` m of the opening free
+      const { a0, a1, r0, r1, off } = hungLeaf(o, t), zt = top + (top < h ? 0.02 : 0);
+      const frame = M('black'), y0 = z + 0.012, H = zt - 0.012;
+      box(rect(a0, a1, 0.012, off), y0, H, M('glass'));
+      for (const e of [a0, a1 - 0.035]) box(rect(e, e + 0.035, 0.036, off), y0, H, frame);
+      box(rect(a0, a1, 0.036, off), y0, 0.05, frame);
+      if (top < h) {                                               // not in the cutaway: top stile and rail cover
+        box(rect(a0, a1, 0.036, off), z + zt - 0.035, 0.035, frame);
+        box(rect(r0, r1, 0.06, off), z + zt, 0.06, frame);
+      }
+      const e = o.park === 'end' ? a0 + 0.035 : a1 - 0.047;        // slim flush pull beside the leading stile
+      if (top > 1.25) box(rect(e, e + 0.012, 0.03, off), z + 0.9, 0.3, frame);
     } else if (o.type === 'slide') {
       const mm = o.panel === 'glass' ? M('glass') : M(o.panel || 'oak');
       if (o.panel === 'glass') {
