@@ -14,6 +14,7 @@
   --display: "Shippori Mincho", Georgia, serif; --ui: "Albert Sans", system-ui, sans-serif; color-scheme: light; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper: #FBFAF7; } }
 * { box-sizing: border-box; }
+html { scroll-padding-top: 58px; }
 html, body { margin: 0; background: #E9E6DF; color: var(--ink); font-family: var(--ui); font-size: 13px; line-height: 1.45; }
 .toolbar { position: sticky; top: 0; z-index: 2; display: flex; gap: 8px; justify-content: center; padding: 10px 16px; background: rgba(233, 230, 223, 0.92); }
 .toolbar a, .toolbar button { font: 600 13px var(--ui); border-radius: 8px; padding: 9px 14px; border: 1px solid var(--accent); text-decoration: none; cursor: pointer; }
@@ -70,7 +71,7 @@ td.code { font-weight: 600; color: var(--accent); white-space: nowrap; }
 </style>
 </head>
 <body>
-<div class="toolbar"><a href="./">← Model 3D</a><a href="finishing.html">Panduan finishing</a><button type="button" onclick="window.print()">Cetak / Simpan PDF</button></div>
+<div class="toolbar"><a href="./">← Model 3D</a><a href="kontraktor.html">Semua catatan</a><button type="button" onclick="window.print()">Cetak / Simpan PDF</button></div>
 <main id="doc"><p style="text-align:center;padding:40px">Memuat dokumen…</p></main>
 <script type="module">
 const bust = `?v=${Date.now()}`;
@@ -85,7 +86,10 @@ const num = (v, d = 2) => v.toLocaleString('id-ID', { minimumFractionDigits: d, 
 const norm = ([a, b, c, d]) => [Math.min(a, c), Math.min(b, d), Math.max(a, c), Math.max(b, d)];
 const ver = data.meta.version;
 let pageNo = 0;
-const page = (title, body, sub = '') => `<section class="page"><header class="ph"><h2>${title}</h2><span>${esc(sub)}</span></header>${body}
+// page anchors for links from kontraktor.html: "Denah Lantai 1" -> #denah-lantai-1; "(2/5)" pages keep only the first
+const ids = new Set();
+const anchor = (t) => { const id = t.toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); if (ids.has(id)) return ''; ids.add(id); return ` id="${id}"`; };
+const page = (title, body, sub = '') => `<section class="page"${anchor(title)}><header class="ph"><h2>${title}</h2><span>${esc(sub)}</span></header>${body}
   <footer class="pf"><span>Rumah Japandi Tropis · ${esc(ver)}</span><span>${++pageNo}</span></footer></section>`;
 
 // rooms
@@ -223,6 +227,8 @@ document.getElementById('doc').innerHTML =
   notePages.map((ns, i) => page(notePages.length > 1 ? `Catatan Teknis (${i + 1}/${notePages.length})` : 'Catatan Teknis', `<div class="notes">${ns.join('')}</div>`)).join('') +
   page('Tampak 3D', `<div class="renders">${renders}</div>`, 'render dari model 3D') +
   page('Sketsa Taman + Teras Depan', `<img src="${imgDir}/sketsa-taman.svg" alt="Sketsa denah taman + teras depan dan tampak roster dengan pintu P14" style="width:100%;display:block"><div class="renders" style="margin-top:14px"><figure><img src="${imgDir}/taman-malam.jpg" alt="Taman malam"><figcaption>Taman kering malam hari</figcaption></figure><figure><img src="${imgDir}/taman-duduk.jpg" alt="Taman dari ruang keluarga"><figcaption>Taman kering Jepang: pohon di as pintu kaca, koral bergaris, lingkaran cahaya</figcaption></figure></div>`, 'detail taman, teras depan, pintu P14');
+const jump = () => { if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView(); };
+addEventListener('hashchange', jump); jump();
 document.body.dataset.ready = 'true';
 </script>
 </body>
