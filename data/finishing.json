@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "rooms": {"keluarga":"Ruang keluarga","dapur":"Dapur + makan","studio":"Studio","kmtamu":"KM tamu","genkan":"Genkan","musholla":"Musholla","wudhu":"Wudhu","taman":"Taman","kamar3":"Kamar 3","kamar2":"Kamar 2","kmbersama":"KM bersama","hall":"Hall","utama":"Kamar utama","walkin":"Walk-in","kmdalam":"KM kamar utama","balkon":"Balkon + fasad","service":"Service area","carport":"Carport","teras":"Teras depan"},
  "lamps": [
   {"no":1,"room":"dapur","x":90,"y":80},
@@ -126,7 +126,9 @@
     {"rooms":["kmbersama"],"t":"Kursi mandi","v":"Lepas, disimpan di bawah wastafel."},
     {"rooms":["kmbersama"],"t":"Pipa shower Onda","v":"Jangan ditanam sebelum mixer Onda diukur.","check":true},
     {"rooms":["kmbersama","kmdalam"],"t":"Dinding aksesoris","v":"Bata merah atau cor di titik pegangan, rel, dan rak putar. Bukan hebel.","check":true},
-    {"rooms":["kmbersama","kmdalam","kmtamu"],"t":"Kloset","v":"Panjang maks. 65 cm. Cocokkan jarak as buang sebelum pipa ditanam.","check":true},
+    {"rooms":["kmbersama","kmdalam"],"t":"Kloset lantai 2","v":"American Standard Loven + Smart Washer, 72 × 41,6 × 74,5 cm. Celah tangki ke dinding maks. 1 cm."},
+    {"rooms":["kmdalam"],"t":"Posisi kloset KM kamar utama","v":"As 49 cm dari dinding sisi pintu dan 44 cm ke kaca, dari keramik jadi. Tes ayunan pintu P10 sebelum kloset dikunci.","check":true},
+    {"rooms":["kmtamu"],"t":"Kloset KM tamu","v":"American Standard MaxFit + Smart Washer, 67,4 × 38,5 × 78 cm. As di tengah, ±44 cm ke kedua dinding."},
     {"rooms":["kmdalam"],"t":"Water heater","v":"Posisi belum final, dinding utara terpakai daun pintu.","check":true}
    ],
    "notes": [
@@ -164,7 +166,7 @@
     {"rooms":[],"t":"Septic tank","v":"Posisi belum ditentukan. Minimal 5 m dari sumur resapan.","check":true},
     {"rooms":["musholla"],"t":"Dudukan toren","v":"Penuh ±1,08 ton. Kolom dan balok harus siap sebelum toren naik.","check":true},
     {"rooms":["kmbersama"],"t":"Pipa shower Onda","v":"Jangan ditanam sebelum mixer Onda diukur.","check":true},
-    {"rooms":["kmbersama","kmdalam","kmtamu"],"t":"As buang kloset","v":"Cocokkan dengan kloset yang dibeli sebelum pipa ditanam.","check":true},
+    {"rooms":["kmbersama","kmdalam","kmtamu"],"t":"As buang kloset","v":"23, 30,5, atau 50 cm dari dinding jadi. Pesan kloset sesuai jarak ini sebelum pipa ditanam.","check":true},
     {"rooms":["kmdalam"],"t":"Water heater","v":"Posisi belum final. Tentukan sebelum pipa panas ditanam.","check":true},
     {"rooms":[],"t":"Uji pipa","v":"Uji tekan air bersih, uji alir buangan, uji rendam lantai. Foto semua jalur dengan meteran sebelum ditutup.","check":true}
    ],
