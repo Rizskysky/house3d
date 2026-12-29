@@ -19,9 +19,18 @@ for (const part of location.hash.replace('#', '').split('-')) {
 }
 
 const viewer = createViewer($('#stage'));
-if (phone) {
-  $('#panel').dataset.open = 'false'; $('#panel-toggle').setAttribute('aria-expanded', 'false');
+// The menu hides completely behind one button. Phones start hidden; after that the last choice is kept.
+const MENU_KEY = 'house3d-menu';
+function showMenu(open) {
+  $('#panel').hidden = !open; $('#panel-show').hidden = open;
 }
+let saved = null;
+try { saved = localStorage.getItem(MENU_KEY); } catch { /* storage blocked: use the default */ }
+showMenu(saved ? saved === 'open' : !phone);
+for (const [id, open] of [['#panel-show', true], ['#panel-hide', false]]) $(id).addEventListener('click', () => {
+  showMenu(open); $(open ? '#panel-hide' : '#panel-show').focus({ preventScroll: true });
+  try { localStorage.setItem(MENU_KEY, open ? 'open' : 'closed'); } catch { /* not remembered */ }
+});
 let data;
 
 try {
@@ -44,13 +53,21 @@ for (const part of location.hash.replace('#', '').split('-')) if (data.cameras[p
 }
 $('#area').textContent = `LB ±${data.meta.lb.total} m² · Lt1 ±${data.meta.lb.lt1} · Lt2 ±${data.meta.lb.lt2} m²`;
 
-// camera chips from data
-const camWrap = $('#cams');
+// camera chips from data, one group at a time; a camera without a known `group` lands in the last one
+const CAM_GROUPS = { luar: 'Luar', taman: 'Taman', dalam: 'Dalam', detail: 'Detail' };
+const camGroup = (id) => (CAM_GROUPS[data.cameras[id].group] ? data.cameras[id].group : 'detail');
+let openGroup = camGroup(state.camera);
+for (const [g, label] of Object.entries(CAM_GROUPS)) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.dataset.camGroup = g; b.textContent = label;
+  b.addEventListener('click', () => { openGroup = g; sync(); });
+  $('#cam-groups').appendChild(b);
+}
 for (const [id, c] of Object.entries(data.cameras)) {
   const b = document.createElement('button');
   b.type = 'button'; b.className = 'chip'; b.dataset.cam = id; b.textContent = c.label;
   b.addEventListener('click', () => { state.camera = id; viewer.setCamera(data.cameras[id]); sync(); });
-  camWrap.appendChild(b);
+  $('#cams').appendChild(b);
 }
 
 document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => {
@@ -155,20 +172,19 @@ function download(blob, name) {
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 }
 
-$('#panel-toggle').addEventListener('click', () => {
-  const p = $('#panel'); const open = p.dataset.open !== 'true';
-  p.dataset.open = String(open); $('#panel-toggle').setAttribute('aria-expanded', String(open));
-});
-
 function rebuild() { viewer.setModel(buildHouse(data, state)); if (!$('#info').hidden) closeInfo(); }
 function sync() {
   document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === state.view)));
   document.querySelectorAll('[data-toggle]').forEach((b) => {
-    b.setAttribute('aria-pressed', String(!!state[b.dataset.toggle]));
     const k = b.dataset.toggle;
     b.disabled = (k === 'roof' && state.view !== 'all') || (k === 'cut' && state.view === 'all');
+    b.setAttribute('aria-checked', String(!!state[k] && !b.disabled));
   });
-  document.querySelectorAll('[data-cam]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cam === state.camera)));
+  document.querySelectorAll('[data-cam-group]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.camGroup === openGroup)));
+  document.querySelectorAll('[data-cam]').forEach((b) => {
+    b.hidden = camGroup(b.dataset.cam) !== openGroup;
+    b.setAttribute('aria-pressed', String(b.dataset.cam === state.camera));
+  });
   document.querySelectorAll('[data-time]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.time === state.time)));
   document.querySelectorAll('[data-quality]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.quality === state.quality)));
   const tag = `${state.view}-${state.camera}${state.time !== 'pagi' ? '-' + state.time : ''}`;
