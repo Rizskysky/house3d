@@ -1,6 +1,6 @@
 {
  "updated": "2026-12-29",
- "rooms": {"keluarga":"Ruang keluarga","dapur":"Dapur + makan","studio":"Studio","kmtamu":"KM tamu","genkan":"Genkan","musholla":"Musholla","wudhu":"Wudhu","taman":"Taman","kamar3":"Kamar 3","kamar2":"Kamar 2","kmbersama":"KM bersama","hall":"Hall","utama":"Kamar utama","walkin":"Walk-in","kmdalam":"KM kamar utama","balkon":"Balkon + fasad"},
+ "rooms": {"keluarga":"Ruang keluarga","dapur":"Dapur + makan","studio":"Studio","kmtamu":"KM tamu","genkan":"Genkan","musholla":"Musholla","wudhu":"Wudhu","taman":"Taman","kamar3":"Kamar 3","kamar2":"Kamar 2","kmbersama":"KM bersama","hall":"Hall","utama":"Kamar utama","walkin":"Walk-in","kmdalam":"KM kamar utama","balkon":"Balkon + fasad","service":"Service area","carport":"Carport","teras":"Teras depan"},
  "lamps": [
   {"no":1,"room":"dapur","x":90,"y":80},
   {"no":2,"room":"dapur","x":200,"y":80},
@@ -131,6 +131,80 @@
    ],
    "notes": [
     {"topic":"Kamar mandi & pintu","skip":["Walk-in:","Lemari sepatu","Semua pintu engsel"]}
+   ]
+  },
+  {
+   "id": "plumbing",
+   "title": "Plumbing: air bersih & buangan",
+   "sub": "Toren, pompa, titik kran, pipa buang",
+   "img": [
+    ["docs/img/finishing/denah-pipa-service.svg","Pipa buangan di service area",1],
+    ["docs/img/finishing/pipa-service.jpg","Service area dari atas. Oranye: air bekas, biru: air hujan"]
+   ],
+   "items": [
+    {"rooms":[],"t":"Urutan air bersih","v":"PDAM, pelampung otomatis, toren, stop kran + saringan, filter, pompa, lalu ke semua kran."},
+    {"rooms":["musholla"],"t":"Toren","v":"Penguin TB 110, 1.050 L, Ø105 × 142 cm, di pojok timur laut dak. Pipa masuk, keluar, dan kuras 1 inci. Landasan cor 10–15 cm."},
+    {"rooms":["service"],"t":"Pompa","v":"Shimizu PS-128 BIT + SC-015 E, dudukan beton 10 cm dan karet peredam. Menyala berdasarkan tekanan, bukan flow switch saja."},
+    {"rooms":["service"],"t":"Bypass","v":"Pipa bypass + check valve di samping pompa, supaya lantai 1 tetap dapat air saat listrik padam. Filter juga diberi bypass."},
+    {"rooms":["kmbersama","kmdalam"],"t":"Air panas","v":"Satu water heater 30 L per KM. Pipa PPR ke shower, stop kran di tiap cabang. Dapur tanpa air panas."},
+    {"rooms":["kmbersama"],"t":"Mixer shower","v":"Tinggi 90 cm (usulan). Pipa air dingin + air panas."},
+    {"rooms":["kmdalam"],"t":"Mixer shower","v":"Tinggi 105 cm. Inlet 37,5 dan 52,5 cm dari dinding niche."},
+    {"rooms":["kmbersama","walkin","kmtamu"],"t":"Kran wastafel","v":"Dari dinding, tinggi ±110 cm."},
+    {"rooms":["kmbersama","kmdalam","kmtamu"],"t":"Kloset","v":"Satu stop kran rendah 1/2 inci per kloset, untuk tangki dan bidet."},
+    {"rooms":["wudhu"],"t":"Kran wudhu dan selang","v":"Kran wudhu tinggi 85 cm, kran selang taman tinggi 50 cm."},
+    {"rooms":["dapur"],"t":"Sink","v":"Air dingin saja. Buangan Ø3 inci ke bak lemak."},
+    {"rooms":["service"],"t":"Mesin cuci","v":"Pipa tegak Ø2 inci setinggi ±90 cm dengan leher angsa, di kanan mesin."},
+    {"rooms":["service"],"t":"Air bekas","v":"PVC Ø4 inci, as ±40 cm dari dinding rumah, miring 2%, ke saluran jalan samping."},
+    {"rooms":["service"],"t":"Bak lemak","v":"40 × 40 × 50 cm di luar dapur, tutup karet rapat. Bak kontrol 30 × 30 cm di samping P5."},
+    {"rooms":["service"],"t":"Floor drain","v":"Semua model anti bau. Lantai 5 cm di bawah dapur, miring 1–1,5%."},
+    {"rooms":["musholla"],"t":"Pipa di bawah musholla","v":"Lurus di sisi belakang, dalam selongsong, tanpa sambungan."},
+    {"rooms":["kmbersama","kmdalam"],"t":"Air kloset lantai 2","v":"Jalur sendiri ke septic. Jangan digabung dengan air bekas atau air hujan."},
+    {"rooms":["kmbersama"],"t":"Titik buang","v":"Semua di ±1 m sisi utara, supaya pipa lewat di atas plafon dapur, bukan di tengah ruang keluarga."},
+    {"rooms":["service"],"t":"Saluran jalan samping","v":"Ukur dasarnya sebelum gali. Dasar pipa di batas tanah: air bekas 49 cm, air hujan 34 cm di bawah lantai dapur. Kalau saluran lebih dangkal, berhenti dan hitung ulang.","check":true},
+    {"rooms":[],"t":"Septic tank","v":"Posisi belum ditentukan. Minimal 5 m dari sumur resapan.","check":true},
+    {"rooms":["musholla"],"t":"Dudukan toren","v":"Penuh ±1,08 ton. Kolom dan balok harus siap sebelum toren naik.","check":true},
+    {"rooms":["kmbersama"],"t":"Pipa shower Onda","v":"Jangan ditanam sebelum mixer Onda diukur.","check":true},
+    {"rooms":["kmbersama","kmdalam","kmtamu"],"t":"As buang kloset","v":"Cocokkan dengan kloset yang dibeli sebelum pipa ditanam.","check":true},
+    {"rooms":["kmdalam"],"t":"Water heater","v":"Posisi belum final. Tentukan sebelum pipa panas ditanam.","check":true},
+    {"rooms":[],"t":"Uji pipa","v":"Uji tekan air bersih, uji alir buangan, uji rendam lantai. Foto semua jalur dengan meteran sebelum ditutup.","check":true}
+   ],
+   "notes": [
+    {"topic":"Air bersih"},
+    {"topic":"Service area","only":["Pipa buangan","Kedua pipa","Sebelum gali","Bak lemak","Pipa tegak","Lantai ±5","Urutan"]},
+    {"topic":"Kamar mandi & pintu","only":["Shower (29","Pipa KM lantai 2"]}
+   ]
+  },
+  {
+   "id": "talang",
+   "title": "Talang & air hujan",
+   "sub": "Talang, pipa turun, sumur resapan",
+   "img": [
+    ["docs/img/finishing/denah-air-hujan.svg","Denah talang dan jalur pipa",1],
+    ["docs/img/finishing/talang-timur.jpg","Talang dan pipa turun timur"],
+    ["docs/img/finishing/talang-barat.jpg","Talang dan pipa turun barat"]
+   ],
+   "items": [
+    {"rooms":[],"t":"Talang timur","v":"20 × 15 cm, panjang 8,8 m, di atas dinding batas sisi dalam. Miring ±0,5% ke depan, membran di bawahnya."},
+    {"rooms":[],"t":"Lubang luapan talang timur","v":"±20 cm di ujung depan, lebih rendah dari bibir sisi dalam. Wajib ada."},
+    {"rooms":[],"t":"Pipa turun timur","v":"PVC Ø4 inci di pojok kanan P1, menembus kanopi carport. Cat warna dinding."},
+    {"rooms":[],"t":"Talang barat","v":"±15 cm di ujung tritisan, miring dari dua ujung ke satu pipa."},
+    {"rooms":["wudhu"],"t":"Pipa turun barat","v":"PVC Ø4 inci di antara J8 dan J9, tembus atap taman dengan kerah + flashing, turun di pojok wudhu."},
+    {"rooms":["taman"],"t":"Talang atap taman","v":"Di sisi jalan samping, pipa Ø3 inci di pojok teras depan."},
+    {"rooms":["carport"],"t":"Talang kanopi","v":"Kanopi miring ±2,5% ke depan (turun ±13 cm). Talang di tepi depan, pipa Ø3 inci di tiang barat."},
+    {"rooms":["service"],"t":"Talang kanopi belakang","v":"Pipa turun Ø3 inci. Air hujan PVC Ø3 inci miring 1,5%, ke saluran jalan samping."},
+    {"rooms":["teras"],"t":"Sumur resapan","v":"Ø1 m, dalam ±3 m. As 1,0 m dari jalan samping dan 1,8 m dari dinding depan. Luapan Ø4 inci ke saluran depan, wajib."},
+    {"rooms":[],"t":"Bak kontrol","v":"30 × 30 cm di kaki tiap pipa turun dan di belokan."},
+    {"rooms":[],"t":"Pipa bawah tanah","v":"Miring minimal 1%. Tidak ditanam di dalam dinding atau kolom."},
+    {"rooms":[],"t":"Saringan daun","v":"Di setiap lubang pipa talang."},
+    {"rooms":["balkon"],"t":"Floor drain balkon","v":"Pipa sendiri, lewat bawah kanopi di pojok barat dinding carport."},
+    {"rooms":[],"t":"Sisi atap timur","v":"Genteng berhenti ±25 cm sebelum as dinding batas supaya talang muat. Pastikan sebelum rangka atap dipesan.","check":true},
+    {"rooms":["teras","carport"],"t":"Urutan kerja","v":"Pipa bawah tanah, bak kontrol, dan sumur selesai sebelum lantai teras dan carport dicor.","check":true},
+    {"rooms":[],"t":"Saluran jalan depan","v":"Ukur dasarnya sebelum gali.","check":true},
+    {"rooms":["teras"],"t":"Muka air tanah","v":"Cek sebelum sumur digali. Jarak ke septic tank minimal 5 m.","check":true},
+    {"rooms":[],"t":"Uji siram","v":"Siram atap 30–60 menit dan cek talang sebelum plafon lantai 2 ditutup.","check":true}
+   ],
+   "notes": [
+    {"topic":"Talang & air hujan"}
    ]
   },
   {

@@ -31,6 +31,8 @@ src/textures.js     procedural material patterns (wood, plaster, stone, terrazzo
 src/plan.js         2D floor plans (SVG, 1:100 on A4) and the door/window schedule
 docs.html           contractor documents: summary, floor plans, front elevation + facade details, ceiling plans, power/data + lighting plans, panel diagram, door/window schedule, technical notes, renders (print to PDF)
 finishing.html      contractor finishing guide: folding sections, search, copy, print; content in data/finishing.json, full notes and door/window table live from house.json
+src/rainplan.js     site plan of gutters, downpipes and drains for the finishing guide
+tools/finishing-svg.mjs  rebuilds the two pipe drawings in docs/img/finishing (run before the PDF script)
 tools/finishing-pdf.cjs  rebuilds docs/panduan-finishing-kontraktor.pdf (the "Unduh PDF" file): run it after every change to finishing.html, data/finishing.json or the notes
 lampu/              ceiling-lamp layout page: lamp plans per floor, positions in cm, reference images + image prompts per room (static; redo the images after a layout change)
 src/facade.js       front facade (grooved plaster, balcony screen, optional black band): numbers shared by the model, plans, elevation and walk mode
