@@ -32,6 +32,8 @@ src/plan.js         2D floor plans (SVG, 1:100 on A4) and the door/window schedu
 kontraktor.html     index of every contractor page, the one link from the 3D menu; finishing sections come from data/finishing.json, docs.html anchors are listed in the page
 docs.html           contractor documents: summary, floor plans, front elevation + facade details, ceiling plans, power/data + lighting plans, panel diagram, door/window schedule, technical notes, renders (print to PDF)
 finishing.html      contractor finishing guide: folding sections, search, copy, print; content in data/finishing.json, full notes and door/window table live from house.json
+src/rainplan.js     site plan of gutters, downpipes and drains for the finishing guide
+tools/finishing-svg.mjs  rebuilds the two pipe drawings in docs/img/finishing (run before the PDF script)
 tools/finishing-pdf.cjs  rebuilds docs/panduan-finishing-kontraktor.pdf (the "Unduh PDF" file): run it after every change to finishing.html, data/finishing.json or the notes
 lampu/              ceiling-lamp layout page: lamp plans per floor, positions in cm, reference images + image prompts per room (static; redo the images after a layout change)
 src/facade.js       front facade (grooved plaster, balcony screen, optional black band): numbers shared by the model, plans, elevation and walk mode
@@ -87,7 +89,7 @@ Opening `type` values: `door` (gap; with `hinge` `start`/`end`, `side` ±1 and o
 
 Kitchen runs (`type: "kitchen"`): `flush: true` makes the worktop flush with the doors (the rect depth is then the worktop depth); `sinkAt` (m from the left end to the sink centre) with `sinkCut` [w, d] cuts the sink hole in the worktop. `backsplashH` sets the tile height (default 0.55 m) and `backsplashExt` runs it on past the right end into a corner. A `sink` with `bowl` [w, d, depth] and optional `notch` [w, d] (tap ledge) is drawn dropped into that hole, with the tap on the ledge.
 
-Roster walls (`kind: "roster"`) accept `open` like other walls; a `gate` opening draws a closed slatted leaf, or a roster-pattern leaf with `"leaf": "roster"`. `"block": "nako"` builds the wall from nako blocks (20 × 20 cm, one turned fin each) on the grid `"grid": [start, columns]`; `plinth` is the solid base height (0 = blocks from the floor up, gate slats full height); `baseMat` colours its posts and lintel; `nakoBands` holds the ventilation bands under the garden roof (`rows`, blocks per bay in `bays`, `frameMat` for sill and posts). A gable roof with `"tile": {"w", "l"}` is laid tile by tile (visible width × batten spacing). Furniture type `pot` is a tall round garden pot (put the tree in `plants`).
+Roster walls (`kind: "roster"`) are always built from nako blocks (20 × 20 cm, one turned fin each), the only roster type in the house, on the grid `"grid": [start, columns]`; `open` takes one `gate`, drawn as a steel leaf with the same turned fins; `cap` is a plastered ring beam above the blocks (inside `h`); `plinth` is the solid base height (0 = blocks from the floor up, gate slats full height); `baseMat` colours its posts and lintel; `nakoBands` holds the ventilation bands under the garden roof (`rows`, blocks per bay in `bays`, `frameMat` for sill and posts). A gable roof with `"tile": {"w", "l"}` is laid tile by tile (visible width × batten spacing). Furniture type `pot` is a tall round garden pot (put the tree in `plants`).
 
 ## Viewer controls
 

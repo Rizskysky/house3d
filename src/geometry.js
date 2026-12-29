@@ -166,7 +166,7 @@ export function buildHouse(data, state) {
     const full = w.h || (L[w.level] && L[w.level].h) || 2.4;
     const cut = show.cutLevel === w.level && w.kind !== 'boundary' && w.kind !== 'low' && w.kind !== 'roster';
     const h = cut ? Math.min(full, CUT_HEIGHT) : full;
-    if (w.kind === 'roster') { (w.block === 'nako' ? nakoWall : rosterWall)(w, lz(w.level), h, M, box, add); continue; }
+    if (w.kind === 'roster') { nakoWall(w, lz(w.level), h, M, box, add); continue; }
     buildWall(w, lz(w.level), h, THICK[w.kind] || 0.15, w.mat ? M(w.mat) : wallMat(w.kind), M, box);
   }
   function wallMat(kind) {
@@ -656,55 +656,6 @@ function buildWall(w, z, h, t, mat, M, box) {
   seg(cur, len, 0, h);
 }
 
-// Breeze-block (roster) screen: solid plinth, a grid of open blocks above, a top beam.
-function rosterWall(w, z, h, M, box) {
-  const horiz = Math.abs(w.a[1] - w.b[1]) < 1e-6;
-  const s0 = horiz ? Math.min(w.a[0], w.b[0]) : Math.min(w.a[1], w.b[1]);
-  const len = horiz ? Math.abs(w.b[0] - w.a[0]) : Math.abs(w.b[1] - w.a[1]);
-  const c = horiz ? w.a[1] : w.a[0], t = THICK.roster;
-  const rect = (p0, p1) => horiz ? [s0 + p0, c - t / 2, s0 + p1, c + t / 2] : [c - t / 2, s0 + p0, c + t / 2, s0 + p1];
-  const plinth = w.plinth ?? 0.6, beam = 0.15, cell = w.cell ?? 0.2, bar = 0.07;
-  const mat = M(w.mat || 'plasterExt'), base = M(w.baseMat || 'plasterExt');
-  box(rect(0, len), z + h - beam, beam, mat);
-  const top = h - beam;
-  // openings (doors/gates) in the screen: full-height gap up to `head`, a lintel and solid jambs around it
-  const ops = [...(w.open || [])].sort((a, b) => a.at - b.at);
-  const spans = []; let cur = 0;
-  for (const o of ops) { if (o.at > cur) spans.push([cur, o.at]); cur = o.at + o.w; }
-  if (cur < len) spans.push([cur, len]);
-  for (const [a, b] of spans) {
-    if (b - a < 0.01) continue;
-    box(rect(a, b), z, plinth, base);
-    for (let p = a; p <= b - bar + 1e-6; p += cell) box(rect(p, Math.min(p + bar, b)), z + plinth, top - plinth, mat);
-    box(rect(b - bar, b), z + plinth, top - plinth, mat);
-    for (let zz = plinth + cell; zz < top - bar / 2; zz += cell) box(rect(a, b), z + zz - bar / 2, bar, mat);
-  }
-  for (const o of ops) {
-    const p0 = o.at, p1 = o.at + o.w, head = Math.min(o.head ?? 2.1, top);
-    box(rect(p0 - 0.06, p0), z, top, base); box(rect(p1, p1 + 0.06), z, top, base);   // jambs
-    box(rect(p0, p1), z + head, 0.12, base);                                              // lintel
-    if (top - head - 0.12 > 0.05) for (let p = p0; p <= p1 - bar + 1e-6; p += cell) box(rect(p, Math.min(p + bar, p1)), z + head + 0.12, top - head - 0.12, mat);
-    if (o.type === 'gate' && o.leaf === 'roster') {                                       // roster-pattern leaf: steel frame + grid, same colour as the screen
-      const leaf = horiz ? (pa, pb) => [s0 + pa, c - 0.03, s0 + pb, c + 0.03] : (pa, pb) => [c - 0.03, s0 + pa, c + 0.03, s0 + pb];
-      const fr = 0.05, lb = 0.05, lc = 0.18;
-      box(leaf(p0 + 0.01, p0 + 0.01 + fr), z + 0.02, head - 0.04, mat); box(leaf(p1 - 0.01 - fr, p1 - 0.01), z + 0.02, head - 0.04, mat);
-      box(leaf(p0 + 0.01, p1 - 0.01), z + 0.02, fr, mat); box(leaf(p0 + 0.01, p1 - 0.01), z + head - 0.02 - fr, fr, mat);
-      box(leaf(p0 + 0.01, p1 - 0.01), z + 0.55, fr, mat);                                 // kick rail level with the plinth line
-      const n = Math.max(1, Math.round((p1 - p0 - 2 * fr) / lc)), step = (p1 - p0 - 0.02 - 2 * fr) / n;
-      for (let i = 1; i < n; i++) { const p = p0 + 0.01 + fr + i * step; box(leaf(p - lb / 2, p + lb / 2), z + 0.55 + fr, head - 0.6 - 2 * fr, mat); }
-      for (let zz = 0.55 + fr + lc; zz < head - 0.1; zz += lc) box(leaf(p0 + 0.01, p1 - 0.01), z + zz, lb, mat);
-      box(leaf(p0 + 0.06, p1 - 0.06), z + 0.08, 0.45, base);                               // solid lower panel
-      const hx = o.hinge === 'right' ? p0 + 0.09 : p1 - 0.09;
-      box(horiz ? [s0 + hx - 0.015, c - 0.06, s0 + hx + 0.015, c + 0.06] : [c - 0.06, s0 + hx - 0.015, c + 0.06, s0 + hx + 0.015], z + 0.98, 0.14, M('black'));
-    } else if (o.type === 'gate') {                                                       // closed slatted leaf, black frame
-      const slat = horiz ? (pa, pb) => [s0 + pa, c - 0.025, s0 + pb, c + 0.025] : (pa, pb) => [c - 0.025, s0 + pa, c + 0.025, s0 + pb];
-      for (let p = p0 + 0.03; p < p1 - 0.05; p += 0.11) box(slat(p, Math.min(p + 0.07, p1 - 0.03)), z + 0.05, head - 0.08, M(o.leaf || 'teak'));
-      for (const zz of [0.03, head - 0.06]) box(rect(p0, p1), z + zz, 0.03, M('black'));
-      box(rect(p0, p0 + 0.03), z, head, M('black')); box(rect(p1 - 0.03, p1), z, head, M('black'));
-    }
-  }
-}
-
 // Field of nako blocks from p0..p1 along a wall, z0..z1 high: straight grid (stack bond), two slots per block
 // with one vertical fin between them, turned FIN from the wall line. All fins lean the same way.
 function nakoField(ax, p0, p1, z0, z1, cols, rows, mat, box, add) {
@@ -724,7 +675,7 @@ function fin(ax, p, z, h, w, d, mat, add) {
   add(m);
 }
 // Nako screen: solid plinth, one unbroken block field up to `h`, slim plastered posts at both ends, and a gate whose
-// steel leaf repeats the turned fins. The grid is fixed by `grid: [start, cols]` (m along the wall, block columns).
+// steel leaf repeats the turned fins. `cap` = plastered ring beam inside `h`, above the blocks. The grid is fixed by `grid: [start, cols]` (m along the wall, block columns).
 function nakoWall(w, z, h, M, box, add) {
   const horiz = Math.abs(w.a[1] - w.b[1]) < 1e-6;
   const s0 = horiz ? Math.min(w.a[0], w.b[0]) : Math.min(w.a[1], w.b[1]);
@@ -732,6 +683,7 @@ function nakoWall(w, z, h, M, box, add) {
   const c = horiz ? w.a[1] : w.a[0], ax = { horiz, s0, c }, t = THICK.roster;
   const rect = (a, b, tt = t) => horiz ? [s0 + a, c - tt / 2, s0 + b, c + tt / 2] : [c - tt / 2, s0 + a, c + tt / 2, s0 + b];
   const [g0, cols] = w.grid, g1 = g0 + cols * NAKO, base = M(w.baseMat || 'plasterExt'), mat = M(w.mat || 'nako');
+  if (w.cap) { h -= w.cap; box(rect(0, len), z + h, w.cap, base); }
   const plinth = w.plinth, rows = Math.round((h - plinth) / NAKO), o = (w.open || [])[0];
   box(rect(0, g0), z, h, base); box(rect(g1, len), z, h, base);                          // end posts
   if (w.beam) box(rect(0, len, 0.16), z + h, w.beam, M('black'));                         // steel beam carrying the garden roof

@@ -64,7 +64,7 @@ export function servicePlan(data) {
   mains.forEach((l, i) => {
     const [a, b] = l.pts, L = a[0] - b[0], y = ly + i * 26;
     out.push(line(60, y - 5, 110, y - 5, `stroke="${COL[l.kind]}" stroke-width="6"`));
-    out.push(text(122, y, `${l.kind === 'bekas' ? 'Air bekas' : 'Air hujan'} PVC Ø${l.d}", miring ${(100 * (a[2] - b[2]) / L).toFixed(1).replace('.', ',')}%. Dasar pipa ${cm(a[2])} cm di ujung timur, ${cm(b[2])} cm di batas tanah, dari lantai dapur ±0. ${l.kind === 'bekas' ? 'Ke saluran jalan samping.' : 'Ke sumur resapan, luapan ke saluran.'}`, { s: 14, a: 'start' }));
+    out.push(text(122, y, `${l.kind === 'bekas' ? 'Air bekas' : 'Air hujan'} PVC Ø${l.d}", miring ${(100 * (a[2] - b[2]) / L).toFixed(1).replace('.', ',')}%. Dasar pipa ${cm(a[2])} cm di ujung timur, ${cm(b[2])} cm di batas tanah, dari lantai dapur ±0. ${l.kind === 'bekas' ? 'Ke saluran jalan samping.' : 'Ke saluran jalan samping.'}`, { s: 14, a: 'start' }));
   });
   out.push(text(60, ly + 54, 'Air kloset lantai 2 tidak masuk ke dua pipa ini. Ukur dasar saluran jalan samping dulu sebelum menggali.', { s: 14, a: 'start', w: 600 }));
   return svg(1250, ly + 70, out.join(''));
