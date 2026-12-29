@@ -36,7 +36,7 @@ export function planSVG(data, level, { scale = 100 } = {}) {
   out.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${X0} ${Y0} ${W} ${H}" width="${f(W * mm)}mm" height="${f(H * mm)}mm" class="plan" font-family="Albert Sans, system-ui, sans-serif">`);
   out.push(`<defs>
     <pattern id="hatch" width="0.12" height="0.12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="0.12" stroke="#9C968B" stroke-width="0.012"/></pattern>
-    <pattern id="roster" width="0.2" height="0.2" patternUnits="userSpaceOnUse"><rect width="0.2" height="0.2" fill="#6B665E"/><rect x="0.05" y="0.05" width="0.1" height="0.1" fill="#fff"/></pattern>
+    <pattern id="roster" width="0.2" height="0.2" patternUnits="userSpaceOnUse"><rect width="0.2" height="0.2" fill="#6B665E"/><rect x="0.015" y="0.015" width="0.17" height="0.17" fill="#fff"/><path d="M0.05 0.15L0.15 0.05" stroke="#6B665E" stroke-width="0.03"/></pattern>
     <pattern id="deck" width="1" height="0.14" patternUnits="userSpaceOnUse"><rect width="1" height="0.14" fill="#E6D3B6"/><line x1="0" y1="0.135" x2="1" y2="0.135" stroke="#B89A72" stroke-width="0.01"/></pattern>
   </defs>`);
 

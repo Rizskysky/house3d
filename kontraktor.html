@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catatan Kontraktor</title>
+<meta name="description" content="Daftar isi semua catatan untuk kontraktor: gambar kerja, listrik, finishing, dan lampu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Shippori+Mincho:wght@600&display=swap">
+<style>
+/* Same paper look as docs.html and finishing.html: a plain table of contents. */
+:root { --ink: #232220; --muted: #6A665F; --line: #DEDAD2; --paper: #FBFAF7; --accent: #2F5D4A;
+  --display: "Shippori Mincho", Georgia, serif; --ui: "Albert Sans", system-ui, sans-serif; color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #E9E6DF; color: var(--ink); font: 15px/1.5 var(--ui); }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+main { max-width: 860px; margin: 0 auto; padding: 12px 10px 32px; }
+.back { display: inline-block; color: var(--accent); font-weight: 600; font-size: 13px; padding: 10px 6px; }
+.page { background: var(--paper); box-shadow: 0 1px 6px rgba(0,0,0,0.12); padding: 36px 44px 40px; }
+h1 { font-family: var(--display); font-weight: 600; font-size: 30px; line-height: 1.15; margin: 0 0 4px; }
+.lede { color: var(--muted); margin: 0; }
+section { margin-top: 32px; }
+h2 { font-family: var(--display); font-weight: 600; font-size: 21px; line-height: 1.25; margin: 0; }
+.sub { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; color: var(--muted); font-size: 13.5px; padding: 2px 0 8px; border-bottom: 1px solid var(--ink); }
+.sub a { color: var(--accent); font-weight: 600; }
+ul { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 32px; }
+li { break-inside: avoid; border-bottom: 1px solid var(--line); }
+li a { display: block; padding: 11px 0; font-weight: 500; }
+li a:hover { color: var(--accent); }
+@media (max-width: 620px) { .page { padding: 24px 18px 28px; } ul { columns: 1; } }
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="./">← Model 3D</a>
+<div class="page">
+<h1>Catatan kontraktor</h1>
+<p class="lede">Semua gambar dan catatan kerja. Pilih bagian yang dicari.</p>
+<section>
+  <h2>Gambar kerja</h2>
+  <div class="sub"><span>Denah, fasad, listrik, dan catatan teknis</span><a href="docs.html">Buka semua / cetak</a></div>
+  <ul>
+    <li><a href="docs.html#denah-lantai-1">Denah lantai 1</a></li>
+    <li><a href="docs.html#denah-lantai-2">Denah lantai 2</a></li>
+    <li><a href="docs.html#tampak-depan-detail-fasad">Tampak depan dan detail fasad</a></li>
+    <li><a href="docs.html#service-area-kanopi-pipa-buangan">Service area, kanopi, pipa buangan</a></li>
+    <li><a href="docs.html#denah-plafon-lantai-1">Denah plafon</a></li>
+    <li><a href="docs.html#denah-stopkontak-data-lantai-1">Denah stopkontak dan data</a></li>
+    <li><a href="docs.html#denah-lampu-saklar-lantai-1">Denah lampu dan saklar</a></li>
+    <li><a href="docs.html#panel-grup-listrik">Panel dan grup listrik</a></li>
+    <li><a href="docs.html#pintu-jendela">Pintu dan jendela</a></li>
+    <li><a href="docs.html#catatan-teknis">Catatan teknis</a></li>
+    <li><a href="docs.html#sketsa-taman-teras-depan">Sketsa taman dan teras depan</a></li>
+  </ul>
+</section>
+<section>
+  <h2>Finishing</h2>
+  <div class="sub"><span>Bahan, warna, ukuran, dan yang perlu dicek</span><span><a href="finishing.html">Buka semua</a> · <a href="docs/panduan-finishing-kontraktor.pdf" download>Unduh PDF</a></span></div>
+  <ul id="fin"><li><a href="finishing.html">Panduan finishing</a></li></ul>
+</section>
+<section>
+  <h2>Gambar lampu tiap ruang</h2>
+  <div class="sub"><span>Denah titik, posisi, dan gambar per ruangan</span><a href="lampu/">Buka</a></div>
+</section>
+</div>
+</main>
+<script type="module">
+// Finishing sections follow data/finishing.json, so a new section shows up here by itself.
+const F = await (await fetch('data/finishing.json', { cache: 'no-cache' })).json();
+document.getElementById('fin').replaceChildren(...F.sections.map((s) => {
+  const li = document.createElement('li'), a = document.createElement('a');
+  a.href = `finishing.html#${s.id}`; a.textContent = s.title; li.append(a); return li;
+}));
+</script>
+</body>
+</html>
