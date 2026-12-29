@@ -1,0 +1,318 @@
+{
+ "updated": "2026-12-29",
+ "rooms": {"keluarga":"Ruang keluarga","dapur":"Dapur + makan","studio":"Studio","kmtamu":"KM tamu","genkan":"Genkan","musholla":"Musholla","wudhu":"Wudhu","taman":"Taman","kamar3":"Kamar 3","kamar2":"Kamar 2","kmbersama":"KM bersama","hall":"Hall","utama":"Kamar utama","walkin":"Walk-in","kmdalam":"KM kamar utama","balkon":"Balkon + fasad"},
+ "lamps": [
+  {"no":1,"room":"dapur","x":90,"y":80},
+  {"no":2,"room":"dapur","x":200,"y":80},
+  {"no":3,"room":"dapur","x":310,"y":80},
+  {"no":4,"room":"dapur","x":420,"y":80},
+  {"no":5,"room":"keluarga","x":90,"y":325,"check":true},
+  {"no":6,"room":"keluarga","x":420,"y":325},
+  {"no":7,"room":"keluarga","x":90,"y":670},
+  {"no":8,"room":"keluarga","x":420,"y":670},
+  {"no":9,"room":"studio","x":550,"y":80},
+  {"no":10,"room":"studio","x":650,"y":80},
+  {"no":11,"room":"genkan","x":570,"y":475},
+  {"no":12,"room":"genkan","x":600,"y":625,"check":true},
+  {"no":13,"room":"kmtamu","x":550,"y":370,"led":true,"check":true},
+  {"no":14,"room":"kamar3","x":285,"y":95},
+  {"no":15,"room":"kamar3","x":285,"y":215},
+  {"no":16,"room":"kamar3","x":65,"y":215,"bed":true},
+  {"no":32,"room":"kamar3","x":65,"y":95,"bed":true},
+  {"no":17,"room":"kamar2","x":415,"y":95},
+  {"no":18,"room":"kamar2","x":415,"y":215},
+  {"no":19,"room":"kamar2","x":635,"y":215,"bed":true},
+  {"no":33,"room":"kamar2","x":635,"y":95,"bed":true},
+  {"no":20,"room":"hall","x":315,"y":325},
+  {"no":21,"room":"hall","x":435,"y":325},
+  {"no":22,"room":"utama","x":305,"y":430,"bed":true},
+  {"no":34,"room":"utama","x":60,"y":430,"bed":true},
+  {"no":23,"room":"utama","x":60,"y":655},
+  {"no":24,"room":"utama","x":305,"y":655},
+  {"no":25,"room":"walkin","x":440,"y":455},
+  {"no":26,"room":"walkin","x":440,"y":560},
+  {"no":27,"room":"walkin","x":440,"y":665},
+  {"no":28,"room":"kmbersama","x":50,"y":325,"led":true},
+  {"no":29,"room":"kmbersama","x":210,"y":325},
+  {"no":30,"room":"kmdalam","x":550,"y":625},
+  {"no":31,"room":"kmdalam","x":650,"y":625,"led":true}
+ ],
+ "sections": [
+  {
+   "id": "lampu",
+   "title": "Susunan lampu plafon",
+   "sub": "34 titik, 4000K",
+   "img": [
+    ["lampu/img/denah-lampu-lantai-1.png","Denah lampu lantai 1",1],
+    ["lampu/img/denah-lampu-lantai-2.png","Denah lampu lantai 2",1],
+    ["lampu/img/detail-kop-5-inci.png","Bentuk kop 5 inci"]
+   ],
+   "items": [
+    {"rooms":[],"t":"Jenis","v":"31 kop 5 inci + bohlam E27, dan 3 LED tertutup (2 di atas shower, 1 di KM tamu)."},
+    {"rooms":[],"t":"Warna cahaya","v":"Semua lampu dalam rumah 4000K, CRI ≥90, satu merek dan satu batch."},
+    {"rooms":["keluarga","dapur","walkin"],"t":"Bohlam","v":"12 W. Yang di ruang keluarga harus bisa diredupkan."},
+    {"rooms":["studio","genkan","kmtamu","utama","kamar2","kamar3","hall","kmbersama","kmdalam"],"t":"Bohlam","v":"8–9 W."},
+    {"rooms":["dapur"],"t":"Lampu gantung makan","v":"310 / 235 cm, segaris titik 3."},
+    {"rooms":["kmbersama","kmdalam"],"t":"Di atas shower","v":"LED tertutup min. IP44, sirkuit lewat RCBO 30 mA."},
+    {"rooms":["utama","kamar2","kamar3"],"t":"Saklar","v":"3 tombol per kamar: sisi kasur, sisi seberang, LED strip. Sisi kasur 2 arah."},
+    {"rooms":[],"t":"Status","v":"Lantai 2 sudah final. Lantai 1 masih usulan sampai ruang plafonnya diukur."},
+    {"rooms":["keluarga"],"t":"Titik 5","v":"Ada pipa KM bersama di atasnya. Ukur ruang plafon; kop butuh ±18 cm. Kalau sempit, pakai LED slim.","check":true},
+    {"rooms":["genkan"],"t":"Titik 12","v":"Ada pipa buang KM kamar utama di atasnya. Ukur ruang plafon dulu.","check":true},
+    {"rooms":["kmtamu"],"t":"Titik 13","v":"Berbagi ruang dengan saluran exhaust. Ukur dulu.","check":true},
+    {"rooms":["kamar3"],"t":"Titik 16","v":"Hanya ±8 cm dari sisi AC. Tandai posisi AC sebelum plafon dilubangi.","check":true},
+    {"rooms":["utama"],"t":"Titik 24","v":"Hanya ±8 cm dari sisi AC. Tandai posisi AC sebelum plafon dilubangi.","check":true},
+    {"rooms":[],"t":"Balok","v":"Tandai balok di semua titik lantai 1. Kalau kena, geser satu garis sekaligus.","check":true}
+   ],
+   "notes": []
+  },
+  {
+   "id": "wudhu",
+   "title": "Area wudhu",
+   "sub": "Kran 85 cm, bangku, rak",
+   "img": [
+    ["docs/img/area-wudhu.svg","Denah dan potongan, ukuran cm",1],
+    ["docs/img/wudhu-siang.jpg","Area wudhu, siang"],
+    ["docs/img/finishing/wudhu-dekat.jpg","Kran, batu pijakan, dan bangku"],
+    ["docs/img/wudhu-malam.jpg","Area wudhu, malam"]
+   ],
+   "items": [
+    {"rooms":["wudhu"],"t":"Kran","v":"1 titik di dinding musholla. Tinggi 85 cm, as ±37 cm dari dinding sisi jalan, ujung kran 16 cm dari dinding. Gunmetal atau hitam doff."},
+    {"rooms":["wudhu"],"t":"Bangku","v":"71 × 30 cm, tinggi 40 cm, muka bangku 61 cm dari dinding kran. Dudukan 4 bilah WPC."},
+    {"rooms":["wudhu"],"t":"Batu pijakan","v":"Andesit bakar 42 × 23 cm, tinggi 25 cm di depan dan 21 cm di sisi dinding."},
+    {"rooms":["wudhu"],"t":"Dinding basah","v":"0–120 cm granit matt 60 × 120 abu muda, mendatar 2 baris. Di atasnya kamprot abu, permukaannya rata."},
+    {"rooms":["wudhu"],"t":"Lantai","v":"dCalavera Noce 60 × 15. Pos wudhu miring 2% ke drain, jalur pintu miring 1%."},
+    {"rooms":["wudhu"],"t":"Drain","v":"±70 × 7 cm menempel dinding kran, hitam atau gunmetal. Air ke sumur resapan."},
+    {"rooms":["wudhu"],"t":"Rak jati","v":"50 × 12 cm, tinggi 130 cm, 2 pasak handuk, LED 3000K IP65 di bawahnya."},
+    {"rooms":["wudhu"],"t":"Titian depan P11","v":"WPC 78 × 40 × 5,5 cm, bisa diangkat."},
+    {"rooms":["wudhu"],"t":"Kran selang taman","v":"Tinggi 50 cm, di balik bangku sisi taman."},
+    {"rooms":["wudhu"],"t":"Pipa kran","v":"Pindah ke dinding musholla sebelum plester.","check":true},
+    {"rooms":["wudhu","musholla"],"t":"Stopkontak musholla","v":"Pindah ke bawah saklar S9. Posisi lama persis di balik pipa kran.","check":true},
+    {"rooms":["wudhu"],"t":"Waterproofing","v":"Lantai + dinding 120 cm, sampai ke balik bangku. Rendam 24 jam.","check":true},
+    {"rooms":["wudhu"],"t":"Ukur ulang","v":"Lebar 71 cm dan dalam 91 cm setelah plester.","check":true}
+   ],
+   "notes": [
+    {"topic":"Area wudhu"}
+   ]
+  },
+  {
+   "id": "km",
+   "title": "Shower & aksesoris kamar mandi",
+   "sub": "3 kamar mandi",
+   "img": [
+    ["docs/img/km-bersama-aksesoris.jpg","KM bersama, chrome",1],
+    ["docs/img/km-dalam-aksesoris.jpg","KM kamar utama (KM dalam), hitam doff",1]
+   ],
+   "items": [
+    {"rooms":["kmbersama"],"t":"Warna fixture","v":"Chrome, rak jati."},
+    {"rooms":["kmbersama"],"t":"Shower","v":"Onda RS RENEW. Usulan mixer 90 cm, as tiang di tengah (±42,5 cm dari dinding niche)."},
+    {"rooms":["kmbersama"],"t":"Rel handuk","v":"60 cm, tinggi 135, dinding seberang kloset."},
+    {"rooms":["kmbersama"],"t":"Kait baju","v":"Tinggi 165, sisi dalam daun pintu P8."},
+    {"rooms":["kmbersama"],"t":"Rak jati","v":"45 × 12 cm, tinggi 120, di atas kloset."},
+    {"rooms":["kmbersama"],"t":"Ring handuk tangan","v":"Tinggi 125, samping wastafel. Jangan menutup stopkontak."},
+    {"rooms":["kmdalam"],"t":"Warna fixture","v":"Hitam doff, rak jati."},
+    {"rooms":["kmdalam"],"t":"Shower","v":"Zanru ZN652MPRI hitam doff. Mixer 105 cm, inlet 37,5 dan 52,5 cm dari dinding niche."},
+    {"rooms":["kmdalam"],"t":"Rak handuk putar","v":"Lengan ±35 cm, tinggi 140, dinding sisi kloset."},
+    {"rooms":["kmdalam"],"t":"Kait ganda","v":"Tinggi 140, dan 105 untuk anak, di sebelah kaca. Jangan pasang di daun P10."},
+    {"rooms":["kmdalam"],"t":"Rak jati","v":"60 × 12 cm, tinggi 120, di atas kloset."},
+    {"rooms":["kmbersama","kmdalam"],"t":"Pegangan","v":"60 cm, tinggi 80, di bawah niche."},
+    {"rooms":["kmbersama","kmdalam"],"t":"Wiper kaca","v":"Tinggi 110, dinding niche."},
+    {"rooms":["kmbersama","kmdalam"],"t":"Niche sabun","v":"60 × 30 cm, dalam 8 cm, bawah 90 cm dari lantai, LED IP67."},
+    {"rooms":["kmbersama","kmdalam"],"t":"Kaca shower","v":"70 × 200 cm, utuh tanpa coakan."},
+    {"rooms":["kmtamu"],"t":"Aksesoris","v":"Hitam doff: ring handuk tangan dan 1 kait dekat wastafel, sikat kloset gantung."},
+    {"rooms":["kmbersama","kmdalam","kmtamu"],"t":"Bidet","v":"Menyatu di dudukan kloset. Tanpa jet shower dan tempat tisu. Satu stop kran rendah per kloset."},
+    {"rooms":["kmbersama","kmdalam","kmtamu"],"t":"Sikat kloset","v":"Gantung, 10 cm di atas lantai."},
+    {"rooms":["kmbersama"],"t":"Keset","v":"40 × 55 cm, anti-slip."},
+    {"rooms":["kmdalam"],"t":"Keset","v":"46 × 54 cm, tebal maks. 1 cm supaya lolos di bawah pintu."},
+    {"rooms":["kmbersama"],"t":"Kursi mandi","v":"Lepas, disimpan di bawah wastafel."},
+    {"rooms":["kmbersama"],"t":"Pipa shower Onda","v":"Jangan ditanam sebelum mixer Onda diukur.","check":true},
+    {"rooms":["kmbersama","kmdalam"],"t":"Dinding aksesoris","v":"Bata merah atau cor di titik pegangan, rel, dan rak putar. Bukan hebel.","check":true},
+    {"rooms":["kmbersama","kmdalam","kmtamu"],"t":"Kloset","v":"Panjang maks. 65 cm. Cocokkan jarak as buang sebelum pipa ditanam.","check":true},
+    {"rooms":["kmdalam"],"t":"Water heater","v":"Posisi belum final, dinding utara terpakai daun pintu.","check":true}
+   ],
+   "notes": [
+    {"topic":"Kamar mandi & pintu","skip":["Walk-in:","Lemari sepatu","Semua pintu engsel"]}
+   ]
+  },
+  {
+   "id": "lantai",
+   "title": "Lantai & keramik dinding",
+   "sub": "Granit, pola, nat",
+   "img": [
+    ["docs/img/finishing/ruang-keluarga.jpg","Lantai ruang keluarga dan dapur"]
+   ],
+   "items": [
+    {"rooms":["keluarga","dapur","studio","musholla","genkan","kamar2","kamar3","utama","walkin","hall"],"t":"Lantai ruang kering","v":"Roman dSaumlaki Beige 90 × 15 (GT912245R), searah sisi panjang ruang. Sambungan geser acak 18–30 cm, nat maks. 2 mm beige."},
+    {"rooms":["genkan","wudhu"],"t":"Lantai genkan + wudhu","v":"Roman dCalavera Noce 60 × 15 (GT615502R), satu batch."},
+    {"rooms":["kmbersama","kmdalam","kmtamu"],"t":"Lantai KM","v":"Niro Troy Ajax 60 × 60 (GGOY05), urat searah sisi panjang, nat epoxy taupe. Menerus sampai shower, tanpa ambang."},
+    {"rooms":["kmbersama","kmdalam"],"t":"Dinding KM","v":"Roman dDayton Bone 60 × 60 (GT602135R). Area shower penuh 240 cm, area kering 150 cm."},
+    {"rooms":["kmtamu"],"t":"Dinding KM","v":"Roman dDayton Bone 60 × 60 (GT602135R), tinggi 150 cm."},
+    {"rooms":["balkon"],"t":"Lantai balkon","v":"Roman dLumber Beige 60 × 15 (GT615531R)."},
+    {"rooms":["keluarga","dapur","studio","genkan","kamar2","kamar3","utama","walkin","hall"],"t":"Plint","v":"Dari potongan granit yang sama, tinggi 7–8 cm. Di dapur ditanam rata dinding."},
+    {"rooms":["kmbersama","kmdalam","kmtamu"],"t":"List tepi keramik","v":"Aluminium hitam doff di tepi atas 150 cm dan di garis kaca."},
+    {"rooms":[],"t":"Pesan (sudah termasuk cadangan)","v":"dSaumlaki ±97 m². Troy Ajax 6 box. dDayton Bone ±35 m². dCalavera Noce ±6 m². dLumber Beige ±4 m². Granit abu wudhu 3 dus."},
+    {"rooms":[],"t":"Batch","v":"Semua dus satu kode shade. Campur keping dari beberapa dus sebelum dipasang.","check":true},
+    {"rooms":["kmbersama","kmdalam"],"t":"Waterproofing KM","v":"Seluruh lantai naik 30 cm, dinding shower sampai plafon termasuk niche. Sebelum keramik.","check":true}
+   ],
+   "notes": [
+    {"topic":"Lantai & cat","only":["Lantai semua ruang","Kamar mandi (3 KM)","Genkan dan wudhu","Plint"]}
+   ]
+  },
+  {
+   "id": "cat",
+   "title": "Cat & wall panel",
+   "sub": "Century White, Nostalgic Whisper",
+   "img": [
+    ["docs/img/finishing/sofa.jpg","Ruang keluarga, Nostalgic Whisper"]
+   ],
+   "swatches": [
+    ["#F1EDE2","Century White 11364"],
+    ["#E8DECB","Nostalgic Whisper 11363"]
+   ],
+   "items": [
+    {"rooms":[],"t":"Cat","v":"Jotun Majestic True Beauty Matt, 1 lapis primer + 2 lapis warna."},
+    {"rooms":["keluarga","dapur","utama"],"t":"Dinding","v":"Nostalgic Whisper 11363. Plafon Century White."},
+    {"rooms":["studio","musholla","genkan","kamar2","kamar3","walkin","hall"],"t":"Dinding","v":"Century White 11364."},
+    {"rooms":["studio","genkan","kamar2","kamar3","walkin","hall"],"t":"Plafon","v":"Century White 11364."},
+    {"rooms":[],"t":"Batas warna","v":"Ganti warna hanya di sudut dalam atau di bukaan, garis lurus pakai lakban."},
+    {"rooms":["kmbersama","kmdalam"],"t":"Wall panel","v":"WPC fluted kayu terang matt, dari 150 cm sampai plafon 240 cm. Tidak dipasang di dalam shower."},
+    {"rooms":["kmtamu"],"t":"Wall panel","v":"WPC fluted kayu terang matt, dari 150 cm sampai plafon 220 cm."},
+    {"rooms":[],"t":"Kebutuhan cat","v":"Nostalgic Whisper 1 pail 20 L. Century White 3 pail 20 L + 3 galon 2,5 L. Majestic Primer 2 pail + 3 galon."},
+    {"rooms":[],"t":"Papan sampel","v":"Cek dua warna di samping granit lantai, siang dan di bawah lampu 4000K, sebelum beli semua.","check":true}
+   ],
+   "notes": [
+    {"topic":"Lantai & cat","only":["Cat interior","Wall panel KM"]}
+   ]
+  },
+  {
+   "id": "plafon",
+   "title": "Plafon & LED",
+   "sub": "Drop ceiling, celah LED",
+   "img": [
+    ["lampu/img/kamar-utama-dari-pintu.jpg","Drop ceiling kamar utama"],
+    ["lampu/img/kamar-2-samping-bawah.jpg","Celah LED Kamar 2"]
+   ],
+   "items": [
+    {"rooms":["keluarga"],"t":"Drop ceiling","v":"Pinggiran 50 cm di 280 cm, tengah naik ke 295 cm, LED strip tersembunyi + dimmer."},
+    {"rooms":["utama"],"t":"Drop ceiling","v":"Pinggiran di 280 cm: 65 cm di sisi gorden, 50 cm di sisi lain. Tengah 300 cm, LED strip + dimmer."},
+    {"rooms":["kamar2","kamar3"],"t":"Celah LED","v":"15 × 10 cm di atas kepala kasur, saklar sendiri + dimmer. Plafon datar 280 cm."},
+    {"rooms":["dapur","studio","genkan","walkin","hall"],"t":"Plafon","v":"Gipsum datar 280 cm."},
+    {"rooms":["kmbersama","kmdalam"],"t":"Plafon","v":"PVC/GRC 240 cm, garis LED IP65 tepat di atas garis kaca."},
+    {"rooms":["kmtamu"],"t":"Plafon","v":"PVC/GRC 220 cm."},
+    {"rooms":["musholla"],"t":"Plafon","v":"Dak beton ekspos, lampu tempel."},
+    {"rooms":["keluarga"],"t":"Coakan gorden","v":"Dinding barat 4,0 m, lebar ±20 cm, dengan rangka penguat. Sebelum plafon ditutup.","check":true},
+    {"rooms":["utama"],"t":"Coakan gorden","v":"Bentuk L, dinding barat + selatan, lebar ±20 cm, dengan rangka penguat. Sebelum plafon ditutup.","check":true}
+   ],
+   "notes": [
+    {"topic":"Plafon & LED","skip":["Titik lampu final","Lampu interior (diputuskan"]}
+   ]
+  },
+  {
+   "id": "dapur",
+   "title": "Dapur & top table",
+   "sub": "Sintered stone 60 cm",
+   "img": [
+    ["docs/img/finishing/dapur.jpg","Kompor, sink, dan top table"]
+   ],
+   "items": [
+    {"rooms":["dapur"],"t":"Top table","v":"Sintered stone 12 mm, dalam 60 cm, rata muka pintu kabinet. 2 slab 120 × 240, sambungan di pojok."},
+    {"rooms":["dapur"],"t":"Kabinet","v":"Rapat dinding tanpa celah belakang, tinggi meja 88 cm, HPL oak terang."},
+    {"rooms":["dapur"],"t":"Lubang sink","v":"788 × 488 mm (Franke Bell BCX-610-81), modul kabinet min. 90 cm."},
+    {"rooms":["dapur"],"t":"Lubang kompor","v":"680 × 380 mm (Rinnai RB-72G), di tengah jendela J1."},
+    {"rooms":["dapur"],"t":"Backsplash","v":"Sampai ambang J1."},
+    {"rooms":["dapur"],"t":"Exhaust","v":"Lubang di atas lintel J1 disiapkan sebelum plester. Buang ke bagian service area yang terbuka.","check":true},
+    {"rooms":["dapur"],"t":"Ukur J1","v":"P5 ke J1, J1 ke kolom, kolom ke dinding studio, dan tinggi ambang.","check":true}
+   ],
+   "notes": [
+    {"topic":"Dapur","skip":["Meja makan di tengah"]}
+   ]
+  },
+  {
+   "id": "tv",
+   "title": "Dinding TV & pintu P4",
+   "sub": "Kisi jati, pintu tersamar",
+   "img": [
+    ["docs/img/finishing/dinding-tv.jpg","Kisi jati dan TV, dari sofa"]
+   ],
+   "items": [
+    {"rooms":["keluarga"],"t":"Kisi jati","v":"±2,3 m menerus dari sisi dapur P4 sampai P2, tinggi 270 cm."},
+    {"rooms":["keluarga","kmtamu"],"t":"Pintu P4","v":"Dilapis kisi yang sama. Engsel tanam 3D di sisi dapur, celah sisi kunci 3–5 mm."},
+    {"rooms":["keluarga"],"t":"TV","v":"Bawah TV ±80 cm, tengah layar ±115 cm. Rak gantung ±145 cm."},
+    {"rooms":["keluarga"],"t":"Penguat + pipa kabel","v":"Multipleks atau besi di belakang kisi, dipasang sebelum kisi.","check":true}
+   ],
+   "notes": [
+    {"topic":"Dinding TV"}
+   ]
+  },
+  {
+   "id": "jendela",
+   "title": "Pintu, jendela & gorden",
+   "sub": "Jungkit atas, rel, blind",
+   "img": [],
+   "items": [
+    {"rooms":["kamar2","kamar3"],"t":"J5, J7","v":"140 × 130 cm, ambang 90 cm. Jungkit atas, kaca mati laminated 6,38 mm di bawah."},
+    {"rooms":["kamar2","kamar3","utama"],"t":"Kusen","v":"Aluminium hitam doff, sekat mendatar di 175 cm, bukaan maks. 10 cm."},
+    {"rooms":["keluarga"],"t":"J13","v":"40 cm, setinggi pintu P1 (220 cm). Satu kaca mati laminated."},
+    {"rooms":["keluarga"],"t":"Gorden","v":"Rel ganda S-fold 4,0 m lurus, vitrase + dimout, plafon sampai lantai."},
+    {"rooms":["utama"],"t":"Gorden","v":"Rel ganda S-fold 6,1 m bentuk L (J10 + PG3), vitrase + blackout, plafon sampai lantai."},
+    {"rooms":["studio"],"t":"Roller blind J2","v":"140 × 135 cm, sunscreen + blackout."},
+    {"rooms":["kamar2"],"t":"Roller blind J5","v":"160 × 140 cm, sunscreen + blackout, rantai di sisi meja."},
+    {"rooms":["kamar3"],"t":"Roller blind J7 dan J8","v":"J7 160 × 145 cm, J8 170 × 140 cm, sunscreen + blackout."},
+    {"rooms":["keluarga"],"t":"Roller blind J13","v":"60 × 230 cm sampai lantai. Bracket dipasang sebelum plafon ditutup."},
+    {"rooms":[],"t":"Rantai blind","v":"Wajib pakai pengunci rantai yang disekrup ke dinding."},
+    {"rooms":[],"t":"Ukuran akhir","v":"Kusen diukur dari bukaan jadi, gorden diukur setelah plafon selesai.","check":true}
+   ],
+   "notes": [
+    {"topic":"Kamar","only":["J5 kamar 2","Jendela kamar lantai 2","Kenapa membuka","Spesifikasi daun","Kaca:"]},
+    {"topic":"Pintu taman PL1"},
+    {"topic":"Jendela depan J13","skip":["Unit luar AC","Carport direncanakan"]},
+    {"topic":"Kamar mandi & pintu","only":["Semua pintu engsel"]}
+   ]
+  },
+  {
+   "id": "lemari",
+   "title": "Lemari & meja custom",
+   "sub": "Sampai plafon",
+   "img": [
+    ["docs/img/finishing/kamar-2.jpg","Kamar 2: dua meja belajar dan lemari"]
+   ],
+   "items": [
+    {"rooms":["kamar2"],"t":"Lemari + meja 2","v":"Unit 150 × 55 cm sampai plafon: kiri lemari 75 cm, kanan meja 75 cm (tinggi 72) + rak + lemari gantung."},
+    {"rooms":["kamar2"],"t":"Meja 1","v":"75 × 50 cm di dinding selatan, rak buku 65 × 25 × 70 cm di atasnya."},
+    {"rooms":["kamar3"],"t":"Lemari","v":"120 × 55 cm sampai plafon, 3 pintu @40 cm, pintu atas mulai 195 cm."},
+    {"rooms":["walkin"],"t":"Rak gantung","v":"Panjang 160 cm, berhenti 30 cm sebelum bukaan B1."},
+    {"rooms":["walkin"],"t":"Lemari linen","v":"Sampai plafon 280 cm, pintu geser atau lipat."},
+    {"rooms":["genkan"],"t":"Lemari sepatu P12","v":"Pintu lipat 2 daun @40 cm, membuka ke dalam."},
+    {"rooms":["kamar2","kamar3"],"t":"Pemasangan","v":"Celah punggung ±4 cm dari dinding luar, baut ke dinding. Ukur setelah plafon jadi.","check":true}
+   ],
+   "notes": [
+    {"topic":"Kamar","only":["Kamar 2 dan 3: kasur","Kamar 3 (25 Des)","Kamar 2 (kamar anak","Kamar utama: jalur"]},
+    {"topic":"Kamar mandi & pintu","only":["Walk-in:","Lemari sepatu"]}
+   ]
+  },
+  {
+   "id": "luar",
+   "title": "Taman & fasad",
+   "sub": "Kamprot, deck, kisi besi",
+   "img": [
+    ["docs/img/sketsa-taman.svg","Denah taman dan teras depan",1],
+    ["docs/img/finishing/taman.jpg","Taman kering dari ruang keluarga"],
+    ["docs/img/all-depan.jpg","Tampak depan"]
+   ],
+   "items": [
+    {"rooms":["taman"],"t":"Dinding dalam","v":"Kamprot abu semen tanpa cat + water repellent. Dinding rumah di sekitar PL1 tetap off-white licin."},
+    {"rooms":["taman"],"t":"Deck WPC","v":"Lebar ±130 cm, coakan pohon 30 × 100 cm dibuat dari awal."},
+    {"rooms":["taman"],"t":"Koral","v":"Granit abu muda 3–6 mm, tebal 6 cm, di atas geotekstil. Tidak dicor."},
+    {"rooms":["taman"],"t":"Lingkaran cahaya","v":"Ø110 cm, pusat 160 cm, satu as dengan pohon dan pintu PL1."},
+    {"rooms":["balkon"],"t":"Kisi besi","v":"14 batang hollow 40 × 60 mm hitam doff, celah 9,3 cm, setengah balkon."},
+    {"rooms":["balkon"],"t":"Dinding depan lantai 2","v":"Polos tanpa tali air, acian halus rata sampai puncak atap."},
+    {"rooms":["taman"],"t":"Conduit lampu","v":"LED lingkaran + 4 lampu sorot ditanam sebelum plester.","check":true},
+    {"rooms":["taman"],"t":"Contoh kamprot","v":"Buat 1 × 1 m di samping roster, tunggu kering, setujui dulu.","check":true}
+   ],
+   "notes": [
+    {"topic":"Taman & privasi"},
+    {"topic":"Teras depan"},
+    {"topic":"Fasad depan"}
+   ]
+  }
+ ]
+}

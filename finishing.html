@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panduan Finishing Kontraktor</title>
+<meta name="description" content="Semua finishing rumah dalam satu halaman: lampu, wudhu, kamar mandi, lantai, cat, plafon, dapur, pintu, jendela, lemari, dan taman.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Shippori+Mincho:wght@600&display=swap">
+<style>
+/* Same paper look as docs.html. On screen every section folds; on paper everything is open, one section per sheet. */
+:root { --ink: #232220; --muted: #6A665F; --line: #DEDAD2; --paper: #FBFAF7; --accent: #2F5D4A; --chip: #EEEBE5; --warn: #8A4B16; --warnbg: #F6EBDD;
+  --display: "Shippori Mincho", Georgia, serif; --ui: "Albert Sans", system-ui, sans-serif; color-scheme: light; }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 70px; }
+html, body { margin: 0; background: #E9E6DF; color: var(--ink); font-family: var(--ui); font-size: 15px; line-height: 1.5; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.toolbar { position: sticky; top: 0; z-index: 2; display: flex; gap: 8px; justify-content: center; padding: 10px 16px; background: rgba(233, 230, 223, 0.95); }
+.toolbar a, .toolbar button { font: 600 13px/1.4 var(--ui); border-radius: 8px; padding: 10px 14px; border: 1px solid var(--accent); text-decoration: none; color: var(--accent); background: transparent; white-space: nowrap; }
+.toolbar .main { background: var(--accent); color: #fff; }
+.page { width: 210mm; margin: 10px auto; background: var(--paper); box-shadow: 0 1px 6px rgba(0,0,0,0.12); }
+.cover { padding: 12mm 14mm 9mm; margin-top: 12px; }
+h1 { font-family: var(--display); font-weight: 600; font-size: 30px; line-height: 1.15; margin: 0 0 4px; text-wrap: balance; }
+.lede { color: var(--muted); margin: 0 0 16px; }
+#q { width: 100%; min-height: 46px; border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 0 14px; font-size: 16px; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.bar button { min-height: 42px; border-radius: 8px; border: 1px solid var(--line); background: none; padding: 0 14px; font-weight: 500; font-size: 14px; }
+.bar button[aria-pressed=true] { background: var(--chip); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+#all { margin-left: auto; color: var(--accent); border-color: transparent; font-weight: 600; }
+summary { cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+.sec > summary { display: flex; align-items: center; gap: 12px; padding: 13px 14mm; min-height: 66px; }
+.sec > summary::after, .sub > summary::after { content: ""; flex: none; width: 9px; height: 9px; border: solid var(--accent); border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-2px, -2px); }
+.sec[open] > summary::after, .sub[open] > summary::after { transform: rotate(-135deg) translate(-2px, -2px); }
+.sec > summary > span:first-child { flex: 1; min-width: 0; }
+.sec h2 { font-family: var(--display); font-weight: 600; font-size: 20px; line-height: 1.25; margin: 0; }
+.sec small { color: var(--muted); font-size: 13px; }
+.n { background: var(--warnbg); color: var(--warn); font-size: 12px; font-weight: 600; border-radius: 6px; padding: 3px 8px; white-space: nowrap; }
+.body { padding: 0 14mm 10mm; }
+.act { display: flex; flex-wrap: wrap; gap: 8px; border-top: 1px solid var(--line); padding: 10px 0 14px; }
+.act button, .act a, dialog a, dialog button { font: 600 13px/1.4 var(--ui); border: 1px solid var(--line); border-radius: 8px; background: none; padding: 9px 13px; color: var(--accent); text-decoration: none; }
+.pics { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+.pics button { border: 0; background: none; padding: 0; text-align: left; font-size: 12.5px; color: var(--muted); }
+.pics img { display: block; width: 100%; height: 215px; object-fit: contain; background: var(--chip); border-radius: 6px; margin-bottom: 4px; }
+.pics img[src$=".jpg"] { object-fit: cover; }
+.pics .full { grid-column: 1 / -1; }
+.pics .full img { height: auto; max-height: 640px; object-fit: contain; background: none; }
+.sw { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 14px; font-size: 13px; }
+.sw i { display: inline-block; width: 22px; height: 22px; border-radius: 4px; border: 1px solid #A9A398; vertical-align: middle; margin-right: 7px; }
+.cek { background: var(--warnbg); border-radius: 8px; padding: 11px 14px; margin-bottom: 14px; }
+.cek h3 { font-size: 14px; margin: 0 0 4px; color: var(--warn); }
+.cek ul, .notes ul { margin: 0; padding-left: 18px; }
+.cek li { margin: 3px 0; }
+.sub .act { border: 0; padding: 0 0 4px; }
+dl { margin: 0; }
+dl div { display: grid; grid-template-columns: 200px 1fr; gap: 14px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+dt { font-weight: 600; } dt i { display: block; font-style: normal; font-weight: 400; font-size: 12.5px; color: var(--muted); }
+dd { margin: 0; }
+.sub { margin-top: 12px; }
+.sub > summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 46px; padding: 8px 12px; background: var(--chip); border-radius: 8px; font-weight: 600; font-size: 14px; }
+.sub > div { padding: 10px 0 0; }
+.wide { overflow-x: auto; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 13px; }
+caption { text-align: left; font-weight: 600; padding-bottom: 4px; }
+th, td { text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 12px; color: var(--muted); font-weight: 600; }
+td.r, th.r { text-align: right; white-space: nowrap; }
+td.nw { white-space: nowrap; }
+td.code { font-weight: 600; color: var(--accent); }
+.notes h3 { font-size: 14px; margin: 10px 0 2px; }
+.notes li { margin: 5px 0; font-size: 14px; }
+#none { text-align: center; padding: 26px; }
+.cari .pics, .cari .sw,
+.fokus .body > :not(.cek):not(.act) { display: none; }
+dialog { border: 0; border-radius: 10px; padding: 12px; background: var(--paper); max-width: 96vw; max-height: 96vh; }
+dialog::backdrop { background: rgba(35,34,32,0.72); }
+dialog img { display: block; max-width: calc(96vw - 24px); max-height: calc(96vh - 110px); margin: auto; background: #fff; }
+dialog p { margin: 8px 0; }
+dialog div { display: flex; gap: 8px; }
+#toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: var(--ink); color: #fff; border-radius: 8px; padding: 10px 16px; z-index: 5; max-width: 90vw; }
+@media screen and (max-width: 820px) {
+  .page { width: auto; margin: 8px 10px; }
+  .toolbar { position: static; flex-wrap: wrap; padding: 10px 10px 2px; gap: 6px; }
+  .toolbar a, .toolbar button { flex: 1 1 auto; text-align: center; }
+  html { scroll-padding-top: 10px; }
+  .cover { padding: 20px 16px; } .sec > summary { padding: 12px 16px; } .body { padding: 0 16px 20px; }
+  dl div { grid-template-columns: 1fr; gap: 1px; }
+  .two { grid-template-columns: 1fr; }
+}
+@media screen and (max-width: 520px) { .pics { grid-template-columns: 1fr; } }
+@page { size: A4; margin: 13mm 14mm; }
+@media print {
+  html, body { background: #fff; font-size: 11.5px; line-height: 1.42; }
+  .toolbar, .act, .cover input, .bar, #toast, dialog, #none, .sec > summary::after, .sub > summary::after { display: none !important; }
+  .page { width: auto; margin: 0; box-shadow: none; background: none; }
+  .cover { padding: 0 0 6mm; } .sec > summary { padding: 0 0 6px; min-height: 0; border-bottom: 1px solid var(--line); margin-bottom: 10px; } .body { padding: 0; }
+  .sec + .sec { break-before: page; }
+  .one .page { display: none !important; } .one .sec.target { display: block !important; break-before: auto; }
+  .pics img { height: 52mm; } .pics .full img { height: auto; max-height: 172mm; }
+  .sub > summary { min-height: 0; background: none; padding: 0; font-size: 13px; break-after: avoid; }
+  .notes li, td, th { font-size: 10.5px; } td, th { padding: 2.5px 6px; } .two td { padding: 0.5px 6px; } h3 { break-after: avoid; }
+  dl div, li, tr, .pics button, .cek { break-inside: avoid; }
+  dl div { padding: 5px 0; grid-template-columns: 46mm 1fr; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+<nav class="toolbar"><a href="./">← Model 3D</a><a href="docs.html">Dokumen kontraktor</a><button type="button" id="copyall">Salin semua</button><a href="docs/panduan-finishing-kontraktor.pdf" download>Unduh PDF</a><button type="button" class="main" id="print">Cetak</button></nav>
+<main>
+<header class="page cover">
+<h1>Panduan finishing kontraktor</h1>
+<p class="lede" id="lede">Memuat isi…</p>
+<input id="q" type="search" placeholder="Cari: kran, nat, titik 5, KM bersama" aria-label="Cari di panduan">
+<div class="bar"><button type="button" id="semua" aria-pressed="true">Semua</button><button type="button" id="cek" aria-pressed="false">Cek dulu</button><button type="button" id="all">Buka semua</button></div>
+</header>
+<div id="list"></div>
+<p class="page" id="none" hidden>Tidak ketemu. Coba kata lain.</p>
+</main>
+<dialog id="big" aria-label="Gambar"><img alt=""><p></p><div><a download>Unduh gambar</a><button type="button">Tutup</button></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script type="module">
+// Content: data/finishing.json. Full notes and the door/window table come live from data/house.json.
+const v = `?v=${Date.now()}`;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const load = (f) => fetch(f + v).then((r) => { if (!r.ok) throw new Error(f); return r.json(); });
+try {
+const [F, H, { openingSchedule }] = await Promise.all([load('data/finishing.json'), load('data/house.json'), import(`./src/plan.js${v}`)]);
+const room = (r) => r.map((k) => F.rooms[k]).join(', ');
+const cm = (m) => Math.round(m * 100);
+const starts = (i, list) => list.some((p) => i.startsWith(p));
+const notesOf = (s) => s.notes.map(({ topic, only, skip }) => {
+  const n = H.notes.find((x) => x.topic === topic) || H.notes.find((x) => x.topic.startsWith(topic));
+  return n && { topic: n.topic, items: n.items.filter((i) => (!only || starts(i, only)) && !(skip && starts(i, skip))) };
+}).filter(Boolean);
+const doors = openingSchedule(H);
+const FLOORS = [['Lantai 1', F.lamps.filter((l) => l.no <= 13)], ['Lantai 2', F.lamps.filter((l) => l.no > 13)]];
+
+const lampTable = ([name, rows]) => `<table><caption>${name}</caption><thead><tr><th>No</th><th>Ruang</th><th class="r">Dari barat</th><th class="r">Dari belakang</th></tr></thead><tbody>${rows.map((l) =>
+  `<tr data-t="titik ${l.no} "><td class="code">${l.no}</td><td>${esc(F.rooms[l.room])}${l.led ? ' (LED)' : ''}</td><td class="r">${l.x}</td><td class="r">${l.y}</td></tr>`).join('')}</tbody></table>`;
+const doorTable = `<table><thead><tr><th>Kode</th><th>Jenis</th><th>Lantai</th><th class="r">L × T (cm)</th><th class="r">Ambang</th><th>Keterangan</th></tr></thead><tbody>${doors.map((d) =>
+  `<tr><td class="code">${esc(d.code)}</td><td>${esc(d.kind)}</td><td class="nw">${esc(d.level)}</td><td class="r">${cm(d.w)} × ${cm(d.h)}</td><td class="r">${d.sill ? cm(d.sill) : '–'}</td><td>${esc(d.note)}</td></tr>`).join('')}</tbody></table>`;
+const sub = (title, html) => `<details class="sub"><summary>${title}</summary><div>${html}</div></details>`;
+const html = (s) => {
+  const cek = s.items.filter((i) => i.check), rest = s.items.filter((i) => !i.check), notes = notesOf(s);
+  return `<details class="page sec" id="${s.id}"><summary><span><h2>${esc(s.title)}</h2><small>${esc(s.sub)}</small></span>${cek.length ? `<span class="n">${cek.length} cek</span>` : ''}</summary><div class="body">
+<div class="act"><button type="button" data-copy="${s.id}">Salin teks</button><button type="button" data-print="${s.id}">Cetak bagian ini</button>${s.id === 'lampu' ? '<a href="lampu/">Gambar tiap ruang + prompt</a>' : ''}</div>
+${s.img.length ? `<div class="pics">${s.img.map(([f, c, wide]) => `<button type="button"${wide ? ' class="full"' : ''} data-big="${f}" data-cap="${esc(c)}"><img src="${f}" alt="${esc(c)}" loading="lazy">${esc(c)}</button>`).join('')}</div>` : ''}
+${s.swatches ? `<div class="sw">${s.swatches.map(([c, n]) => `<span><i style="background:${esc(c)}"></i>${esc(n)}</span>`).join('')}</div>` : ''}
+${cek.length ? `<div class="cek"><h3>Cek dulu di lapangan</h3><ul>${cek.map((i) => `<li data-t="${esc(room(i.rooms))} "><b>${esc(i.t)}.</b> ${esc(i.v)}</li>`).join('')}</ul></div>` : ''}
+<dl>${rest.map((i) => `<div><dt>${esc(i.t)}${i.rooms.length ? `<i>${esc(room(i.rooms))}</i>` : ''}</dt><dd>${esc(i.v)}</dd></div>`).join('')}</dl>
+${s.id === 'lampu' ? sub('Posisi 34 titik, dalam cm', `<div class="two">${FLOORS.map(lampTable).join('')}</div>`) : ''}
+${s.id === 'jendela' ? sub('Daftar semua pintu dan jendela', `<div class="wide">${doorTable}</div>`) : ''}
+${notes.length ? sub('Catatan lengkap', `<div class="act"><button type="button" data-notes="${s.id}">Salin catatan</button></div><div class="notes">${notes.map((n) => `<h3>${esc(n.topic)}</h3><ul>${n.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`).join('')}</div>`) : ''}
+</div></details>`;
+};
+$('list').innerHTML = F.sections.map((s) => html(s)).join('');
+const tgl = new Date(F.updated + 'T00:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+$('lede').textContent = `${F.sections.length} bagian, ukuran dalam cm. Diperbarui ${tgl}.`;
+const secs = [...document.querySelectorAll('.sec')];
+
+// Plain text for WhatsApp
+const notesText = (s) => notesOf(s).flatMap((n) => [`*Catatan: ${n.topic}*`, ...n.items.map((i) => `- ${i}`), '']).join('\n').trim();
+const text = (s, full) => {
+  const line = (i) => `- ${i.t}${i.rooms.length ? ` (${room(i.rooms)})` : ''}: ${i.v}`;
+  const cek = s.items.filter((i) => i.check);
+  return [`*${s.title}*`, ...s.items.filter((i) => !i.check).map(line), ...(cek.length ? ['', '*Cek dulu di lapangan*', ...cek.map(line)] : []),
+    ...(s.id === 'lampu' ? FLOORS.flatMap(([n, r]) => ['', `*Titik lampu ${n}* (cm dari barat / dari belakang)`, ...r.map((l) => `${l.no}. ${F.rooms[l.room]}${l.led ? ' (LED)' : ''}: ${l.x} / ${l.y}`)]) : []),
+    ...(s.id === 'jendela' ? ['', '*Daftar pintu dan jendela* (lebar × tinggi, cm)', ...doors.map((d) => `${d.code} ${d.kind}, ${d.level}: ${cm(d.w)} × ${cm(d.h)}${d.sill ? `, ambang ${cm(d.sill)}` : ''}${d.note ? `. ${d.note}` : ''}`)] : []),
+    ...(full && s.notes.length ? ['', notesText(s)] : [])].join('\n');
+};
+let timer;
+const toast = (t) => { $('toast').textContent = t; $('toast').hidden = false; clearTimeout(timer); timer = setTimeout(() => { $('toast').hidden = true; }, 2200); };
+const copy = async (t, done) => {
+  try { await navigator.clipboard.writeText(t); toast(done); } catch {
+    const a = Object.assign(document.createElement('textarea'), { value: t }); document.body.append(a); a.select();
+    const ok = document.execCommand('copy'); a.remove(); toast(ok ? done : 'Gagal menyalin. Blok teksnya lalu salin manual.');
+  }
+};
+
+// Printing opens everything, then puts the folds back
+let before = null;
+const openAll = () => { if (before) return; before = [...document.querySelectorAll('#list details')].map((d) => [d, d.open]); before.forEach(([d]) => { d.open = true; }); };
+const restore = () => { $('list').classList.toggle('cari', !!$('q').value.trim()); $('list').classList.toggle('fokus', $('cek').getAttribute('aria-pressed') === 'true'); before?.forEach(([d, o]) => { d.open = o; }); before = null; document.body.classList.remove('one'); secs.forEach((d) => d.classList.remove('target')); };
+addEventListener('beforeprint', openAll);
+addEventListener('afterprint', restore);
+const print = async (id) => {
+  const scope = id ? $(id) : $('list');
+  if (id) { document.body.classList.add('one'); scope.classList.add('target'); }
+  $('list').classList.remove('cari', 'fokus');
+  toast('Menyiapkan cetakan…');
+  openAll();
+  const imgs = [...scope.querySelectorAll('img')]; imgs.forEach((i) => { i.loading = 'eager'; });
+  await Promise.race([Promise.all(imgs.map((i) => i.decode().catch(() => {}))), new Promise((r) => setTimeout(r, 15000))]);
+  window.print();
+};
+addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'p') { e.preventDefault(); print(); } });
+
+// Search, filter, fold
+const show = (el, on) => { el.style.display = on ? '' : 'none'; };
+const label = () => { $('all').textContent = secs.some((d) => !d.hidden && d.open) ? 'Tutup semua' : 'Buka semua'; };
+const find = () => {
+  const q = $('q').value.trim().toLowerCase(), only = $('cek').getAttribute('aria-pressed') === 'true';
+  secs.forEach((d, k) => {
+    const s = F.sections[k], head = s.title.toLowerCase().includes(q);
+    const rows = [...d.querySelectorAll(only ? '.cek li' : 'dl div, .cek li, tbody tr, .notes li')];
+    const hits = rows.filter((r) => ((r.dataset.t || '') + r.textContent).toLowerCase().includes(q));
+    rows.forEach((r) => show(r, !q || !hits.length || hits.includes(r)));
+    const box = d.querySelector('.cek'); if (box) show(box, !q || !hits.length || [...box.querySelectorAll('li')].some((r) => hits.includes(r)));
+    d.hidden = (!!q && !hits.length && !head) || (only && !box);
+    d.querySelectorAll('.sub').forEach((t) => { const has = hits.some((r) => t.contains(r)); show(t, !q || !hits.length || has); t.open = !!q && has; });
+    if (q) d.open = !d.hidden;
+  });
+  $('list').classList.toggle('cari', !!q);
+  $('none').hidden = secs.some((d) => !d.hidden);
+  label();
+};
+const mode = (only) => {
+  $('cek').setAttribute('aria-pressed', only); $('semua').setAttribute('aria-pressed', !only);
+  $('list').classList.toggle('fokus', only); find(); secs.forEach((d) => { d.open = !d.hidden && (only || !!$('q').value); }); label();
+};
+$('q').addEventListener('input', () => { find(); if (!$('q').value && $('cek').getAttribute('aria-pressed') !== 'true') secs.forEach((d) => { d.open = false; }); });
+$('cek').addEventListener('click', () => mode(true));
+$('semua').addEventListener('click', () => mode(false));
+$('all').addEventListener('click', () => { const o = !secs.some((d) => !d.hidden && d.open); secs.forEach((d) => { d.open = o; }); });
+secs.forEach((d) => d.addEventListener('toggle', label));
+$('print').addEventListener('click', () => print());
+$('copyall').addEventListener('click', () => copy(['*PANDUAN FINISHING KONTRAKTOR*', ...F.sections.map((s) => text(s, true))].join('\n\n'), 'Semua teks tersalin'));
+$('list').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.copy) copy(text(F.sections.find((s) => s.id === b.dataset.copy)), 'Teks tersalin');
+  if (b.dataset.notes) copy(notesText(F.sections.find((s) => s.id === b.dataset.notes)), 'Catatan tersalin');
+  if (b.dataset.print) print(b.dataset.print);
+  if (b.dataset.big) {
+    const g = $('big'), i = g.querySelector('img'); i.src = b.dataset.big; i.alt = b.dataset.cap;
+    if (b.dataset.big.endsWith('.svg')) i.style.width = '1100px'; else i.style.width = '';
+    g.querySelector('p').textContent = b.dataset.cap; g.querySelector('a').href = b.dataset.big; g.showModal();
+  }
+});
+$('big').addEventListener('click', (e) => { if (!e.target.closest('a')) $('big').close(); });
+const jump = () => { const d = secs.find((x) => '#' + x.id === location.hash); if (d) { d.open = true; d.scrollIntoView(); } };
+addEventListener('hashchange', jump); jump();
+document.documentElement.dataset.ready = '1';
+} catch (err) { console.error(err); $('lede').textContent = 'Isi gagal dimuat. Muat ulang halaman, atau pakai tombol Unduh PDF.'; }
+</script>
+</body>
+</html>
