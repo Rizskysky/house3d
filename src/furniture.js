@@ -392,8 +392,8 @@ const BUILDERS = {
     k.box(top, [-W / 2, W / 2], [h - 0.04, h], [-D / 2, D / 2], 0.004);
     const r = Math.min(0.17, W * 0.38, D * 0.4);
     k.cyl('ceramic', 0, 0.02, h, h + 0.12, r, r * 0.75, 28);
-    k.cyl('black', 0, -D / 2 + 0.06, h, h + 0.26, 0.012);
-    k.box('black', [-0.012, 0.012], [h + 0.24, h + 0.26], [-D / 2 + 0.06, -D / 2 + 0.16]);
+    k.cyl(it.tap || 'black', 0, -D / 2 + 0.06, h, h + 0.26, 0.012);
+    k.box(it.tap || 'black', [-0.012, 0.012], [h + 0.24, h + 0.26], [-D / 2 + 0.06, -D / 2 + 0.16]);
     const mw = Math.min(W - 0.08, 0.6);
     // mirror height can be pinned so it stays clear of a part-height wall tile edge (mirrorTop / mirrorBottom, metres from floor)
     const mBot = it.mirrorBottom ?? (it.mirrorTop != null ? it.mirrorTop - 0.6 : h + 0.25), mTop = it.mirrorTop ?? mBot + 0.7;
@@ -761,6 +761,90 @@ const BUILDERS = {
     k.cyl('black', 0, D / 2 + 0.12, h * 0.6 - 0.05, h * 0.6, 0.014);
   },
 
+  // ---------- bathroom fixtures & accessories: `z` of the item = mounting height, -D/2 = wall face, `mat` = finish
+  // shower column. `model`: "zanru" (ZN652MPRI, maker's drawing) or "onda" (RS RENEW: arm, head and pole from the maker's
+  // picture; mixer width and depth are estimates until the unit is measured). z = mixer axis, h = pole above it
+  showerSet(k, W, D, h, it) {
+    const m = it.mat || 'black', onda = it.model === 'onda', zb = -D / 2, ax = zb + 0.0775, hc = ax + (onda ? 0.35 : 0.37);
+    const R = onda ? 0.1125 : 0.125, dr = 0.139, brk = onda ? 0.70 : 0.75;
+    k.rodX(m, -0.1385, 0.1385, 0, ax, 0.0185);
+    for (const x of [-0.075, 0.075]) { k.rodZ(m, x, 0, zb, ax, 0.014, 14); k.rodZ(m, x, 0, zb, zb + 0.02, 0.033, 24); }
+    if (onda) {                                                   // spout on the left end, single lever on the right end
+      k.box(m, [-0.155, -0.11], [-0.03, 0.02], [ax - 0.02, ax + 0.07], 0.008);
+      k.rodX(m, 0.10, 0.145, 0, ax, 0.026); k.box(m, [0.115, 0.14], [-0.10, 0.01], [ax + 0.02, ax + 0.045], 0.006);
+    }
+    k.cyl(m, 0, ax, 0, h, 0.012);
+    if (h < 0.8) return;                                          // cut view: only the mixer and the pole stub
+    k.rodZ(m, 0, brk, zb, ax, 0.012, 14); k.rodZ(m, 0, brk, zb, zb + 0.02, 0.027, 24);
+    k.rodZ(m, 0, h, ax, hc, 0.011); k.cyl(m, 0, hc, h - dr + 0.01, h, 0.012); k.cyl(m, 0, hc, h - dr, h - dr + 0.01, R, R, 40);
+    k.rodX(m, -0.03, 0.06, 0.45, ax, 0.016); k.cyl(m, 0.05, ax + 0.03, 0.42, 0.60, 0.012); k.rodZ(m, 0.05, 0.63, ax + 0.025, ax + 0.05, 0.05, 28);
+  },
+  grabBar(k, W, D, h, it) {
+    const m = it.mat || 'black', z = D / 2 - 0.016;
+    k.rodX(m, -W / 2, W / 2, 0, z, 0.016);
+    for (const x of [-W / 2 + 0.03, W / 2 - 0.03]) { k.rodZ(m, x, 0, -D / 2, z, 0.014, 14); k.rodZ(m, x, 0, -D / 2, -D / 2 + 0.006, 0.036, 24); }
+  },
+  // rail with folded towels: `towels` [[x, width, material, drop front, drop back], ...]
+  towelRail(k, W, D, h, it) {
+    const m = it.mat || 'black', zb = -D / 2, zr = zb + 0.07;
+    k.rodX(m, -W / 2, W / 2, 0, zr, 0.009);
+    for (const x of [-W / 2 + 0.01, W / 2 - 0.01]) { k.rodZ(m, x, 0, zb, zr, 0.009, 14); k.rodZ(m, x, 0, zb, zb + 0.008, 0.024, 24); }
+    for (const [x, w, t, a, b] of it.towels || []) {
+      k.box(t, [x - w / 2, x + w / 2], [-a, 0.012], [zr + 0.009, zr + 0.026], 0.006);
+      k.box(t, [x - w / 2, x + w / 2], [-b, 0.012], [zr - 0.026, zr - 0.009], 0.006);
+      k.box(t, [x - w / 2, x + w / 2], [0, 0.02], [zr - 0.026, zr + 0.026], 0.008);
+    }
+  },
+  // three swing arms on one pivot; `pivot` -1 / 1 = end of the rect, `ang` = degrees off the wall, `towels` = one material per arm
+  swivelRack(k, W, D, h, it) {
+    const m = it.mat || 'black', zb = -D / 2, p = it.pivot || -1, px = p * (W / 2 - 0.02), pz = zb + 0.035, L = W - 0.03;
+    k.box(m, [px - 0.02, px + 0.02], [-0.075, 0.075], [zb, zb + 0.01], 0.003); k.cyl(m, px, pz, -0.07, 0.07, 0.008);
+    (it.ang || [4, 24, 44]).forEach((deg, i) => {
+      const a = deg * Math.PI / 180, y = 0.055 - i * 0.055, dx = -p * Math.cos(a), dz = Math.sin(a);
+      const put = (q, w0, w1, y0, y1, off, t) => {
+        const me = k.box(q, [-(w1 - w0) / 2, (w1 - w0) / 2], [y0, y1], [-t / 2, t / 2], 0.003), u = (w0 + w1) / 2;
+        me.position.set(px + u * dx - off * dz, me.position.y, pz + u * dz + off * dx); me.rotation.y = -Math.atan2(dz, dx);
+      };
+      put(m, 0, L, y - 0.006, y + 0.006, 0, 0.012);
+      const t = (it.towels || [])[i];
+      if (t) { put(t, 0.03, L - 0.01, y - 0.60, y + 0.012, 0.015, 0.014); put(t, 0.03, L - 0.01, y - 0.54, y + 0.012, -0.015, 0.014); }
+    });
+  },
+  wallHook(k, W, D, h, it) {                   // `n` pegs, on a slim plate when more than one
+    const m = it.mat || 'black', zb = -D / 2, n = it.n || 1;
+    if (n > 1) k.box(m, [-W / 2, W / 2], [-0.02, 0.02], [zb, zb + 0.012], 0.003);
+    for (let i = 0; i < n; i++) { const x = n === 1 ? 0 : -W / 2 + W * (i + 0.5) / n; k.rodZ(m, x, 0, zb, zb + 0.045, 0.007, 14); k.rodZ(m, x, 0, zb + 0.04, zb + 0.048, 0.013, 20); }
+  },
+  towelRing(k, W, D, h, it) {
+    const m = it.mat || 'black', zb = -D / 2;
+    k.rodZ(m, 0, 0, zb, zb + 0.05, 0.009, 14); k.rodZ(m, 0, 0, zb, zb + 0.008, 0.022, 24); k.rodX(m, -0.09, 0.09, -0.02, zb + 0.05, 0.006);
+    k.box(it.towel || 'linen', [-0.075, 0.075], [-0.34, -0.008], [zb + 0.036, zb + 0.064], 0.006);
+  },
+  ledge(k, W, D, h, it) {                      // thin wall shelf, top at z; `rolls` = rolled towels, one material each
+    k.box(it.mat || 'teak', [-W / 2, W / 2], [-0.022, 0], [-D / 2, D / 2], 0.003);
+    (it.rolls || []).forEach((t, i) => k.rodZ(t, -W / 2 + 0.07 + i * 0.094, 0.045, -D / 2 + 0.005, D / 2 - 0.005, 0.045, 24));
+    k.cyl('ceramic', W / 2 - 0.07, 0, 0, 0.09, 0.032, 0.036, 28);
+  },
+  toiletBrush(k, W, D, h, it) {
+    const m = it.mat || 'black', zb = -D / 2, z = zb + 0.065;
+    k.box(m, [-0.015, 0.015], [0.18, 0.21], [zb, zb + 0.05], 0.002); k.cyl(m, 0, z, 0, 0.22, 0.04, 0.04, 28); k.cyl(m, 0, z, 0.22, 0.42, 0.006); k.cyl(m, 0, z, 0.40, 0.42, 0.012);
+  },
+  squeegee(k, W, D, h, it) {
+    const m = it.mat || 'black', zb = -D / 2;
+    k.rodZ(m, 0, 0, zb, zb + 0.03, 0.006, 12); k.cyl(m, 0, zb + 0.03, -0.20, 0, 0.008); k.box(m, [-0.12, 0.12], [-0.225, -0.20], [zb + 0.02, zb + 0.04], 0.003);
+  },
+  bidetSeat(k, W, D, h, it) {                  // same rect as its toilet; washer bar + flat lever on the sitter's right hand
+    const zs = -D / 2 + 0.24, m = it.mat || 'black';
+    k.box('white', [-0.185, 0.185], [0.385, 0.435], [zs - 0.05, zs + 0.05], 0.012);
+    k.box('white', [-0.285, -0.195], [0.39, 0.425], [zs - 0.03, zs + 0.13], 0.01);
+    k.cyl(m, -0.245, zs + 0.06, 0.425, 0.445, 0.022, 0.02, 24); k.box(m, [-0.253, -0.237], [0.437, 0.449], [zs + 0.06, zs + 0.12], 0.003);
+  },
+  bathMat(k, W, D, h, it) { k.box(it.mat || 'linen', [-W / 2, W / 2], [0, h], [-D / 2, D / 2], 0.004); },
+  showerStool(k, W, D, h, it) {
+    const m = it.mat || 'white';
+    k.box(m, [-W / 2, W / 2], [h - 0.03, h], [-D / 2, D / 2], 0.012);
+    for (const x of [-W / 2 + 0.035, W / 2 - 0.035]) for (const z of [-D / 2 + 0.035, D / 2 - 0.035]) k.cyl(m, x, z, 0, h - 0.03, 0.013, 0.013, 16);
+  },
   wudhuTap(k, W, D, h) {                       // gunmetal wall spout, quarter-turn lever on the right
     const g = 'gunmetal';
     k.rodZ(g, 0, 0, -D / 2, -D / 2 + 0.008, 0.028, 28);
@@ -781,8 +865,8 @@ const BUILDERS = {
     const top = k.box(m, [-W / 2, W / 2], [h - t - dr / 2, h - dr / 2], [-D / 2, D / 2], 0.006); top.rotation.x = -Math.atan(dr / D);
     for (const x of [-W / 2 + 0.05, W / 2 - 0.11]) k.box(m, [x, x + 0.06], [0, h - t - 0.02], [-D / 2 + 0.05, D / 2 - 0.05], 0.003);
   },
-  slotDrain(k, W, D, h) {
-    k.box('gunmetal', [-W / 2, W / 2], [0, h], [-D / 2, D / 2], 0.002);
+  slotDrain(k, W, D, h, it) {
+    k.box(it.mat || 'gunmetal', [-W / 2, W / 2], [0, h], [-D / 2, D / 2], 0.002);
     for (let i = 0; i < 3; i++) k.box('black', [-W / 2 + 0.01, W / 2 - 0.01], [h, h + 0.001], [-D / 2 + 0.014 + i * 0.018, -D / 2 + 0.02 + i * 0.018]);
   },
   wudhuBench(k, W, D, h) {                     // tiled back upstand + end panel, slatted seat, open below

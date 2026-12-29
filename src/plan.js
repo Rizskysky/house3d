@@ -9,6 +9,18 @@ const FILL = {
   crenata: '#EFE0C6', saumlaki: '#ECE3CF', lumber: '#E5D5C4', calavera: '#D9D1C7', ajax: '#DCD9D2',
 };
 const LEVELS = { lt1: ['site', 'lt1'], lt2: ['lt2'] };
+// bathroom accessories: too small for a 1:100 plan, listed in the notes instead
+const BATH_SMALL = ['grabBar', 'towelRail', 'swivelRack', 'wallHook', 'towelRing', 'ledge', 'toiletBrush', 'squeegee', 'bidetSeat', 'bathMat', 'showerStool'];
+// shower column on plan: mixer on the wall, arm and rain head
+function showerMark(b, out, attrs) {
+  const [x0, y0, x1, y1] = norm(b.rect), R = b.model === 'onda' ? 0.1125 : 0.125, L = b.model === 'onda' ? 0.4275 : 0.4475;
+  const [dx, dy] = { '+x': [1, 0], '-x': [-1, 0], '+y': [0, 1], '-y': [0, -1] }[b.face || '+y'], cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  const wx = dx ? (dx > 0 ? x0 : x1) : cx, wy = dy ? (dy > 0 ? y0 : y1) : cy;                       // point on the wall face
+  const m = dx ? [Math.min(wx, wx + dx * 0.1), cy - 0.14, 0.1, 0.28] : [cx - 0.14, Math.min(wy, wy + dy * 0.1), 0.28, 0.1];
+  out.push(`<rect x="${f(m[0])}" y="${f(m[1])}" width="${f(m[2])}" height="${f(m[3])}" fill="#FFFFFF" ${attrs}/>`);
+  out.push(`<line x1="${f(wx + dx * 0.1)}" y1="${f(wy + dy * 0.1)}" x2="${f(wx + dx * L)}" y2="${f(wy + dy * L)}" ${attrs}/>`);
+  out.push(`<circle cx="${f(wx + dx * L)}" cy="${f(wy + dy * L)}" r="${f(R)}" fill="#FFFFFF" fill-opacity="0.6" ${attrs}/>`);
+}
 
 export function codeOf(o) { const m = /^([A-Z]+\d+)\b/.exec(o.note || ''); return m ? m[1] : null; }
 
@@ -44,7 +56,8 @@ export function planSVG(data, level, { scale = 100 } = {}) {
     if ((b.z || 0) > 1.2 && !['wallCabinet', 'hood', 'acIndoor', 'acOutdoor', 'waterHeater'].includes(b.type)) continue;
     if (b.mat === 'glass') { r(x0, y0, x1 - x0, y1 - y0, 'fill="#CFE1EC" stroke="#7FA3B8" stroke-width="0.01"'); continue; }
     if (b.mat === 'jute') { r(x0, y0, x1 - x0, y1 - y0, 'fill="none" stroke="#C4B79F" stroke-width="0.01" stroke-dasharray="0.05 0.04"'); continue; }
-    if (b.type === 'clothesline') continue;
+    if (b.type === 'clothesline' || BATH_SMALL.includes(b.type)) continue;
+    if (b.type === 'showerSet') { showerMark(b, out, 'stroke="#6F6A61" stroke-width="0.012"'); continue; }
     if (b.type === 'steppingStone') { out.push(`<ellipse cx="${f((x0 + x1) / 2)}" cy="${f((y0 + y1) / 2)}" rx="${f((x1 - x0) / 2)}" ry="${f((y1 - y0) / 2)}" fill="#D3D1CA"/>`); continue; }
     const dash = ['wallCabinet', 'hood', 'acIndoor', 'acOutdoor', 'waterHeater', 'hoistRack'].includes(b.type) ? 'stroke-dasharray="0.06 0.04"' : '';
     if (b.type === 'acIndoor' || b.type === 'acOutdoor') {
@@ -308,7 +321,8 @@ function mepBase(data, level, out, { bands = false } = {}) {
     out.push(`<path d="M${f(x0)},${f(y0)}h${f(x1 - x0)}v${f(y1 - y0)}h${f(x0 - x1)}z M${f(ix0)},${f(iy0)}v${f(iy1 - iy0)}h${f(ix1 - ix0)}v${f(iy0 - iy1)}z" fill="url(#bandE)" fill-rule="evenodd" stroke="#CFC8BB" stroke-width="0.008"/>`);
   }
   for (const b of data.boxes) {
-    if (!lv.includes(b.level) || b.slatsTop || ['acOutdoor', 'steppingStone'].includes(b.type)) continue;
+    if (!lv.includes(b.level) || b.slatsTop || ['acOutdoor', 'steppingStone', ...BATH_SMALL].includes(b.type)) continue;
+    if (b.type === 'showerSet') { showerMark(b, out, 'stroke="#D2CCC1" stroke-width="0.01"'); continue; }
     if ((b.z || 0) > 1.2 && !['wallCabinet', 'acIndoor', 'waterHeater'].includes(b.type)) continue;
     if (b.mat === 'glass') { const [x0, y0, x1, y1] = norm(b.rect); r(x0, y0, x1 - x0, y1 - y0, 'fill="#E2EDF3" stroke="#A9C3D2" stroke-width="0.008"'); continue; }
     if (b.mat === 'jute') continue;
