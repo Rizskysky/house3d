@@ -1,6 +1,6 @@
 // Front elevation and facade details as SVG, drawn from data/house.json (same numbers as the 3D model).
 // Units are meters on the drawing; width/height are set in millimetres so it prints at true scale on A4.
-const { roofLine, facadeOpenings, grooveRows, gableLines, screenParts, bandSlats } = await import(`./facade.js${new URL(import.meta.url).search}`);
+const { roofLine, facadeOpenings, grooveRows, gableLines, screenParts } = await import(`./facade.js${new URL(import.meta.url).search}`);
 
 const INK = '#232220', MID = '#6B665E', SOFT = '#A9A398', WALL = '#F6F1E6', GREEN = '#2F5D4A', STEEL = '#232220';
 const f = (v) => Math.round(v * 10000) / 10000;
@@ -49,10 +49,6 @@ export function facadeElevation(data, { scale = 75 } = {}) {
   for (const w of data.walls) if (w.level === 'lt1' && Math.abs(w.a[1] - g.wallY) < 1e-6 && Math.abs(w.b[1] - g.wallY) < 1e-6) for (const o of w.open || []) {
     const a = Math.min(w.a[0], w.b[0]) + o.at, s = o.type === 'window' ? o.sill : 0;
     rect(a, s, a + o.w, o.head, `fill="#FFFFFF" ${thin(MID)}`); text(a + o.w / 2, (s + o.head) / 2 - 0.05, (o.note || '').slice(0, 3).trim(), { fs: 2.1, col: GREEN, w: 600, anchor: 'middle' });
-  }
-  for (const b of data.facadeBands || []) {                                                              // slats and black frame on the ground-floor wall
-    if (b.id === 'bingkaiP1') rect(b.rect[0], b.z, b.rect[2], b.z + b.h, `fill="${STEEL}"`);
-    if (b.slats) for (const [a, c] of bandSlats(b)) rect(a, b.z + (b.inset || 0), c, b.z + b.h - (b.inset || 0), `fill="#E2CDB2" ${thin(MID, 0.1)}`);
   }
   if (can) {
     const [cx0, , cx1] = can.rect;
