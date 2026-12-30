@@ -175,7 +175,12 @@ export function buildHouse(data, state) {
   if (show.level('lt1')) for (const b of data.facadeBands || []) {
     if (b.circle) { moonPanel(b); continue; }
     const h = b.level && show.cutLevel === b.level ? Math.min(b.h, CUT_HEIGHT - b.z) : b.h;   // finish on a house wall is cut with that wall
-    if (h > 0) box(b.rect, b.z, h, M(b.mat));
+    if (h <= 0) continue;
+    if (!b.planks) { box(b.rect, b.z, h, M(b.mat)); continue; }
+    // upright boards along x on a dark backing, `gap` m apart
+    const [x0, y0, x1, y1] = b.rect, pw = (x1 - x0) / b.planks, g = (b.gap || 0) / 2;
+    box([x0, y0, x1, y0 + 0.01], b.z, h, M(b.backMat || 'black'));
+    for (let i = 0; i < b.planks; i++) box([x0 + i * pw + g, y0 + 0.01, x0 + (i + 1) * pw - g, y1], b.z, h, M(b.mat));
   }
   if (data.facade && show.level(data.facade.grooves.level)) facade();
   // plaster panel on the +x face of a wall with a shallow round recess: smooth disc, LED strip hidden in the rim (glows at night)

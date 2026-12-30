@@ -50,6 +50,11 @@ export function facadeElevation(data, { scale = 75 } = {}) {
     const a = Math.min(w.a[0], w.b[0]) + o.at, s = o.type === 'window' ? o.sill : 0;
     rect(a, s, a + o.w, o.head, `fill="#FFFFFF" ${thin(MID)}`); text(a + o.w / 2, (s + o.head) / 2 - 0.05, (o.note || '').slice(0, 3).trim(), { fs: 2.1, col: GREEN, w: 600, anchor: 'middle' });
   }
+  for (const b of data.facadeBands || []) if (b.planks) {                                                // upright boards on the ground-floor wall
+    const [x0, , x1] = b.rect;
+    rect(x0, b.z, x1, b.z + b.h, `fill="#EADBC8" ${thin(MID)}`);
+    for (let i = 1; i < b.planks; i++) { const x = x0 + (x1 - x0) * i / b.planks; line(x, b.z, x, b.z + b.h, MID, 0.1); }
+  }
   if (can) {
     const [cx0, , cx1] = can.rect;
     const cz = can.z - (can.fall || 0);                                                                  // front edge
