@@ -85,3 +85,9 @@ export function hungLeaf(o, t) {
   const shut = p0 - over, open = at(o.clear), a0 = at(gap);
   return { a0, a1: a0 + o.leafW, r0: Math.min(shut, open), r1: Math.max(shut, open) + o.leafW, off: (o.side || 1) * (t / 2 + 0.035) };
 }
+
+// upright slats of a facade band: `slats` pieces, `slatW` wide, first and last flush with the band's edges → [[x0, x1], …]
+export function bandSlats(b) {
+  const [x0, , x1] = b.rect, w = b.slatW, step = (x1 - x0 - w) / (b.slats - 1);
+  return Array.from({ length: b.slats }, (_, i) => [x0 + i * step, x0 + i * step + w]);
+}

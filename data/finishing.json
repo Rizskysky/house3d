@@ -132,7 +132,7 @@
     {"rooms":["kmdalam"],"t":"Water heater","v":"Posisi belum final, dinding utara terpakai daun pintu.","check":true}
    ],
    "notes": [
-    {"topic":"Kamar mandi & pintu","skip":["Walk-in:","Lemari sepatu","Semua pintu engsel"]}
+    {"topic":"Kamar mandi & pintu","skip":["Walk-in:","Lemari sepatu","Semua pintu engsel","Semua kusen"]}
    ]
   },
   {
@@ -252,7 +252,7 @@
     {"rooms":[],"t":"Batas warna","v":"Ganti warna hanya di sudut dalam atau di bukaan, garis lurus pakai lakban."},
     {"rooms":["kmbersama","kmdalam"],"t":"Wall panel","v":"WPC fluted kayu terang matt, dari 150 cm sampai plafon 240 cm. Tidak dipasang di dalam shower."},
     {"rooms":["kmtamu"],"t":"Wall panel","v":"WPC fluted kayu terang matt, dari 150 cm sampai plafon 220 cm."},
-    {"rooms":["carport"],"t":"Wall panel depan","v":"Antara J13 dan P1 saja: 100 × 215 cm, sisi atas 220 cm segaris kusen. WPC eksterior polos warna jati, papan tegak ±14 cm. Bel video dan stopkontak dipasang di muka panel."},
+    {"rooms":["carport"],"t":"Kisi depan","v":"Antara J13 dan P1 saja: 95 × 215 cm, 10 bilah 6 cm, celah ±3,9 cm, sama dengan kisi TV. Dasar dan bingkai hitam doff, menerus mengelilingi J13, kisi, dan P1."},
     {"rooms":[],"t":"Kebutuhan cat","v":"Nostalgic Whisper 1 pail 20 L. Century White 3 pail 20 L + 3 galon 2,5 L. Majestic Primer 2 pail + 3 galon."},
     {"rooms":[],"t":"Papan sampel","v":"Cek dua warna di samping granit lantai, siang dan di bawah lampu 4000K, sebelum beli semua.","check":true}
    ],
@@ -327,6 +327,7 @@
    "img": [],
    "items": [
     {"rooms":["kamar2","kamar3"],"t":"J5, J7","v":"140 × 130 cm, ambang 90 cm. Jungkit atas, kaca mati laminated 6,38 mm di bawah."},
+    {"rooms":[],"t":"Warna kusen","v":"Semua kusen hitam doff: jendela, pintu geser, dan semua pintu engsel. Warna daun pintu tidak berubah."},
     {"rooms":["kamar2","kamar3","utama"],"t":"Kusen","v":"Aluminium hitam doff, sekat mendatar di 175 cm, bukaan maks. 10 cm."},
     {"rooms":["musholla","wudhu"],"t":"P11","v":"Geser kaca 1 daun 94 × 212 cm, tempered 8 mm polos, rangka aluminium slim hitam doff. Rel gantung di sisi dalam musholla, parkir ke barat."},
     {"rooms":["musholla"],"t":"Rel P11","v":"±165 cm, min. 80 kg, diangkur ke latei beton. Cek panjang latei sebelum plester.","check":true},
@@ -345,7 +346,7 @@
     {"topic":"Pintu taman PL1"},
     {"topic":"Pintu musholla P11"},
     {"topic":"Jendela depan J13","skip":["Unit luar AC","Carport direncanakan"]},
-    {"topic":"Kamar mandi & pintu","only":["Semua pintu engsel"]}
+    {"topic":"Kamar mandi & pintu","only":["Semua kusen","Semua pintu engsel"]}
    ]
   },
   {
