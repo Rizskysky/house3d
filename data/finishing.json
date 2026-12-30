@@ -252,6 +252,7 @@
     {"rooms":[],"t":"Batas warna","v":"Ganti warna hanya di sudut dalam atau di bukaan, garis lurus pakai lakban."},
     {"rooms":["kmbersama","kmdalam"],"t":"Wall panel","v":"WPC fluted kayu terang matt, dari 150 cm sampai plafon 240 cm. Tidak dipasang di dalam shower."},
     {"rooms":["kmtamu"],"t":"Wall panel","v":"WPC fluted kayu terang matt, dari 150 cm sampai plafon 220 cm."},
+    {"rooms":["carport"],"t":"Wall panel depan","v":"Antara J13 dan P1 saja: 100 × 215 cm, sisi atas 220 cm segaris kusen. WPC eksterior polos warna jati, papan tegak ±14 cm. Bel video dan stopkontak dipasang di muka panel."},
     {"rooms":[],"t":"Kebutuhan cat","v":"Nostalgic Whisper 1 pail 20 L. Century White 3 pail 20 L + 3 galon 2,5 L. Majestic Primer 2 pail + 3 galon."},
     {"rooms":[],"t":"Papan sampel","v":"Cek dua warna di samping granit lantai, siang dan di bawah lampu 4000K, sebelum beli semua.","check":true}
    ],
