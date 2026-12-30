@@ -8,7 +8,7 @@ const bust = new URL(import.meta.url).search;
 const { patternTexture } = await import(`./textures.js${bust}`);
 const { buildItem, buildCar, buildPlant } = await import(`./furniture.js${bust}`);
 const { winderPolys } = await import(`./stair.js${bust}`);
-const { grooveRows, gableLines, screenParts, roofLine, hungLeaf, bandSlats } = await import(`./facade.js${bust}`);
+const { grooveRows, gableLines, screenParts, roofLine, hungLeaf } = await import(`./facade.js${bust}`);
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const CUT_HEIGHT = 1.3;          // wall height when "Potong dinding" is on
@@ -177,11 +177,7 @@ export function buildHouse(data, state) {
   if (show.level('lt1')) for (const b of data.facadeBands || []) {
     if (b.circle) { moonPanel(b); continue; }
     const h = b.level && show.cutLevel === b.level ? Math.min(b.h, CUT_HEIGHT - b.z) : b.h;   // finish on a house wall is cut with that wall
-    if (h <= 0) continue;
-    if (!b.slats) { box(b.rect, b.z, h, M(b.mat)); continue; }
-    box([b.rect[0], b.rect[1], b.rect[2], b.rect[1] + 0.01], b.z, h, M(b.backMat || 'black'));
-    const ins = b.inset || 0, zt = Math.min(b.z + b.h - ins, b.z + h);
-    for (const [a, c] of bandSlats(b)) box([a, b.rect[1] + 0.01, c, b.rect[3]], b.z + ins, zt - b.z - ins, M(b.mat));
+    if (h > 0) box(b.rect, b.z, h, M(b.mat));
   }
   if (data.facade && show.level(data.facade.grooves.level)) facade();
   // plaster panel on the +x face of a wall with a shallow round recess: smooth disc, LED strip hidden in the rim (glows at night)
