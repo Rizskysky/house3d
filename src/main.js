@@ -104,8 +104,8 @@ const spotSel = $('#walk-spot');
 data.walk.spots.forEach((s, i) => { const o = document.createElement('option'); o.value = i; o.textContent = s.label; spotSel.appendChild(o); });
 let beforeWalk = null;
 $('#walk-btn').addEventListener('click', () => {
-  beforeWalk = { view: state.view, roof: state.roof };
-  state.view = 'all'; state.roof = true; rebuild(); sync();
+  beforeWalk = { view: state.view, roof: state.roof, openDoors: false };
+  state.view = 'all'; state.roof = true; state.openDoors = true; rebuild(); sync();
   closeInfo(); document.body.classList.add('walking');
   spotSel.value = '0'; walk.enter(data.walk.spots[0]);
 });

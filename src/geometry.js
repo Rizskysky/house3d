@@ -8,7 +8,7 @@ const bust = new URL(import.meta.url).search;
 const { patternTexture } = await import(`./textures.js${bust}`);
 const { buildItem, buildCar, buildPlant } = await import(`./furniture.js${bust}`);
 const { winderPolys } = await import(`./stair.js${bust}`);
-const { grooveRows, gableLines, screenParts, roofLine, hungLeaf } = await import(`./facade.js${bust}`);
+const { grooveRows, gableLines, screenParts, roofLine, hungLeaf, bandSlats } = await import(`./facade.js${bust}`);
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const CUT_HEIGHT = 1.3;          // wall height when "Potong dinding" is on
@@ -161,12 +161,14 @@ export function buildHouse(data, state) {
   }
 
   // ---------- walls ----------
-  for (const w of data.walls || []) {
+  for (let w of data.walls || []) {
     if (!show.level(w.level)) continue;
     const full = w.h || (L[w.level] && L[w.level].h) || 2.4;
     const cut = show.cutLevel === w.level && w.kind !== 'boundary' && w.kind !== 'low' && w.kind !== 'roster';
     const h = cut ? Math.min(full, CUT_HEIGHT) : full;
     if (w.kind === 'roster') { nakoWall(w, lz(w.level), h, M, box, add); continue; }
+    // a door marked `closed` is drawn shut, except in the cut view and in walk mode
+    if (cut || state.openDoors) w = { ...w, open: (w.open || []).map((o) => ({ ...o, closed: false })) };
     buildWall(w, lz(w.level), h, THICK[w.kind] || 0.15, w.mat ? M(w.mat) : wallMat(w.kind), M, box);
   }
   function wallMat(kind) {
@@ -176,11 +178,10 @@ export function buildHouse(data, state) {
     if (b.circle) { moonPanel(b); continue; }
     const h = b.level && show.cutLevel === b.level ? Math.min(b.h, CUT_HEIGHT - b.z) : b.h;   // finish on a house wall is cut with that wall
     if (h <= 0) continue;
-    if (!b.planks) { box(b.rect, b.z, h, M(b.mat)); continue; }
-    // upright boards along x on a dark backing, `gap` m apart
-    const [x0, y0, x1, y1] = b.rect, pw = (x1 - x0) / b.planks, g = (b.gap || 0) / 2;
-    box([x0, y0, x1, y0 + 0.01], b.z, h, M(b.backMat || 'black'));
-    for (let i = 0; i < b.planks; i++) box([x0 + i * pw + g, y0 + 0.01, x0 + (i + 1) * pw - g, y1], b.z, h, M(b.mat));
+    if (!b.slats) { box(b.rect, b.z, h, M(b.mat)); continue; }
+    box([b.rect[0], b.rect[1], b.rect[2], b.rect[1] + 0.01], b.z, h, M(b.backMat || 'black'));
+    const ins = b.inset || 0, zt = Math.min(b.z + b.h - ins, b.z + h);
+    for (const [a, c] of bandSlats(b)) box([a, b.rect[1] + 0.01, c, b.rect[3]], b.z + ins, zt - b.z - ins, M(b.mat));
   }
   if (data.facade && show.level(data.facade.grooves.level)) facade();
   // plaster panel on the +x face of a wall with a shallow round recess: smooth disc, LED strip hidden in the rim (glows at night)
@@ -535,6 +536,11 @@ function buildWall(w, z, h, t, mat, M, box) {
     : [c - tt / 2 + off, s0 + p0, c + tt / 2 + off, s0 + p1];
   const seg = (p0, p1, zb, zt) => { if (p1 - p0 > 0.001 && zt - zb > 0.001) box(rect(p0, p1), z + zb, zt - zb, mat); };
 
+  // black door frame lining the opening (every frame in the house is black); no head piece in the cut view
+  const jambs = (p0, p1, z0, top, hWall) => {
+    for (const e of [p0, p1 - 0.035]) box(rect(e, e + 0.035, t + 0.012), z0, top, M('black'));
+    if (top < hWall) box(rect(p0, p1, t + 0.012), z0 + top - 0.035, 0.035, M('black'));
+  };
   const ops = [...(w.open || [])].sort((a, b) => a.at - b.at);
   let cur = 0;
   for (const o of ops) {
@@ -546,7 +552,17 @@ function buildWall(w, z, h, t, mat, M, box) {
     seg(p0, p1, 0, sill);
     seg(p0, p1, head, h);
     const top = head;
-    if (o.type === 'door' && o.hinge) {
+    if (o.type === 'door' && o.closed) {
+      // shut leaf in a slim black frame, black kick plate, long bar handle on the outside (opposite `side`)
+      const blk = M('black'), fw = 0.04, out = -(o.side || 1);
+      for (const e of [p0, p1 - fw]) box(rect(e, e + fw, 0.06), z, top, blk);
+      box(rect(p0, p1, 0.06), z + top - fw, fw, blk);
+      box(rect(p0 + fw, p1 - fw, 0.05), z + 0.01, 0.08, blk);
+      box(rect(p0 + fw, p1 - fw, 0.05), z + 0.09, top - fw - 0.09, M(o.leaf || 'oak'));
+      const e = o.hinge === 'end' ? p0 + 0.1 : p1 - 0.13;
+      box(rect(e, e + 0.03, 0.035, out * 0.05), z + 0.8, 0.6, blk);
+    } else if (o.type === 'door' && o.hinge) {
+      jambs(p0, p1, z, top, h);
       // hinged leaf drawn open 90°: hinge 'start'/'end' of the opening, swinging to side +1/−1 of the wall
       const lt = 0.04, side = o.side || 1;
       const a0 = o.hinge === 'start' ? p0 : p1 - lt, a1 = a0 + lt;
@@ -560,6 +576,7 @@ function buildWall(w, z, h, t, mat, M, box) {
       box(rect(p0, p1, 0.03), z + sill, top - sill, M('glass'));
       box(rect(p0, p1, 0.06), z + sill, 0.04, M('black'));
       if (top - sill > 0.1) box(rect(p0, p1, 0.06), z + top - 0.04, 0.04, M('black'));
+      for (const e of [p0, p1 - 0.04]) box(rect(e, e + 0.04, 0.06), z + sill, top - sill, M('black'));
       if (o.lites) {
         // split window: transom at lites.split (m above floor); lites.top / lites.bottom list the panes
         // left→right ('awning' = jungkit, 'fixed' = kaca mati); black frame on jambs, transom and mullions.
@@ -568,7 +585,6 @@ function buildWall(w, z, h, t, mat, M, box) {
         const blk = M('black'), one = o.lites.split == null;
         const split = one ? sill : Math.min(o.lites.split, top);       // cut view (wall cut below the transom): bottom row only
         const hasTop = one || o.lites.split < top - 0.05;
-        for (const e of [p0, p1 - 0.04]) box(rect(e, e + 0.04, 0.06), z + sill, top - sill, blk);
         if (hasTop && !one) box(rect(p0, p1, 0.06), z + split - 0.02, 0.04, blk);
         const [gc, gr] = o.lites.grid || [1, 1];
         for (const [row, z0, z1] of [[hasTop ? o.lites.top || [] : [], split, top], [one ? [] : o.lites.bottom || [], sill, split]]) {
@@ -613,6 +629,7 @@ function buildWall(w, z, h, t, mat, M, box) {
         box(rect(p0, p1, 0.03), z, top, mm);
         box(rect(p0, p1, 0.06), z + top - 0.05, 0.05, M('black'));
         box(rect(p0 + o.w / 2 - 0.02, p0 + o.w / 2 + 0.02, 0.06), z, top, M('black'));
+        for (const e of [p0, p1 - 0.04]) box(rect(e, e + 0.04, 0.06), z, top, M('black'));
       } else box(rect(p0, p0 + o.w * 0.5, 0.04, t / 2 - 0.03), z, top, mm);   // half-open panel
     } else if (o.type === 'gate') {
       for (let p = p0 + 0.04; p < p1 - 0.02; p += 0.13) box(rect(p, p + 0.07, 0.05), z, top, M('teak'));
@@ -659,6 +676,7 @@ function buildWall(w, z, h, t, mat, M, box) {
       // folded stack at one jamb ('end' by default, or o.stack = 'start'), swung to side `out`;
       // glass panels with black frames, or solid panels when o.leaf names a material
       const n = o.panels || 4, pw = o.w / n, out = o.out || 1, atStart = o.stack === 'start';
+      jambs(p0, p1, z, top, h);
       const pm = o.leaf ? M(o.leaf) : M('glass');
       box(rect(p0, p1, 0.08), z + top - 0.06, 0.06, M('black'));          // top track
       for (let i = 0; i < n; i++) {
